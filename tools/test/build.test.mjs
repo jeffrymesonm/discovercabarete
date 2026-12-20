@@ -92,3 +92,13 @@ test('Spanish pages are in Spanish', () => {
   assert.ok(page('dance', 'es').includes('Martes'));
   assert.doesNotMatch(text(page('dance', 'es')), /Tuesday/);
 });
+
+test('getting around: three groups, seven options, the walkable note first', () => {
+  const en = page('getting-around', 'en');
+  for (const heading of ['Public transport', 'Private taxi', 'Between provinces']) assert.match(en, new RegExp(`<h2[^>]*>${heading}</h2>`), heading);
+  assert.equal(count(en, 'class="info-card__title'), 7);
+  assert.ok(en.indexOf('Cabarete is a walkable town') < en.indexOf('Carritos'));
+  const es = page('getting-around', 'es');
+  for (const heading of ['Transporte público', 'Taxi privado', 'Entre provincias']) assert.match(es, new RegExp(`<h2[^>]*>${heading}</h2>`), heading);
+  assert.ok(es.includes('Hay transporte a Samaná dos veces al día.'));
+});

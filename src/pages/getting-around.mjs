@@ -1,32 +1,40 @@
 /**
- * getting-around.mjs — /getting-around/: taxi, motoconcho and guagua in general terms. No prices
- * until the user sends them (each entry's price stays null and nothing is shown for it).
+ * getting-around.mjs — /getting-around/: a note that Cabarete is walkable, then the options in the
+ * user's three groups: public transport, private taxi, and between provinces. No prices until the
+ * user sends them (each entry's price stays null and nothing is shown for it).
  */
 import { esc } from '../../tools/lib/html.mjs';
 import { breadcrumbNode } from '../../tools/lib/schema.mjs';
 import { pageHero, nextLinks } from '../components.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
-import { TRANSPORT } from '../data/transport.mjs';
+import { TRANSPORT, TRANSPORT_GROUPS, TRANSPORT_NOTE } from '../data/transport.mjs';
 
 /**
  * @param {string} lang - Language code.
  * @returns {{title: string, description: string, main: string, jsonLd: object[], scripts: string[]}}
  */
 export function render(lang) {
-  const cards = TRANSPORT.map((m, i) => `<article class="info-card card" data-reveal style="--delay: ${i * 80}ms">
+  const groups = TRANSPORT_GROUPS.map((group) => {
+    const cards = TRANSPORT.filter((m) => m.group === group).map((m, i) => `<article class="info-card card" id="${m.id}" data-reveal style="--delay: ${i * 80}ms">
           <h3 class="info-card__title display">${esc(t(m.name, lang))}</h3>
           <p class="info-card__text">${esc(t(m.body, lang))}</p>
         </article>`).join('\n        ');
-  const main = `<main id="main" data-menu-inert>
-    ${pageHero({ pageId: 'getting-around', lang })}
-
-    <section class="block container" aria-labelledby="transport-ways">
-      <h2 class="block__title display" id="transport-ways" data-words>${esc(ui('transport.title', lang))}</h2>
+    return `<section class="block container" aria-labelledby="transport-${group}">
+      <h2 class="block__title display" id="transport-${group}" data-words>${esc(ui(`transport.group.${group}`, lang))}</h2>
       <div class="info-grid">
         ${cards}
       </div>
-    </section>
+    </section>`;
+  }).join('\n\n    ');
+  const main = `<main id="main" data-menu-inert>
+    ${pageHero({ pageId: 'getting-around', lang })}
+
+    <div class="block container block--note">
+      <p class="block__text">${esc(t(TRANSPORT_NOTE.body, lang))}</p>
+    </div>
+
+    ${groups}
 
     ${nextLinks('getting-around', lang, [{ page: 'dance', key: 'link.dance' }, { page: 'tips', key: 'link.tips' }])}
   </main>`;
