@@ -6,7 +6,7 @@
  * It plays on the first home-page view of the browser session, unless the visitor asked for
  * reduced motion or arrived through a link to a section (#guide). Then <html> gets .is-preloading
  * (the page waits behind the turquoise screen, scroll locked, at the top) and
- * window.siteReleasePage() is defined: preloader.js calls it when the window has landed. A 9 s
+ * window.siteReleasePage() is defined: preloader.js calls it when the window has landed. A 7 s
  * timer releases the page anyway if that never happens. Without JavaScript nothing of this runs
  * and the page shows at once.
  */
@@ -64,5 +64,5 @@
     if (canRestore) history.scrollRestoration = 'auto';
     if (firstRelease) window.dispatchEvent(new CustomEvent('site:loaded'));
   };
-  window.siteReleaseTimer = window.setTimeout(window.siteReleasePage, 9000);
+  window.siteReleaseTimer = window.setTimeout(window.siteReleasePage, 7000);
 })(document.documentElement);

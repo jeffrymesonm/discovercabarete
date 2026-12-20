@@ -8,8 +8,9 @@
  *   0 ms      the window copies the hero frame's box, shrunk into a kite in the middle of the
  *             screen (clip-path: var(--kite-shape), assets/css/kite.css); window, bar and counter
  *             fade in; the photos change every 450 ms
- *   400 ms    the counter starts (≈1.9 s, eased). It holds at 90 until the hero photo loads,
- *             or until 6.5 s after the page started loading
+ *   400 ms    the counter starts (≈1.9 s, eased; shorter if this script started late). It holds
+ *             at 90 until the hero photo loads, or until the exit must start to end by 6.5 s
+ *             after the page started loading (LIMIT). Too late for that: no opening at all.
  *   at 100    +250 ms  the photos give way to the hero photo                  (.is-expanding)
  *             +550 ms  the kite flattens into the rectangle (--kite-frame)     (.is-flattening)
  *             +450 ms  the window grows into place, the turquoise fades,      (.is-placing)
@@ -41,10 +42,33 @@
     beforeExpand: 250,
     expand: 550,
     flatten: 450,
-    place: 900,
-    maxImageWait: 6500,    // counted from the start of the page load, not from this script
-    deadlineMargin: 5000   // extra time before this file's own safety net releases the page
+    place: 900
   };
+  /** The opening is over by this time after the page started loading (performance.now()). */
+  var LIMIT = 6500;
+  /** Shortest count worth showing: with less room left, the opening does not play at all. */
+  var MIN_COUNT = 600;
+  /** Fixed parts of the sequence in ms: before the count (fade-in wait + two frames + start) and the exit. */
+  var SEQUENCE = {
+    beforeCount: TIMING.firstSlideWait + 50 + TIMING.countStart,
+    exit: TIMING.countTick + TIMING.beforeExpand + TIMING.expand + TIMING.flatten + TIMING.place
+  };
+
+  /**
+   * Fits the opening inside LIMIT, from the moment this script starts: the count is shortened when
+   * the script starts late (slow network), and a hero photo that never loads stops holding the
+   * counter in time for the exit to finish by LIMIT.
+   * @param {number} now - performance.now() when the script starts.
+   * @returns {{skip: boolean, countDuration: number, imageDeadline: number}} skip: too late to play;
+   *   countDuration: ms of counting; imageDeadline: ms from now to stop waiting for the photo.
+   */
+  function plan(now) {
+    var room = LIMIT - now - SEQUENCE.beforeCount - SEQUENCE.exit;
+    if (room < MIN_COUNT) return { skip: true, countDuration: 0, imageDeadline: 0 };
+    return { skip: false, countDuration: Math.min(TIMING.countDuration, room), imageDeadline: LIMIT - now - SEQUENCE.exit };
+  }
+
+  window.DCOpening = { plan: plan, LIMIT: LIMIT, SEQUENCE: SEQUENCE };
   var HOLD_VALUE = 90;                                   // counter waits here for the hero photo
   var KITE_SPAN = 0.96;                                   // kite width ÷ window width (kite.mjs)
   var KITE_WIDTH = { min: 260, share: 0.34, max: 460 };   // on-screen kite width (px / share of the screen)
@@ -91,10 +115,16 @@
     return;
   }
 
+  var timing = plan(window.performance.now());
+  if (timing.skip) {
+    releaseNow();
+    return;
+  }
+
   // From here on this file owns the deadline: replace the head script's fixed 9 s safety net
   // with one sized for this intro (set the new one first, so there is never a gap).
-  var imageWaitLeft = Math.max(0, TIMING.maxImageWait - window.performance.now());
-  var ownDeadline = window.setTimeout(releaseNow, Math.max(TIMING.countDuration, imageWaitLeft) + TIMING.deadlineMargin);
+  var imageWaitLeft = timing.imageDeadline;
+  var ownDeadline = window.setTimeout(releaseNow, LIMIT - window.performance.now() + 300);
   window.clearTimeout(window.siteReleaseTimer);
   window.siteReleaseTimer = ownDeadline;
 
@@ -241,7 +271,7 @@
     var startedAt = window.performance.now();
     var shown = 0;
     var timer = window.setInterval(function () {
-      var progress = Math.min(1, (window.performance.now() - startedAt) / TIMING.countDuration);
+      var progress = Math.min(1, (window.performance.now() - startedAt) / timing.countDuration);
       var value = Math.round(100 * easeInOut(progress));
       if (!imageReady) value = Math.min(value, HOLD_VALUE);
       if (value !== shown) {

@@ -61,3 +61,14 @@ test('scripts read their labels from data attributes', () => {
   assert.match(read('assets/js/guide-filter.js'), /\[data-guide-grid\]/);
   assert.match(read('assets/js/intro.js'), /site:loaded/);
 });
+
+import { blend } from '../lib/contrast.mjs';
+
+test('secondary text (the muted token) reaches AA on the page and on cards', () => {
+  const m = css.match(/--color-muted: rgba\((\d+), (\d+), (\d+), ([\d.]+)\)/);
+  assert.ok(m, 'muted token');
+  const hex = '#' + [m[1], m[2], m[3]].map((n) => Number(n).toString(16).padStart(2, '0')).join('');
+  const alpha = Number(m[4]);
+  assert.equal(blend('#000000', 0.5, '#ffffff'), '#808080');
+  for (const bg of ['#f5f0e8', '#ede7db']) assert.ok(contrastRatio(blend(hex, alpha, bg), bg) >= 4.5, bg);
+});

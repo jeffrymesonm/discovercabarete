@@ -24,12 +24,13 @@
   <script>
     (function (root) {
       root.classList.add('js');
-      setTimeout(function () { root.classList.add('hero-in'); }, root.classList.contains('is-preloading') ? 9500 : 3500);
+      try { window.sessionStorage.setItem('dc-intro-seen', '1'); } catch (error) { /* no storage */ }
+      setTimeout(function () { root.classList.add('hero-in'); }, root.classList.contains('is-preloading') ? 7000 : 3500);
     })(document.documentElement);
   </script>
   <link rel="preload" href="../assets/fonts/shantell-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=5e085754e5">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=592291fe83">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://discovercabarete.com/"},{"@type":"ListItem","position":2,"name":"Excursions","item":"https://discovercabarete.com/excursions/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Excursions from Cabarete","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"TouristTrip","name":"Puerto Plata City Tour","description":"See the best of Puerto Plata with a guide, then wrap up with free time at Playa Dorada.","image":"https://discovercabarete.com/assets/img/excursions/city-tour.webp","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":12,"highPrice":30}}},{"@type":"ListItem","position":2,"item":{"@type":"TouristTrip","name":"Punta Rusia & Cayo Arena","description":"A full day on the north coast: a boat ride to Cayo Arena, a sandbar in the middle of the sea off Punta Rusia.","image":"https://discovercabarete.com/assets/img/excursions/punta-rusia.webp","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":85,"highPrice":123.95}}},{"@type":"ListItem","position":3,"item":{"@type":"TouristTrip","name":"Horseback Riding","description":"Ride along the beach and through the countryside, right into the sea.","image":"https://discovercabarete.com/assets/img/excursions/horseback.webp","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":60,"highPrice":85}}},{"@type":"ListItem","position":4,"item":{"@type":"TouristTrip","name":"Private Catamaran","description":"Four hours at sea from Sosúa beach, with the whole boat just for your group.","image":"https://discovercabarete.com/assets/img/excursions/boat-ocean-king.webp","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":1000,"highPrice":1300}}}]}</script>
 </head>

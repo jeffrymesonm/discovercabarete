@@ -23,3 +23,15 @@ export function contrastRatio(hexA, hexB) {
   const [light, dark] = [luminance(hexA), luminance(hexB)].sort((a, b) => b - a);
   return (light + 0.05) / (dark + 0.05);
 }
+
+/**
+ * The solid color a semi-transparent color shows over a background.
+ * @param {string} fgHex - Foreground color, #rrggbb.
+ * @param {number} alpha - Foreground opacity, 0–1.
+ * @param {string} bgHex - Background color, #rrggbb.
+ * @returns {string} The blended color, #rrggbb.
+ */
+export function blend(fgHex, alpha, bgHex) {
+  const channel = (hex, i) => parseInt(hex.slice(i, i + 2), 16);
+  return '#' + [1, 3, 5].map((i) => Math.round(alpha * channel(fgHex, i) + (1 - alpha) * channel(bgHex, i)).toString(16).padStart(2, '0')).join('');
+}

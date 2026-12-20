@@ -2,7 +2,7 @@
  * home.mjs — The home page, laid out like the Casa Canela template:
  * 1. hero: "Discover Cabarete" handwritten across the width (the <h1>), the lead, two buttons, the
  *    framed photo (no free video was found, so the hero is still) and two floating cards: Kite Beach
- *    and tonight's dance night (tonight.js);
+ *    and tonight's dance night (tonight.js; it names a venue, so it shows no stock photo);
  * 2. mood: one sentence about Cabarete over photos that follow the pointer (trail.js);
  * 3. the guide: every entry of the other pages, filterable by category (guide-filter.js);
  * 4. this week's dance nights; 5. the excursions with their lowest price; 6. getting around and tips.
@@ -105,7 +105,7 @@ export function render(lang) {
       <div class="float-card float-card--right" data-float="0.75" aria-hidden="true" data-tonight
            data-nights="${attr(nightsJson)}" data-day-names="${attr(JSON.stringify(DAY_NAMES[lang]))}" data-today-label="${attr(ui('home.today', lang))}">
         <div class="float-card__inner card">
-          ${img({ file: 'assets/img/intro/3.webp', lang, prefix, className: 'float-card__img', decorative: true })}
+          <span class="float-card__mark display">${esc(ui('home.tonightMark', lang))}</span>
           <p class="label card glass"><span class="label__text display" data-tonight-text>${esc(ui('home.tonightFallback', lang))}</span></p>
         </div>
       </div>

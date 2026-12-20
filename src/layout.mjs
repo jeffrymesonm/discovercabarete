@@ -18,14 +18,21 @@ const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 /**
  * Before first paint: flags JavaScript (the CSS hides what the scripts animate in) and shows the
  * hero anyway after a few seconds if the scripts never run (later on the home page while the
- * opening plays).
+ * opening plays). Inner pages also mark the session as seen, so a visitor who arrives on an inner
+ * page does not get the opening when they go to the home page afterwards.
+ * @param {string} pageId - Current page.
+ * @returns {string} The inline script.
  */
-const HEAD_SCRIPT = `<script>
+function headScript(pageId) {
+  const markSeen = pageId === 'home' ? '' : `
+      try { window.sessionStorage.setItem('dc-intro-seen', '1'); } catch (error) { /* no storage */ }`;
+  return `<script>
     (function (root) {
-      root.classList.add('js');
-      setTimeout(function () { root.classList.add('hero-in'); }, root.classList.contains('is-preloading') ? 9500 : 3500);
+      root.classList.add('js');${markSeen}
+      setTimeout(function () { root.classList.add('hero-in'); }, root.classList.contains('is-preloading') ? 7000 : 3500);
     })(document.documentElement);
   </script>`;
+}
 
 /**
  * The EN/ES switch: links to the same page in each language, the current one marked.
@@ -147,7 +154,7 @@ export function renderDocument({ pageId, lang, title, description, main, jsonLd,
   <meta property="og:description" content="${attr(description)}">
   <meta property="og:image" content="${attr(absoluteUrl(`/${image}`))}">
   <meta name="twitter:card" content="summary_large_image">
-  ${head}${HEAD_SCRIPT}
+  ${head}${headScript(pageId)}
   <link rel="preload" href="${prefix}assets/fonts/shantell-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${prefix}assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   ${sheets}

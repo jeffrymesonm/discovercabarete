@@ -24,12 +24,13 @@
   <script>
     (function (root) {
       root.classList.add('js');
-      setTimeout(function () { root.classList.add('hero-in'); }, root.classList.contains('is-preloading') ? 9500 : 3500);
+      try { window.sessionStorage.setItem('dc-intro-seen', '1'); } catch (error) { /* no storage */ }
+      setTimeout(function () { root.classList.add('hero-in'); }, root.classList.contains('is-preloading') ? 7000 : 3500);
     })(document.documentElement);
   </script>
   <link rel="preload" href="../assets/fonts/shantell-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=5e085754e5">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=592291fe83">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://discovercabarete.com/"},{"@type":"ListItem","position":2,"name":"Eat","item":"https://discovercabarete.com/eat/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Where to eat in Cabarete","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Restaurant","name":"La Casita de Papi","servesCuisine":"Seafood","description":"One of Cabarete’s best-known beachfront restaurants. Its signature dish is Shrimp a la Papi, in a creamy curry sauce.","address":{"@type":"PostalAddress","addressLocality":"Cabarete","addressCountry":"DO"}}},{"@type":"ListItem","position":2,"item":{"@type":"Restaurant","name":"Vagamundo Coffee & Waffles","servesCuisine":"Breakfast and coffee","description":"On the main street in central Cabarete, known for its creative waffles and its coffee from Dominican mountain farms.","address":{"@type":"PostalAddress","addressLocality":"Cabarete","addressCountry":"DO"}}},{"@type":"ListItem","position":3,"item":{"@type":"Restaurant","name":"Gordito’s Fresh Mex","servesCuisine":"Mexican","description":"On the main road in central Cabarete: fish tacos made with mahi caught that morning, and slow-braised carnitas.","address":{"@type":"PostalAddress","addressLocality":"Cabarete","addressCountry":"DO"}}},{"@type":"ListItem","position":4,"item":{"@type":"Restaurant","name":"Casa Tuvà","servesCuisine":"Italian and Mediterranean","description":"Mediterranean-inspired cooking with fresh local ingredients, a choice for a romantic dinner or a special night out.","address":{"@type":"PostalAddress","addressLocality":"Cabarete","addressCountry":"DO"}}},{"@type":"ListItem","position":5,"item":{"@type":"Restaurant","name":"Pomodoro","servesCuisine":"Pizza","description":"Wood-fired Neapolitan pizza on the beach in central Cabarete.","address":{"@type":"PostalAddress","addressLocality":"Cabarete","addressCountry":"DO"}}}]}</script>
 </head>

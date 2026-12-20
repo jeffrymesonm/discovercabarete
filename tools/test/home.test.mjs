@@ -73,3 +73,11 @@ test('the opening lands on the same photo the hero shows', () => {
     assert.equal(copy, hero);
   }
 });
+
+test('the tonight card names a venue, so it shows no stock photo', () => {
+  for (const l of LANGS) {
+    const card = page('home', l).match(/<div class="float-card float-card--right"[\s\S]*?data-tonight-text[\s\S]*?<\/div>\s*<\/div>/)[0];
+    assert.doesNotMatch(card, /<img\b/, l);
+    assert.match(card, /float-card__mark/, l);
+  }
+});
