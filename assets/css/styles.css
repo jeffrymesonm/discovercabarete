@@ -595,7 +595,7 @@ button {
   color: var(--color-fg);
 }
 
-.lang-switch__option[aria-pressed="true"] {
+.lang-switch__option[aria-current="true"] {
   background: var(--color-fg);
   color: var(--color-bg);
 }
@@ -624,7 +624,7 @@ button {
   color: var(--color-bg);
 }
 
-.lang-switch--menu .lang-switch__option[aria-pressed="true"] {
+.lang-switch--menu .lang-switch__option[aria-current="true"] {
   background: var(--color-bg);
   color: var(--color-fg);
 }

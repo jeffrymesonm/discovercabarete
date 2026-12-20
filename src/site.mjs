@@ -93,7 +93,10 @@ export function rootPrefix(id, lang) {
  * @returns {string} Relative URL ending in "/", or "./" for the same folder.
  */
 export function relativeHref(fromId, fromLang, toId, toLang) {
+  const from = segments(fromId, fromLang);
   const target = segments(toId, toLang);
-  const href = rootPrefix(fromId, fromLang) + target.map((part) => `${part}/`).join('');
+  let common = 0;
+  while (common < from.length && common < target.length && from[common] === target[common]) common += 1;
+  const href = '../'.repeat(from.length - common) + target.slice(common).map((part) => `${part}/`).join('');
   return href || './';
 }
