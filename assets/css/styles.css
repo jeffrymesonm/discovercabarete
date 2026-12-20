@@ -534,9 +534,9 @@ button {
   gap: 0.5rem;
 }
 
-/* Very narrow phones: the brand, the "Excursions" button and the menu button don't fit on one row,
-   so the bar drops "Excursions" (the hero button and the menu still lead there). */
-@media (max-width: 359px) {
+/* Phones: the brand, the "Excursions" button and the menu button don't fit on one row, so the bar
+   drops "Excursions" (the hero button and the menu still lead there). */
+@media (max-width: 479px) {
   .site-nav__cta {
     display: none;
   }
@@ -1488,10 +1488,11 @@ button {
   text-underline-offset: 0.2em;
 }
 
-/* Dance nights: one card per night, Tuesday to Friday. */
+/* Dance nights: one card per night, Tuesday to Friday. On phones one row each (day, then place);
+   from 768 px four cards side by side. */
 .nights {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--gap);
   margin: 0;
   padding: 0;
@@ -1500,9 +1501,11 @@ button {
 
 .night {
   display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: 1.5rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 1rem 1.25rem;
   border-radius: var(--radius);
   box-shadow: var(--shadow-xl);
 }
@@ -1609,6 +1612,12 @@ button {
   color: var(--color-muted);
 }
 
+/* Wide tables scroll sideways inside their card instead of widening the page. */
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 .price-table {
   width: 100%;
   border-collapse: collapse;
@@ -1624,7 +1633,7 @@ button {
 
 .price-table th,
 .price-table td {
-  padding: 0.55rem 0.5rem;
+  padding: 0.55rem 0.35rem;
   border-bottom: 1px solid var(--color-card);
   text-align: left;
   font-variant-numeric: tabular-nums;
@@ -1732,6 +1741,13 @@ button {
 
   .nights {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .night {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 1.5rem;
   }
 
   .boats {

@@ -146,7 +146,8 @@ html.is-preloading:not(.preloader-done) {
   display: flex;
   color: var(--color-bg);
   font-family: var(--font-display);
-  font-variation-settings: var(--display-axes);
+  /* No bouncing baseline here: the digits roll inside 1em-tall slots. */
+  font-variation-settings: "INFM" 100, "BNCE" 0, "SPAC" 0;
   font-size: 2.25rem;
   font-weight: 600;
   line-height: 1;

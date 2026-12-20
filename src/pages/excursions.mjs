@@ -20,22 +20,22 @@ function priceTable(e, lang) {
   const caption = `<caption>${esc(t(e.priceUnit, lang))}</caption>`;
   if (e.boats) {
     const rows = e.boats.map((b) => `<tr><th scope="row">${esc(b.name)}</th><td>${formatUsd(b.usd)}</td><td>${b.included}</td><td>+${formatUsd(b.extraUsd)}</td></tr>`).join('\n              ');
-    return `<table class="price-table">
+    return `<div class="table-wrap"><table class="price-table">
               ${caption}
               <thead><tr><th scope="col">${esc(ui('excursions.boat', lang))}</th><th scope="col">${esc(ui('excursions.wholeBoat', lang))}</th><th scope="col">${esc(ui('excursions.people', lang))}</th><th scope="col">${esc(ui('excursions.extra', lang))}</th></tr></thead>
               <tbody>
               ${rows}
               </tbody>
-            </table>`;
+            </table></div>`;
   }
   const rows = e.prices.map((p) => `<tr><th scope="row">${esc(t(p.group, lang))}</th><td>${formatUsd(p.usd)}</td></tr>`).join('\n              ');
-  return `<table class="price-table">
+  return `<div class="table-wrap"><table class="price-table">
               ${caption}
               <thead><tr><th scope="col">${esc(ui('excursions.group', lang))}</th><th scope="col">${esc(ui('excursions.perPerson', lang))}</th></tr></thead>
               <tbody>
               ${rows}
               </tbody>
-            </table>`;
+            </table></div>`;
 }
 
 /**
