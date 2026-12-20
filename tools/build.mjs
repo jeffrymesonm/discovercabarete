@@ -6,6 +6,7 @@
  * - the 8 pages in English (root) and Spanish (/es/), each a folder with an index.html;
  * - 404.html (root-absolute links: GitHub Pages serves it at any depth);
  * - sitemap.xml (with language alternates), robots.txt and llms.txt (a summary for AI assistants);
+ * - assets/css/kite.css (the shapes of the home page's opening, from tools/lib/kite.mjs);
  * - docs/media-credits.md (who made each photo; docs/ is not published).
  * Generated pages and sitemap.xml carry the GENERATED banner on line 2: edit src/, never the output.
  * Local styles and scripts get ?v=<content hash>.
@@ -44,7 +45,8 @@ import { TIPS, USEFUL_SITES } from '../src/data/tips.mjs';
 import { MEDIA } from '../src/data/media.mjs';
 import { checkEntries } from './lib/data-check.mjs';
 import { checkOutput } from './lib/output-check.mjs';
-import { versionAssets } from './lib/assets.mjs';
+import { versionAssets, assetVersion, textVersion } from './lib/assets.mjs';
+import { kiteCss } from './lib/kite.mjs';
 import { sitemapXml, absoluteUrl } from './lib/seo.mjs';
 import { ROOT } from './lib/image-size.mjs';
 
@@ -155,14 +157,17 @@ function generatedFiles(dir, base = '') {
 export function build({ root = ROOT, outDir = root } = {}) {
   validate();
   const out = new Map();
+  out.set('assets/css/kite.css', kiteCss());
+  // Files the build writes are versioned from what it is about to write, not from the disk.
+  const versionOf = (rel) => (out.has(rel) ? textVersion(out.get(rel)) : assetVersion(path.join(root, rel)));
   for (const page of PAGES) {
     for (const lang of LANGS) {
       const file = pageFile(page.id, lang);
       const html = renderDocument({ pageId: page.id, lang, ...RENDERERS[page.id].render(lang) });
-      out.set(file, withBanner(versionAssets(html, root, file)));
+      out.set(file, withBanner(versionAssets(html, root, file, versionOf)));
     }
   }
-  out.set('404.html', withBanner(versionAssets(renderNotFound(), root, '404.html')));
+  out.set('404.html', withBanner(versionAssets(renderNotFound(), root, '404.html', versionOf)));
   out.set('sitemap.xml', withBanner(sitemapXml()));
   out.set('robots.txt', robotsTxt());
   out.set('llms.txt', llmsTxt());

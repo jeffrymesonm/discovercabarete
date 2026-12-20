@@ -21,6 +21,7 @@
   <meta property="og:description" content="A guide to Cabarete, Dominican Republic, for visitors: where to eat, where to dance each night, things to do, excursions, events and how to get around.">
   <meta property="og:image" content="https://discovercabarete.com/assets/img/hero-poster.webp">
   <meta name="twitter:card" content="summary_large_image">
+  <script src="assets/js/intro-gate.js?v=7a1f26e077"></script>
   <script>
     (function (root) {
       root.classList.add('js');
@@ -30,6 +31,8 @@
   <link rel="preload" href="assets/fonts/shantell-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css?v=5faef1f7f8">
+  <link rel="stylesheet" href="assets/css/preloader.css?v=cd4be57b1d">
+  <link rel="stylesheet" href="assets/css/kite.css?v=1279c7d7c2">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Discover Cabarete","url":"https://discovercabarete.com/","inLanguage":"en","description":"A guide to Cabarete, Dominican Republic, for visitors: where to eat, where to dance each night, things to do, excursions, events and how to get around."}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://discovercabarete.com/"}]}</script>
 </head>
@@ -52,7 +55,23 @@
       <span class="backdrop__shape"></span>
     </div>
   </div>
-  
+  <div class="preloader" aria-hidden="true" data-preloader>
+    <div class="preloader__bg"></div>
+    <div class="preloader__window" data-preloader-window>
+      <img data-preloader-hero class="preloader__hero" src="assets/img/hero-poster.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+      <div class="preloader__slides" data-preloader-slides>
+        <img class="is-active" src="assets/img/intro/1.webp" width="765" height="510" alt="" loading="lazy" decoding="async">
+        <img src="assets/img/intro/2.webp" width="900" height="600" alt="" loading="lazy" decoding="async">
+        <img src="assets/img/intro/3.webp" width="900" height="600" alt="" loading="lazy" decoding="async">
+        <img src="assets/img/intro/4.webp" width="900" height="600" alt="" loading="lazy" decoding="async">
+        <img src="assets/img/intro/5.webp" width="900" height="600" alt="" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="preloader__meta">
+      <div class="preloader__bar" data-preloader-bar></div>
+      <div class="preloader__count" data-preloader-count></div>
+    </div>
+  </div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-nav" data-menu-root>
@@ -536,6 +555,7 @@
   <script src="assets/js/fit-text.js?v=68af005f19"></script>
   <script src="assets/js/words.js?v=61d566e81c"></script>
   <script src="assets/js/intro.js?v=886255ab3a"></script>
+  <script src="assets/js/preloader.js?v=f0e5d8bb05"></script>
   <script src="assets/js/trail.js?v=c40f3395b3"></script>
   <script src="assets/js/guide-filter.js?v=035c32bcbf"></script>
   <script src="assets/js/tonight.js?v=24d7a906e6"></script>

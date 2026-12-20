@@ -6,7 +6,8 @@
  * 2. mood: one sentence about Cabarete over photos that follow the pointer (trail.js);
  * 3. the guide: every entry of the other pages, filterable by category (guide-filter.js);
  * 4. this week's dance nights; 5. the excursions with their lowest price; 6. getting around and tips.
- * The opening (the kite window) is added by plan Task 9.
+ * Before all that, on the first view of the session, the opening: a kite-shaped window of photos
+ * that lands on the hero frame (intro-gate.js decides, preloader.js plays it).
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
 import { breadcrumbNode, websiteNode } from '../../tools/lib/schema.mjs';
@@ -22,6 +23,9 @@ import { EVENTS } from '../data/events.mjs';
 
 /** Photos of the pointer trail. */
 const TRAIL = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `assets/img/trail/${n}.webp`);
+
+/** Photos the kite window cycles through during the opening. */
+const INTRO = [1, 2, 3, 4, 5].map((n) => `assets/img/intro/${n}.webp`);
 
 /** Guide filters, in order. */
 const CATEGORIES = ['eat', 'dance', 'activities', 'excursions', 'events'];
@@ -217,6 +221,20 @@ export function render(lang) {
       </div>
     </section>`;
 
+  const preloader = `<div class="preloader" aria-hidden="true" data-preloader>
+    <div class="preloader__bg"></div>
+    <div class="preloader__window" data-preloader-window>
+      ${img({ file: 'assets/img/hero-poster.webp', lang, prefix, className: 'preloader__hero', decorative: true }).replace('<img ', '<img data-preloader-hero ')}
+      <div class="preloader__slides" data-preloader-slides>
+        ${INTRO.map((file, i) => img({ file, lang, prefix, className: i === 0 ? 'is-active' : undefined, decorative: true })).join('\n        ')}
+      </div>
+    </div>
+    <div class="preloader__meta">
+      <div class="preloader__bar" data-preloader-bar></div>
+      <div class="preloader__count" data-preloader-count></div>
+    </div>
+  </div>`;
+
   const main = `<main id="main" data-menu-inert>
     ${hero}
 
@@ -233,6 +251,9 @@ export function render(lang) {
   return {
     title: ui('page.home.title', lang), description: ui('page.home.description', lang), main,
     jsonLd: [websiteNode(lang), breadcrumbNode('home', lang)],
-    scripts: ['intro', 'trail', 'guide-filter', 'tonight'],
+    scripts: ['intro', 'preloader', 'trail', 'guide-filter', 'tonight'],
+    styles: ['preloader', 'kite'],
+    head: `<script src="${prefix}assets/js/intro-gate.js"></script>\n  `,
+    bodyStart: preloader,
   };
 }

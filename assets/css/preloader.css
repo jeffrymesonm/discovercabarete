@@ -14,7 +14,7 @@ html.is-preloading:not(.preloader-done) {
 .preloader {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 1500; /* above the fixed bar (1000), below the skip link (2000) */
   display: none;
 }
 
@@ -197,4 +197,12 @@ html.is-preloading:not(.preloader-done) {
   .preloader {
     display: none !important;
   }
+}
+
+/* While the opening plays, the hero frame skips its own fade-in: the window lands on it, so it must
+   already be in place when the preloader hands over. */
+.js.is-preloading .hero__media {
+  opacity: 1;
+  transform: none;
+  transition: none;
 }

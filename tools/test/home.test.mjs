@@ -51,3 +51,25 @@ test('the home loads the scripts its pieces need', () => {
   const h = page('home', 'en');
   for (const s of ['intro', 'trail', 'guide-filter', 'tonight', 'scroll-effects']) assert.match(h, new RegExp(`assets/js/${s}\\.js\\?v=`), s);
 });
+
+test('the opening exists only on the home page, and only JavaScript starts it', () => {
+  for (const l of LANGS) {
+    const h = page('home', l);
+    assert.doesNotMatch(h.match(/<html[^>]*>/)[0], /is-preloading/);
+    assert.match(h, /data-preloader/);
+    assert.match(h, /assets\/js\/intro-gate\.js\?v=/);
+    assert.match(h, /assets\/css\/kite\.css\?v=/);
+  }
+  for (const id of ['eat', 'dance', 'activities', 'excursions', 'events', 'getting-around', 'tips']) {
+    for (const l of LANGS) assert.doesNotMatch(page(id, l), /preloader\.js|intro-gate\.js|data-preloader/, `${id}/${l}`);
+  }
+});
+
+test('the opening lands on the same photo the hero shows', () => {
+  for (const l of LANGS) {
+    const h = page('home', l);
+    const copy = h.match(/<img[^>]*data-preloader-hero[^>]*>/)[0].match(/src="([^"]+)"/)[1];
+    const hero = h.match(/data-hero-media[\s\S]*?<img[^>]*src="([^"]+)"/)[1];
+    assert.equal(copy, hero);
+  }
+});

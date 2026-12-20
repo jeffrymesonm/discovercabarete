@@ -13,8 +13,16 @@ import path from 'node:path';
  * @returns {string} The version.
  */
 export function assetVersion(absPath) {
-  const text = fs.readFileSync(absPath, 'utf8').replace(/\r\n/g, '\n');
-  return createHash('sha256').update(text).digest('hex').slice(0, 10);
+  return textVersion(fs.readFileSync(absPath, 'utf8'));
+}
+
+/**
+ * Version of a text: the first 10 hex digits of its SHA-256 with LF line endings.
+ * @param {string} text - File contents.
+ * @returns {string} The version.
+ */
+export function textVersion(text) {
+  return createHash('sha256').update(text.replace(/\r\n/g, '\n')).digest('hex').slice(0, 10);
 }
 
 /**
