@@ -7,6 +7,7 @@ import { media } from './data/media.mjs';
 import { rootPrefix, relativeHref } from './site.mjs';
 import { t } from './text.mjs';
 import { ui } from './i18n/ui.mjs';
+import { DAY_NAMES } from './data/dance.mjs';
 
 /**
  * The phase-1 booking label. The only place it is written: phase 2 replaces this function.
@@ -77,4 +78,16 @@ export function nextLinks(pageId, lang, items) {
         ${links}
       </ul>
     </nav>`;
+}
+
+/**
+ * Weekdays written as a phrase: "Wednesday and Thursday" / "Miércoles y jueves" (Spanish writes
+ * day names in lower case inside a sentence).
+ * @param {number[]} days - Weekdays, 0 = Sunday.
+ * @param {string} lang - Language code.
+ * @returns {string} The phrase.
+ */
+export function dayList(days, lang) {
+  const names = days.map((d, i) => (lang === 'es' && i > 0 ? DAY_NAMES[lang][d].toLowerCase() : DAY_NAMES[lang][d]));
+  return names.length > 1 ? `${names.slice(0, -1).join(', ')} ${ui('dance.and', lang)} ${names[names.length - 1]}` : names[0];
 }

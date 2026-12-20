@@ -4,7 +4,7 @@
  */
 import { esc } from '../../tools/lib/html.mjs';
 import { breadcrumbNode } from '../../tools/lib/schema.mjs';
-import { pageHero, nextLinks } from '../components.mjs';
+import { pageHero, nextLinks, dayList } from '../components.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
 import { VENUES, NIGHTS, DAY_NAMES } from '../data/dance.mjs';
@@ -20,8 +20,7 @@ export function render(lang) {
           <p class="night__venue">${esc(venue(n.venue).name)}</p>
         </li>`).join('\n        ');
   const places = VENUES.map((v, i) => {
-    const days = NIGHTS.filter((n) => n.venue === v.id).map((n) => DAY_NAMES[lang][n.day]);
-    const when = days.length > 1 ? `${days.slice(0, -1).join(', ')} ${ui('dance.and', lang)} ${days[days.length - 1]}` : days[0];
+    const when = dayList(NIGHTS.filter((n) => n.venue === v.id).map((n) => n.day), lang);
     return `<article class="info-card card" data-reveal style="--delay: ${i * 80}ms">
           <h3 class="info-card__title display">${esc(v.name)}</h3>
           <p class="info-card__meta">${esc(when)}</p>

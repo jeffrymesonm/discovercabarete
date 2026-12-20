@@ -1,0 +1,53 @@
+import { test, before } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { build } from '../build.mjs';
+import { LANGS, pageFile } from '../../src/site.mjs';
+import { ROOT } from '../lib/image-size.mjs';
+
+let outDir;
+const page = (id, lang) => fs.readFileSync(path.join(outDir, pageFile(id, lang)), 'utf8');
+const filterValues = (h) => [...h.matchAll(/data-filter="([^"]+)"/g)].map((m) => m[1]);
+const cardsIn = (h, c) => (h.match(new RegExp(`data-category="${c}"`, 'g')) || []).length;
+const cardCount = (h) => (h.match(/data-category="/g) || []).length;
+
+before(() => {
+  outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dc-home-'));
+  build({ root: ROOT, outDir });
+});
+
+test('the brand is the handwritten h1 that fills the width', () => {
+  for (const l of LANGS) assert.match(page('home', l), /<h1[^>]*data-fit[^>]*>\s*Discover Cabarete\s*<\/h1>/);
+});
+
+test('the guide filters, in order, and at least one card per category', () => {
+  for (const l of LANGS) {
+    const h = page('home', l);
+    assert.deepEqual(filterValues(h), ['all', 'eat', 'dance', 'activities', 'excursions', 'events']);
+    for (const c of ['eat', 'dance', 'activities', 'excursions', 'events']) assert.ok(cardsIn(h, c) >= 1, `${l} ${c}`);
+  }
+  assert.equal(cardCount(page('home', 'en')), cardCount(page('home', 'es')));
+});
+
+test('the filter status sentences are written in the page language', () => {
+  assert.match(page('home', 'es'), /data-filter-status data-status-one="[^"]*1[^"]*" data-status-many="[^"]*\{n\}[^"]*"/);
+});
+
+test('without JavaScript the tonight card shows the week', () => {
+  for (const l of LANGS) {
+    const text = page('home', l).match(/data-tonight-text>([^<]*)</)[1].trim();
+    assert.ok(text.length > 0, l);
+  }
+  assert.match(page('home', 'en'), /data-tonight-text>Tuesday to Friday · dance nights</);
+});
+
+test('the hero frame shows the still photo, first to load', () => {
+  assert.match(page('home', 'en'), /data-hero-media[\s\S]*?<img[^>]*src="assets\/img\/hero-poster\.webp\?*[^"]*"[^>]*fetchpriority="high"/);
+});
+
+test('the home loads the scripts its pieces need', () => {
+  const h = page('home', 'en');
+  for (const s of ['intro', 'trail', 'guide-filter', 'tonight', 'scroll-effects']) assert.match(h, new RegExp(`assets/js/${s}\\.js\\?v=`), s);
+});

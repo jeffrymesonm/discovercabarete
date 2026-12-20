@@ -74,3 +74,12 @@ test('page header: the handwritten h1, the quick answer and the page photo', () 
   assert.ok(html.includes(ui('page.eat.lead', 'en')));
   assert.match(html, /src="\.\.\/assets\/img\/pages\/eat\.webp"/);
 });
+
+import { dayList } from '../../src/components.mjs';
+
+test('day lists read naturally in each language', () => {
+  assert.equal(dayList([2], 'en'), 'Tuesday');
+  assert.equal(dayList([3, 4], 'en'), 'Wednesday and Thursday');
+  assert.equal(dayList([3, 4], 'es'), 'Miércoles y jueves');
+  assert.equal(dayList([2, 3, 5], 'es'), 'Martes, miércoles y viernes');
+});

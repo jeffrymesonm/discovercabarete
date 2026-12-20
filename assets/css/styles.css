@@ -785,7 +785,8 @@ button {
   background: rgba(18, 40, 43, 0.05);
 }
 
-.hero__video {
+.hero__video,
+.hero__image {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1029,20 +1030,81 @@ button {
   display: none;
 }
 
+/* Guide card: a photo (or the category written by hand) above the name and one line of detail.
+   The whole card is the link. */
 .guide-item__card {
   position: relative;
-  padding: var(--pad);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+  padding: var(--pad) var(--pad) 1rem;
   border-radius: var(--radius);
   box-shadow: var(--shadow-xl);
   overflow: hidden;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.guide-item__card:hover {
+  transform: translateY(-3px);
 }
 
 .guide-item__img {
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: var(--radius);
+  border-radius: calc(var(--radius) - var(--pad));
+}
+
+.guide-item__mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  border-radius: calc(var(--radius) - var(--pad));
+  background: linear-gradient(135deg, rgba(11, 107, 116, 0.16), rgba(11, 107, 116, 0.05));
+  color: var(--color-accent);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.guide-item__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-inline: 0.75rem;
+}
+
+.guide-item__title {
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.guide-item__meta {
+  color: var(--color-accent-dark);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.guide-item__text {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Four excursions, then two planning cards, under the guide. */
+.highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.section__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
 }
 
 /* Cards that a filter brings back slide in one after another (--order set by guide-filter.js). */
@@ -1071,6 +1133,18 @@ button {
 @media (min-width: 768px) {
   .filters {
     margin-top: 0.75rem;
+  }
+
+  .guide-item__title {
+    font-size: 1.4rem;
+  }
+
+  .highlight-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .highlight-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .guide-grid {
