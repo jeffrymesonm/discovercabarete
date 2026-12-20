@@ -4,7 +4,7 @@
 import { esc, attr } from '../tools/lib/html.mjs';
 import { imageSize } from '../tools/lib/image-size.mjs';
 import { media } from './data/media.mjs';
-import { rootPrefix } from './site.mjs';
+import { rootPrefix, relativeHref } from './site.mjs';
 import { t } from './text.mjs';
 import { ui } from './i18n/ui.mjs';
 
@@ -60,4 +60,21 @@ export function pageHero({ pageId, lang }) {
         </div>
       </figure>
     </header>`;
+}
+
+/**
+ * "Keep exploring": links to the next useful pages, closing every inner page.
+ * @param {string} pageId - Current page.
+ * @param {string} lang - Language code.
+ * @param {Array<{page: string, key: string}>} items - Target page and its link text key.
+ * @returns {string} Markup.
+ */
+export function nextLinks(pageId, lang, items) {
+  const links = items.map(({ page, key }, i) => `<li><a class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" href="${attr(relativeHref(pageId, lang, page, lang))}">${esc(ui(key, lang))}</a></li>`).join('\n        ');
+  return `<nav class="next container" aria-labelledby="next-title">
+      <h2 class="next__title display" id="next-title">${esc(ui('next.title', lang))}</h2>
+      <ul class="next__links">
+        ${links}
+      </ul>
+    </nav>`;
 }
