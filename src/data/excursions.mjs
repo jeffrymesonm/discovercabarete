@@ -1,0 +1,126 @@
+/**
+ * excursions.mjs — The four excursions of the guide (City Tour, Punta Rusia, horseback riding and
+ * private catamarans), with their prices.
+ *
+ * Source: sgcaribbeantransfertours llms.txt and excursions.html, checked 2026-12-20. The operator
+ * is never named or linked on the site (phase 1 decision), so the source is internal.
+ * Only catamarans are listed (the user asked for "los catamaranes", not the yachts), and nothing
+ * about the boats beyond this table. No deposits or payment methods: those belong to booking.
+ */
+
+const SG = [{ by: 'internal', note: 'sgcaribbeantransfertours llms.txt + excursions.html', checked: '2026-12-20' }];
+
+const PICKUP = {
+  en: 'Pickup at your hotel in Cabarete and the ride back included',
+  es: 'Recogida en tu hotel de Cabarete y regreso incluidos',
+};
+
+const PER_PERSON = { en: 'Price per person, by group size', es: 'Precio por persona, según el tamaño del grupo' };
+
+/** Group-size labels shared by the per-person tables. */
+const GROUP = {
+  '1-2': { en: '1–2 people', es: '1–2 personas' },
+  '3-5': { en: '3–5 people', es: '3–5 personas' },
+  '6-14': { en: '6–14 people', es: '6–14 personas' },
+  '15-50': { en: '15–50 people', es: '15–50 personas' },
+  '4': { en: '4 people', es: '4 personas' },
+  '5-10': { en: '5–10 people', es: '5–10 personas' },
+  '11-50': { en: '11–50 people', es: '11–50 personas' },
+};
+
+export const EXCURSIONS = [
+  {
+    id: 'city-tour',
+    name: { en: 'Puerto Plata City Tour', es: 'City Tour por Puerto Plata' },
+    summary: {
+      en: 'See the best of Puerto Plata with a guide, then wrap up with free time at Playa Dorada.',
+      es: 'Conoce lo mejor de Puerto Plata con un guía y termina con tiempo libre en Playa Dorada.',
+    },
+    facts: [
+      { en: 'With a guide', es: 'Con guía' },
+      { en: 'Ends with free time at Playa Dorada', es: 'Termina con tiempo libre en Playa Dorada' },
+      PICKUP,
+    ],
+    photo: { src: 'assets/img/excursions/city-tour.webp', alt: { en: 'Puerto Plata city tour', es: 'City tour por Puerto Plata' } },
+    priceUnit: PER_PERSON,
+    prices: [
+      { group: GROUP['1-2'], usd: 30 },
+      { group: GROUP['3-5'], usd: 20 },
+      { group: GROUP['6-14'], usd: 15 },
+      { group: GROUP['15-50'], usd: 12 },
+    ],
+    from: { usd: 12, condition: { en: 'per person, groups of 15+', es: 'por persona, grupos de 15 o más' } },
+    sources: SG,
+  },
+  {
+    id: 'punta-rusia',
+    name: { en: 'Punta Rusia & Cayo Arena', es: 'Punta Rusia y Cayo Arena' },
+    summary: {
+      en: 'A full day on the north coast: a boat ride to Cayo Arena, a sandbar in the middle of the sea off Punta Rusia.',
+      es: 'Un día completo en la costa norte: paseo en barco a Cayo Arena, un banco de arena en medio del mar frente a Punta Rusia.',
+    },
+    facts: [
+      { en: 'Full day, 8:00 AM to 5:30 PM', es: 'Día completo, de 8:00 AM a 5:30 PM' },
+      { en: 'Dominican buffet lunch and drinks included', es: 'Almuerzo buffet dominicano y bebidas incluidos' },
+      { en: 'From 4 people', es: 'Desde 4 personas' },
+      PICKUP,
+    ],
+    photo: { src: 'assets/img/excursions/punta-rusia.webp', alt: { en: 'Cayo Arena sandbar off Punta Rusia', es: 'Banco de arena de Cayo Arena frente a Punta Rusia' } },
+    priceUnit: PER_PERSON,
+    prices: [
+      { group: GROUP['4'], usd: 123.95 },
+      { group: GROUP['5-10'], usd: 100 },
+      { group: GROUP['11-50'], usd: 85 },
+    ],
+    from: { usd: 85, condition: { en: 'per person, groups of 11+', es: 'por persona, grupos de 11 o más' } },
+    sources: SG,
+  },
+  {
+    id: 'horseback',
+    name: { en: 'Horseback Riding', es: 'Cabalgata' },
+    summary: {
+      en: 'Ride along the beach and through the countryside, right into the sea.',
+      es: 'Cabalga por la playa y por el campo, hasta entrar en el mar.',
+    },
+    facts: [
+      { en: '1 h 30', es: '1 h 30' },
+      { en: 'Shared with other visitors', es: 'Compartida con otros visitantes' },
+      PICKUP,
+    ],
+    photo: { src: 'assets/img/excursions/horseback.webp', alt: { en: 'Horseback riding on the beach', es: 'Cabalgata por la playa' } },
+    priceUnit: PER_PERSON,
+    prices: [
+      { group: GROUP['1-2'], usd: 85 },
+      { group: GROUP['3-5'], usd: 70 },
+      { group: GROUP['6-14'], usd: 65 },
+      { group: GROUP['15-50'], usd: 60 },
+    ],
+    from: { usd: 60, condition: { en: 'per person, groups of 15+', es: 'por persona, grupos de 15 o más' } },
+    sources: SG,
+  },
+  {
+    id: 'catamaran',
+    name: { en: 'Private Catamaran', es: 'Catamarán privado' },
+    summary: {
+      en: 'Four hours at sea from Sosúa beach, with the whole boat just for your group.',
+      es: 'Cuatro horas en el mar desde la playa de Sosúa, con el barco entero solo para tu grupo.',
+    },
+    facts: [
+      { en: '4 hours from Sosúa beach', es: '4 horas desde la playa de Sosúa' },
+      { en: 'Only your group on board', es: 'Solo tu grupo a bordo' },
+      { en: 'Snorkeling included', es: 'Snorkel incluido' },
+      { en: 'Transport to Sosúa beach not included', es: 'El transporte hasta la playa de Sosúa no está incluido' },
+    ],
+    photo: { src: 'assets/img/excursions/boat-ocean-king.webp', alt: { en: 'The Ocean King IV catamaran', es: 'El catamarán The Ocean King IV' } },
+    priceUnit: { en: 'Price for the whole boat', es: 'Precio por el barco entero' },
+    prices: [],
+    boats: [
+      { name: 'The Ocean King IV', usd: 1000, included: 15, extraUsd: 45, photo: { src: 'assets/img/excursions/boat-ocean-king.webp', alt: { en: 'The Ocean King IV catamaran', es: 'El catamarán The Ocean King IV' } } },
+      { name: 'Fountaine Pajot 43 ft', usd: 1100, included: 15, extraUsd: 25, photo: { src: 'assets/img/excursions/boat-fp43.webp', alt: { en: 'Fountaine Pajot 43 ft catamaran', es: 'Catamarán Fountaine Pajot de 43 pies' } } },
+      { name: 'Libreterre 52 ft', usd: 1250, included: 20, extraUsd: 25, photo: { src: 'assets/img/excursions/boat-libreterre.webp', alt: { en: 'Libreterre 52 ft catamaran', es: 'Catamarán Libreterre de 52 pies' } } },
+      { name: 'Catamaran with jacuzzi', usd: 1300, included: 15, extraUsd: 30, photo: { src: 'assets/img/excursions/boat-cat-jacuzzi.webp', alt: { en: 'Catamaran with jacuzzi', es: 'Catamarán con jacuzzi' } } },
+    ],
+    from: { usd: 1000, condition: { en: 'whole boat, up to 15 people', es: 'barco entero, hasta 15 personas' } },
+    sources: SG,
+  },
+];
