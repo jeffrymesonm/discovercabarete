@@ -81,3 +81,20 @@ test('the tonight card names a venue, so it shows no stock photo', () => {
     assert.match(card, /float-card__mark/, l);
   }
 });
+
+test('no promise of dancing "tonight" or "each night" outside the tonight card', () => {
+  const h = page('home', 'en');
+  assert.doesNotMatch(h, /Dance tonight/);
+  assert.match(h, /Where to dance/);
+  assert.doesNotMatch(page('home', 'en'), /each night/);
+  assert.doesNotMatch(page('home', 'es'), /cada noche|esta noche/i);
+});
+
+test('card links are named by their title, not by the photo description', () => {
+  const grid = page('home', 'en').match(/data-guide-grid>[\s\S]*?<\/ul>/)[0];
+  for (const tag of grid.match(/<img\b[^>]*>/g)) assert.match(tag, /alt=""/);
+});
+
+test('guide cards do not repeat the booking label', () => {
+  assert.doesNotMatch(page('home', 'en'), /guide-item__meta">Booking opens soon</);
+});

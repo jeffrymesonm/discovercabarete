@@ -95,10 +95,22 @@ test('Spanish pages are in Spanish', () => {
 
 test('getting around: three groups, seven options, the walkable note first', () => {
   const en = page('getting-around', 'en');
-  for (const heading of ['Public transport', 'Private taxi', 'Between provinces']) assert.match(en, new RegExp(`<h2[^>]*>${heading}</h2>`), heading);
+  for (const heading of ['Public transport', 'Private transport', 'Between provinces']) assert.match(en, new RegExp(`<h2[^>]*>${heading}</h2>`), heading);
   assert.equal(count(en, 'class="info-card__title'), 7);
   assert.ok(en.indexOf('Cabarete is a walkable town') < en.indexOf('Carritos'));
   const es = page('getting-around', 'es');
-  for (const heading of ['Transporte público', 'Taxi privado', 'Entre provincias']) assert.match(es, new RegExp(`<h2[^>]*>${heading}</h2>`), heading);
+  for (const heading of ['Transporte público', 'Transporte privado', 'Entre provincias']) assert.match(es, new RegExp(`<h2[^>]*>${heading}</h2>`), heading);
   assert.ok(es.includes('Hay transporte a Samaná dos veces al día.'));
+});
+
+test('a photo of another place says where it was taken', () => {
+  assert.match(page('activities', 'en'), /id="el-choco"[\s\S]*?Photo: Los Tres Ojos caves, Santo Domingo[\s\S]*?<\/article>/);
+  assert.match(page('activities', 'es'), /id="el-choco"[\s\S]*?Foto: cuevas de Los Tres Ojos, Santo Domingo[\s\S]*?<\/article>/);
+  assert.match(page('activities', 'en'), /id="neighborhood-tour"[\s\S]*?Photo: La Romana, Dominican Republic[\s\S]*?<\/article>/);
+  assert.match(page('getting-around', 'en'), /page-hero__media[\s\S]*?Photo: La Romana, Dominican Republic/);
+});
+
+test('the top 5 shows no rank numbers (the dance venue was left out of the method)', () => {
+  assert.doesNotMatch(page('eat', 'en'), /info-card__rank/);
+  assert.doesNotMatch(page('home', 'en'), /guide-item__mark[^>]*>#\d/);
 });

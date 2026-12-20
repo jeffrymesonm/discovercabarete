@@ -8,7 +8,7 @@ import { ROOT } from '../lib/image-size.mjs';
 /** Loads assets/js/tonight.js as the browser would, with a page that has no tonight card. */
 function load(card = null) {
   const window = {};
-  const context = vm.createContext({ window, document: { querySelector: () => card }, Date, JSON });
+  const context = vm.createContext({ window, document: { querySelector: () => card }, Date, JSON, Intl });
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'assets/js/tonight.js'), 'utf8'), context);
   return window.DCTonight;
 }
@@ -37,4 +37,10 @@ test('the card text: "Tonight" for today, the day name otherwise', () => {
   render(card, 2); assert.equal(label.textContent, 'Tonight · Ojo Club');
   render(card, 0); assert.equal(label.textContent, 'Tuesday · Ojo Club');
   render(card, 6); assert.equal(label.textContent, 'Tuesday · Ojo Club');
+});
+
+test('"tonight" follows Cabarete’s time, not the visitor’s', () => {
+  const { cabareteDay } = load();
+  assert.equal(cabareteDay(new Date('2026-12-22T02:00:00Z')), 1); // Monday 10 PM in Cabarete
+  assert.equal(cabareteDay(new Date('2026-12-22T05:00:00Z')), 2); // Tuesday 1 AM in Cabarete
 });

@@ -4,7 +4,7 @@
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
 import { breadcrumbNode } from '../../tools/lib/schema.mjs';
-import { pageHero, nextLinks, img, bookingSoon } from '../components.mjs';
+import { pageHero, nextLinks, img, bookingSoon, photoNote } from '../components.mjs';
 import { rootPrefix, relativeHref } from '../site.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
@@ -19,7 +19,7 @@ import { ACTIVITIES } from '../data/activities.mjs';
  */
 function card(a, i, lang) {
   const prefix = rootPrefix('activities', lang);
-  const photo = a.photo ? `<div class="info-card__media">${img({ file: a.photo.src, lang, prefix })}</div>\n          ` : '';
+  const photo = a.photo ? `<div class="info-card__media">${img({ file: a.photo.src, lang, prefix })}</div>${photoNote(a.photo.src, lang)}\n          ` : '';
   const action = a.bookable ? bookingSoon(lang)
     : a.page ? `<a class="btn btn--secondary" href="${attr(relativeHref('activities', lang, a.page, lang))}">${esc(ui('activities.seeDance', lang))}</a>` : '';
   return `<article class="info-card card" id="${attr(a.id)}" data-reveal style="--delay: ${(i % 3) * 80}ms">

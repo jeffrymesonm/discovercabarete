@@ -1,13 +1,13 @@
 # Discover Cabarete
 
-> A guide to Cabarete, Dominican Republic, for visitors: where to eat, where to dance each night, things to do, excursions, events and how to get around. Booking is not open yet.
+> A guide to Cabarete, Dominican Republic, for visitors: where to eat, where to dance from Tuesday to Friday, things to do, excursions, events and how to get around. Booking is not open yet.
 
 Website: https://discovercabarete.com/
 Languages: English at the root, Spanish under /es/
 
 ## Pages
 
-- [Home](https://discovercabarete.com/): A guide to Cabarete, Dominican Republic, for visitors: where to eat, where to dance each night, things to do, excursions, events and how to get around.
+- [Home](https://discovercabarete.com/): A guide to Cabarete, Dominican Republic, for visitors: where to eat, where to dance from Tuesday to Friday, things to do, excursions, events and how to get around.
 - [Eat](https://discovercabarete.com/eat/): Five restaurants in Cabarete that local food guides keep naming, from seafood on the beach to wood-fired pizza and breakfast on the main street.
 - [Dance](https://discovercabarete.com/dance/): Dance nights in Cabarete from Tuesday to Friday: Ojo Club on Tuesday, Novus Beach on Wednesday and Thursday, Ultra Infinity Hotel on Friday.
 - [Activities](https://discovercabarete.com/activities/): Kitesurfing at Kite Beach, surfing at Playa Encuentro, the caves of El Choco, and activities to book: Dominican cooking, a neighborhood tour, Laguna Dudú and whale watching.

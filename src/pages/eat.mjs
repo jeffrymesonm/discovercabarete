@@ -15,7 +15,6 @@ import { RANKING, RESTAURANTS } from '../data/restaurants.mjs';
  */
 export function render(lang) {
   const cards = RESTAURANTS.map((r, i) => `<li class="info-card card" data-reveal style="--delay: ${i * 80}ms">
-          <p class="info-card__rank display" aria-hidden="true">${i + 1}</p>
           <h3 class="info-card__title display">${esc(r.name)}</h3>
           <p class="info-card__meta">${esc(t(r.cuisine, lang))}</p>
           <p class="info-card__text">${esc(t(r.why, lang))}</p>

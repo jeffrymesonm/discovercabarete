@@ -28,9 +28,10 @@ export const UI = {
     'footer.nav': 'Footer',
     'footer.note': 'A visitor’s guide to Cabarete, Dominican Republic.',
     'booking.soon': 'Booking opens soon',
+    'photo.label': 'Photo',
 
     'home.ctaExcursions': 'See excursions',
-    'home.ctaDance': 'Dance tonight',
+    'home.ctaDance': 'Where to dance',
     'home.kiteCard': 'Kite Beach',
     'home.tonightFallback': 'Tuesday to Friday · dance nights',
     'home.today': 'Tonight',
@@ -57,7 +58,7 @@ export const UI = {
     'home.planTitle': 'Plan your stay',
 
     'next.title': 'Keep exploring',
-    'link.dance': 'Where to dance tonight',
+    'link.dance': 'Where to dance this week',
     'link.excursions': 'Plan an excursion',
     'link.gettingAround': 'Getting back at night',
     'link.tips': 'Tips for your trip',
@@ -85,7 +86,7 @@ export const UI = {
     'events.official': 'Official site',
     'events.seeDance': 'See the dance nights',
     'transport.group.public': 'Public transport',
-    'transport.group.private': 'Private taxi',
+    'transport.group.private': 'Private transport',
     'transport.group.intercity': 'Between provinces',
     'tips.title': 'Before you go',
     'tips.sites': 'Useful websites',
@@ -94,9 +95,9 @@ export const UI = {
     'notFound.text': 'The page you are looking for does not exist or has moved.',
 
     'page.home.title': 'Discover Cabarete — Where to eat, dance and explore in Cabarete',
-    'page.home.description': 'A guide to Cabarete, Dominican Republic, for visitors: where to eat, where to dance each night, things to do, excursions, events and how to get around.',
+    'page.home.description': 'A guide to Cabarete, Dominican Republic, for visitors: where to eat, where to dance from Tuesday to Friday, things to do, excursions, events and how to get around.',
     'page.home.h1': 'Discover Cabarete',
-    'page.home.lead': 'Where to eat, where to dance each night and what to do in Cabarete, on the north coast of the Dominican Republic.',
+    'page.home.lead': 'Where to eat, where to dance from Tuesday to Friday and what to do in Cabarete, on the north coast of the Dominican Republic.',
 
     'page.eat.title': 'Where to eat in Cabarete: 5 top restaurants | Discover Cabarete',
     'page.eat.description': 'Five restaurants in Cabarete that local food guides keep naming, from seafood on the beach to wood-fired pizza and breakfast on the main street.',
@@ -155,9 +156,10 @@ export const UI = {
     'footer.nav': 'Pie de página',
     'footer.note': 'Una guía de Cabarete, República Dominicana, para quien la visita.',
     'booking.soon': 'Reservas muy pronto',
+    'photo.label': 'Foto',
 
     'home.ctaExcursions': 'Ver excursiones',
-    'home.ctaDance': 'Bailar esta noche',
+    'home.ctaDance': 'Dónde bailar',
     'home.kiteCard': 'Kite Beach',
     'home.tonightFallback': 'De martes a viernes · noches de baile',
     'home.today': 'Hoy',
@@ -184,7 +186,7 @@ export const UI = {
     'home.planTitle': 'Planea tu estancia',
 
     'next.title': 'Sigue explorando',
-    'link.dance': 'Dónde bailar esta noche',
+    'link.dance': 'Dónde bailar esta semana',
     'link.excursions': 'Planea una excursión',
     'link.gettingAround': 'Cómo volver de noche',
     'link.tips': 'Consejos para tu viaje',
@@ -212,7 +214,7 @@ export const UI = {
     'events.official': 'Sitio oficial',
     'events.seeDance': 'Ver las noches de baile',
     'transport.group.public': 'Transporte público',
-    'transport.group.private': 'Taxi privado',
+    'transport.group.private': 'Transporte privado',
     'transport.group.intercity': 'Entre provincias',
     'tips.title': 'Antes de ir',
     'tips.sites': 'Páginas útiles',
@@ -221,9 +223,9 @@ export const UI = {
     'notFound.text': 'La página que buscas no existe o cambió de lugar.',
 
     'page.home.title': 'Discover Cabarete — Dónde comer, bailar y qué hacer en Cabarete',
-    'page.home.description': 'Una guía de Cabarete, República Dominicana, para visitantes: dónde comer, dónde bailar cada noche, qué hacer, excursiones, eventos y cómo moverse.',
+    'page.home.description': 'Una guía de Cabarete, República Dominicana, para visitantes: dónde comer, dónde bailar de martes a viernes, qué hacer, excursiones, eventos y cómo moverse.',
     'page.home.h1': 'Discover Cabarete',
-    'page.home.lead': 'Dónde comer, dónde bailar cada noche y qué hacer en Cabarete, en la costa norte de la República Dominicana.',
+    'page.home.lead': 'Dónde comer, dónde bailar de martes a viernes y qué hacer en Cabarete, en la costa norte de la República Dominicana.',
 
     'page.eat.title': 'Dónde comer en Cabarete: 5 restaurantes destacados | Discover Cabarete',
     'page.eat.description': 'Cinco restaurantes de Cabarete que las guías gastronómicas locales repiten, de mariscos en la playa a pizza al horno de leña y desayunos en la calle principal.',

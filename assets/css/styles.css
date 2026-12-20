@@ -542,6 +542,11 @@ button {
   }
 }
 
+/* Without JavaScript the menu cannot open: hide its button (the footer links every page). */
+html:not(.js) .menu-toggle {
+  display: none;
+}
+
 .menu-toggle {
   position: relative;
   flex: none;
@@ -1465,11 +1470,6 @@ button {
   object-fit: cover;
 }
 
-.info-card__rank {
-  color: var(--color-accent);
-  font-size: 2.75rem;
-  line-height: 1;
-}
 
 .info-card__title {
   font-size: 1.6rem;
@@ -1691,6 +1691,17 @@ button {
 
 .trip__actions {
   padding-top: 0.25rem;
+}
+
+/* "Photo: <place>" under a photo that shows another place than the one named next to it. */
+.photo-note {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.page-hero__media .photo-note {
+  padding: 0.5rem 0.75rem 0.25rem;
 }
 
 /* "Keep exploring" at the end of every inner page. */

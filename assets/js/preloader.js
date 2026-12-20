@@ -27,6 +27,7 @@
   var root = document.documentElement;
   var preloader = document.querySelector('[data-preloader]');
   var windowEl = preloader ? preloader.querySelector('[data-preloader-window]') : null;
+  var heroCopy = preloader ? preloader.querySelector('[data-preloader-hero]') : null;
   var slides = preloader ? Array.prototype.slice.call(preloader.querySelectorAll('[data-preloader-slides] img')) : [];
   var bar = preloader ? preloader.querySelector('[data-preloader-bar]') : null;
   var counter = preloader ? preloader.querySelector('[data-preloader-count]') : null;
@@ -170,6 +171,10 @@
     windowEl.style.setProperty('--dx', (viewWidth / 2 - (rect.left + rect.width / 2)).toFixed(2) + 'px');
     windowEl.style.setProperty('--dy', (viewHeight / 2 - (rect.top + rect.height / 2)).toFixed(2) + 'px');
     windowEl.style.setProperty('--s', scale.toFixed(4));
+
+    // scroll-effects.js zooms the real photo ([data-zoom]); the copy takes the same transform, so the
+    // hand-over is seamless.
+    if (heroCopy && heroImage) heroCopy.style.transform = window.getComputedStyle(heroImage).transform;
 
     return true;
   }

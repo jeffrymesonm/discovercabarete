@@ -44,6 +44,18 @@ export function img({ file, lang, prefix, className, loading = 'lazy', decorativ
 }
 
 /**
+ * "Photo: <place>" for a photo taken somewhere else than what it illustrates (MEDIA.place).
+ * @param {string} file - Photo path from the site root.
+ * @param {string} lang - Language code.
+ * @param {string} [tag] - Element to use ("p", or "span" inside a link).
+ * @returns {string} The note, or "" when the photo shows what it illustrates.
+ */
+export function photoNote(file, lang, tag = 'p') {
+  const entry = media(file);
+  return entry.place ? `<${tag} class="photo-note">${esc(ui('photo.label', lang))}: ${esc(t(entry.place, lang))}</${tag}>` : '';
+}
+
+/**
  * Header of an inner page: the handwritten <h1>, the quick answer and the page photo.
  * @param {{pageId: string, lang: string}} options
  * @returns {string} Markup.
@@ -58,7 +70,7 @@ export function pageHero({ pageId, lang }) {
       <figure class="page-hero__media card" data-reveal>
         <div class="page-hero__frame" data-zoom>
           ${img({ file: `assets/img/pages/${pageId}.webp`, lang, prefix, loading: 'eager' })}
-        </div>
+        </div>${photoNote(`assets/img/pages/${pageId}.webp`, lang, 'figcaption')}
       </figure>
     </header>`;
 }

@@ -72,3 +72,11 @@ test('secondary text (the muted token) reaches AA on the page and on cards', () 
   assert.equal(blend('#000000', 0.5, '#ffffff'), '#808080');
   for (const bg of ['#f5f0e8', '#ede7db']) assert.ok(contrastRatio(blend(hex, alpha, bg), bg) >= 4.5, bg);
 });
+
+test('without JavaScript the menu button is hidden (the footer links every page)', () => {
+  assert.match(css, /html:not\(\.js\) \.menu-toggle\s*{\s*display: none;/);
+});
+
+test('no unused scripts ship', () => {
+  assert.ok(!fs.existsSync(path.join(root, 'assets/js/hero-video.js')));
+});

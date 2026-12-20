@@ -4,7 +4,8 @@
  * The card [data-tonight] carries the week's nights (data-nights, [{day, venue}], 0 = Sunday), the
  * day names (data-day-names) and the word for today (data-today-label), all written by the build in
  * the page's language. Its text ([data-tonight-text]) starts as the week summary, which stays if
- * JavaScript never runs. On a day without a night it shows the next one with its day name.
+ * JavaScript never runs. On a day without a night it shows the next one with its day name. The
+ * day is Cabarete's, not the visitor's.
  */
 (function () {
   'use strict';
@@ -43,8 +44,24 @@
     label.textContent = when + ' · ' + pick.night.venue;
   }
 
-  window.DCTonight = { pickNight: pickNight, render: render };
+  /**
+   * The weekday in Cabarete (Atlantic Standard Time, no daylight saving), whatever the visitor's
+   * clock: someone planning from Europe late in the evening still sees Cabarete's night.
+   * @param {Date} date - A moment.
+   * @returns {number} Weekday in Cabarete, 0 = Sunday.
+   */
+  function cabareteDay(date) {
+    try {
+      var name = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Santo_Domingo', weekday: 'short' }).format(date);
+      var day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(name);
+      return day >= 0 ? day : date.getDay();
+    } catch (error) {
+      return date.getDay();
+    }
+  }
+
+  window.DCTonight = { pickNight: pickNight, render: render, cabareteDay: cabareteDay };
 
   var card = document.querySelector('[data-tonight]');
-  if (card) render(card, new Date().getDay());
+  if (card) render(card, cabareteDay(new Date()));
 })();

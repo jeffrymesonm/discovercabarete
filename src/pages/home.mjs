@@ -11,7 +11,7 @@
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
 import { breadcrumbNode, websiteNode } from '../../tools/lib/schema.mjs';
-import { img, formatUsd, dayList } from '../components.mjs';
+import { img, formatUsd, dayList, photoNote } from '../components.mjs';
 import { relativeHref, rootPrefix } from '../site.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
@@ -66,17 +66,17 @@ const EVENT_PHOTOS = { 'weekly-dance': 'assets/img/intro/3.webp', 'master-of-the
 
 /**
  * Every card of the guide, in category order. A card shows a photo, or, for restaurants and dance
- * places (no licensed photos of them), a handwritten mark: the ranking position or the nights.
+ * places (no licensed photos of them), a handwritten mark: the cuisine or the nights.
  * @param {string} lang - Language code.
  * @returns {Array<{category: string, href: string, title: string, meta: string, photo?: string, mark?: string}>} Cards.
  */
 function guideCards(lang) {
   return [
-    ...RESTAURANTS.map((r, i) => ({ category: 'eat', href: to(lang, 'eat'), title: r.name, meta: t(r.cuisine, lang), mark: `#${i + 1}` })),
+    ...RESTAURANTS.map((r) => ({ category: 'eat', href: to(lang, 'eat'), title: r.name, meta: ui('eat.listTitle', lang), mark: t(r.cuisine, lang) })),
     ...VENUES.map((v) => ({ category: 'dance', href: to(lang, 'dance'), title: v.name, meta: venueDays(v.id, lang), mark: venueMark(v.id, lang) })),
     ...ACTIVITIES.filter((a) => a.photo).map((a) => ({
       category: 'activities', href: to(lang, 'activities', a.id), title: t(a.name, lang),
-      meta: a.bookable ? ui('booking.soon', lang) : ui('nav.activities', lang), photo: a.photo.src,
+      meta: ui('nav.activities', lang), photo: a.photo.src,
     })),
     ...EXCURSIONS.map((e) => ({
       category: 'excursions', href: to(lang, 'excursions', e.id), title: t(e.name, lang),
@@ -120,8 +120,8 @@ export function render(lang) {
           </div>
         </div>
 
-        <div class="hero__media card" data-hero-media>
-          <div class="hero__frame" data-zoom>
+        <div class="hero__media card">
+          <div class="hero__frame" data-zoom data-hero-media>
             ${img({ file: 'assets/img/hero-poster.webp', lang, prefix, className: 'hero__image', loading: 'eager' })}
           </div>
         </div>
@@ -143,10 +143,10 @@ export function render(lang) {
 
   const cards = guideCards(lang).map((c, i) => `<li class="guide-item" data-category="${c.category}" data-reveal style="--delay: ${(i % 4) * 80}ms">
             <a class="guide-item__card card" href="${c.href}">
-              ${c.photo ? img({ file: c.photo, lang, prefix, className: 'guide-item__img' }) : `<span class="guide-item__mark display" aria-hidden="true">${esc(c.mark)}</span>`}
+              ${c.photo ? img({ file: c.photo, lang, prefix, className: 'guide-item__img', decorative: true }) : `<span class="guide-item__mark display" aria-hidden="true">${esc(c.mark)}</span>`}
               <span class="guide-item__body">
                 <span class="guide-item__title display">${esc(c.title)}</span>
-                <span class="guide-item__meta">${esc(c.meta)}</span>
+                <span class="guide-item__meta">${esc(c.meta)}</span>${c.photo ? photoNote(c.photo, lang, 'span') : ''}
               </span>
             </a>
           </li>`).join('\n          ');
@@ -190,7 +190,7 @@ export function render(lang) {
         <ul class="highlight-grid">
           ${EXCURSIONS.map((e, i) => `<li data-reveal style="--delay: ${i * 80}ms">
             <a class="guide-item__card card" href="${to(lang, 'excursions', e.id)}">
-              ${img({ file: e.photo.src, lang, prefix, className: 'guide-item__img' })}
+              ${img({ file: e.photo.src, lang, prefix, className: 'guide-item__img', decorative: true })}
               <span class="guide-item__body">
                 <span class="guide-item__title display">${esc(t(e.name, lang))}</span>
                 <span class="guide-item__meta">${esc(`${ui('excursions.from', lang)} ${formatUsd(e.from.usd)} · ${t(e.from.condition, lang)}`)}</span>
@@ -210,7 +210,7 @@ export function render(lang) {
         <ul class="highlight-grid highlight-grid--two">
           ${['getting-around', 'tips'].map((id, i) => `<li data-reveal style="--delay: ${i * 80}ms">
             <a class="guide-item__card card" href="${to(lang, id)}">
-              ${img({ file: `assets/img/pages/${id}.webp`, lang, prefix, className: 'guide-item__img' })}
+              ${img({ file: `assets/img/pages/${id}.webp`, lang, prefix, className: 'guide-item__img', decorative: true })}
               <span class="guide-item__body">
                 <span class="guide-item__title display">${esc(ui(`page.${id}.h1`, lang))}</span>
                 <span class="guide-item__text">${esc(ui(`page.${id}.lead`, lang))}</span>

@@ -6,6 +6,8 @@
  * Wikimedia Commons on 2026-12-20: Unsplash, Pexels and Pixabay refuse automated downloads or need an
  * API key. None shows Cabarete for sure, so no alt text says it does. There is no hero video: no free
  * one fitted, so the hero is a still photo (the spec's fallback).
+ * `place`: where a photo was taken when it shows another place than the one named next to it; the
+ * pages then print "Photo: <place>" under it, so nobody takes it for the named place.
  */
 
 const owner = { license: 'Owner' };
@@ -35,6 +37,12 @@ const SRC = {
   palmsBright: cc0('https://stocksnap.io/photo/tropical-beach-4ASM8GQGNN', 'Matt Moloney'),
   sunsetPalm: cc0('https://stocksnap.io/photo/tropical-beach-6M6QUT9CQS', 'Joe deSousa'),
   wideBeach: cc0('https://stocksnap.io/photo/tropical-beach-FRAT9SBXGY', 'Joe deSousa'),
+};
+
+/** Places of photos taken somewhere else than what they illustrate. */
+const PLACE = {
+  tresOjos: { en: 'Los Tres Ojos caves, Santo Domingo', es: 'cuevas de Los Tres Ojos, Santo Domingo' },
+  laRomana: { en: 'La Romana, Dominican Republic', es: 'La Romana, República Dominicana' },
 };
 
 const SHOWS = {
@@ -80,16 +88,16 @@ export const MEDIA = [
   { file: 'assets/img/pages/dance.webp', credit: SRC.dancers, shows: SHOWS.dancers },
   { file: 'assets/img/pages/activities.webp', credit: SRC.kitesFromBeach, shows: { en: 'Kitesurfers on the water, seen from the beach', es: 'Kitesurfistas en el agua, vistos desde la playa' } },
   { file: 'assets/img/pages/events.webp', credit: SRC.kitesOverWaves, shows: SHOWS.kitesOverWaves },
-  { file: 'assets/img/pages/getting-around.webp', credit: SRC.romanaStreet, shows: SHOWS.romanaStreet },
+  { file: 'assets/img/pages/getting-around.webp', credit: SRC.romanaStreet, shows: SHOWS.romanaStreet, place: PLACE.laRomana },
   { file: 'assets/img/pages/tips.webp', credit: SRC.sunsetPalm, shows: { en: 'Sunset over the sea behind a palm tree', es: 'Atardecer sobre el mar detrás de una palmera' } },
 
   // Activities
   { file: 'assets/img/activities/dominican-cooking.webp', credit: SRC.shrimpBowls, shows: { en: 'Bowls of peeled shrimp ready to cook', es: 'Tazones de camarones pelados listos para cocinar' } },
-  { file: 'assets/img/activities/neighborhood-tour.webp', credit: SRC.romanaStreet, shows: SHOWS.romanaStreet },
+  { file: 'assets/img/activities/neighborhood-tour.webp', credit: SRC.romanaStreet, shows: SHOWS.romanaStreet, place: PLACE.laRomana },
   { file: 'assets/img/activities/laguna-dudu-playa-grande.webp', credit: SRC.wideBeach, shows: { en: 'A wide beach under a blue sky with white clouds', es: 'Una playa amplia bajo un cielo azul con nubes blancas' } },
   { file: 'assets/img/activities/kitesurf.webp', credit: SRC.kiteOnSand, shows: { en: 'A kite on the sand and kitesurfers out at sea', es: 'Una cometa sobre la arena y kitesurfistas en el mar' } },
   { file: 'assets/img/activities/surf-encuentro.webp', credit: SRC.surferStanding, shows: { en: 'A surfer standing up on a small wave', es: 'Un surfista de pie sobre una ola pequeña' } },
-  { file: 'assets/img/activities/el-choco.webp', credit: SRC.tresOjos, shows: { en: 'A turquoise lagoon inside the Los Tres Ojos caves in Santo Domingo', es: 'Una laguna turquesa dentro de las cuevas de Los Tres Ojos, en Santo Domingo' } },
+  { file: 'assets/img/activities/el-choco.webp', credit: SRC.tresOjos, shows: { en: 'A turquoise lagoon inside the Los Tres Ojos caves in Santo Domingo', es: 'Una laguna turquesa dentro de las cuevas de Los Tres Ojos, en Santo Domingo' }, place: PLACE.tresOjos },
   { file: 'assets/img/activities/cabarete-beach.webp', credit: SRC.northCoastBeach, shows: SHOWS.northCoastBeach },
 ];
 
