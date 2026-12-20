@@ -6,6 +6,7 @@
  * is never named or linked on the site (phase 1 decision), so the source is internal.
  * Only catamarans are listed (the user asked for "los catamaranes", not the yachts), and nothing
  * about the boats beyond this table. No deposits or payment methods: those belong to booking.
+ * Photo alt texts live in media.mjs, next to the file they describe.
  */
 
 const SG = [{ by: 'internal', note: 'sgcaribbeantransfertours llms.txt + excursions.html', checked: '2026-12-20' }];
@@ -41,7 +42,7 @@ export const EXCURSIONS = [
       { en: 'Ends with free time at Playa Dorada', es: 'Termina con tiempo libre en Playa Dorada' },
       PICKUP,
     ],
-    photo: { src: 'assets/img/excursions/city-tour.webp', alt: { en: 'Puerto Plata city tour', es: 'City tour por Puerto Plata' } },
+    photo: { src: 'assets/img/excursions/city-tour.webp' },
     priceUnit: PER_PERSON,
     prices: [
       { group: GROUP['1-2'], usd: 30 },
@@ -65,7 +66,7 @@ export const EXCURSIONS = [
       { en: 'From 4 people', es: 'Desde 4 personas' },
       PICKUP,
     ],
-    photo: { src: 'assets/img/excursions/punta-rusia.webp', alt: { en: 'Cayo Arena sandbar off Punta Rusia', es: 'Banco de arena de Cayo Arena frente a Punta Rusia' } },
+    photo: { src: 'assets/img/excursions/punta-rusia.webp' },
     priceUnit: PER_PERSON,
     prices: [
       { group: GROUP['4'], usd: 123.95 },
@@ -87,7 +88,7 @@ export const EXCURSIONS = [
       { en: 'Shared with other visitors', es: 'Compartida con otros visitantes' },
       PICKUP,
     ],
-    photo: { src: 'assets/img/excursions/horseback.webp', alt: { en: 'Horseback riding on the beach', es: 'Cabalgata por la playa' } },
+    photo: { src: 'assets/img/excursions/horseback.webp' },
     priceUnit: PER_PERSON,
     prices: [
       { group: GROUP['1-2'], usd: 85 },
@@ -111,14 +112,14 @@ export const EXCURSIONS = [
       { en: 'Snorkeling included', es: 'Snorkel incluido' },
       { en: 'Transport to Sosúa beach not included', es: 'El transporte hasta la playa de Sosúa no está incluido' },
     ],
-    photo: { src: 'assets/img/excursions/boat-ocean-king.webp', alt: { en: 'The Ocean King IV catamaran', es: 'El catamarán The Ocean King IV' } },
+    photo: { src: 'assets/img/excursions/boat-ocean-king.webp' },
     priceUnit: { en: 'Price for the whole boat', es: 'Precio por el barco entero' },
     prices: [],
     boats: [
-      { name: 'The Ocean King IV', usd: 1000, included: 15, extraUsd: 45, photo: { src: 'assets/img/excursions/boat-ocean-king.webp', alt: { en: 'The Ocean King IV catamaran', es: 'El catamarán The Ocean King IV' } } },
-      { name: 'Fountaine Pajot 43 ft', usd: 1100, included: 15, extraUsd: 25, photo: { src: 'assets/img/excursions/boat-fp43.webp', alt: { en: 'Fountaine Pajot 43 ft catamaran', es: 'Catamarán Fountaine Pajot de 43 pies' } } },
-      { name: 'Libreterre 52 ft', usd: 1250, included: 20, extraUsd: 25, photo: { src: 'assets/img/excursions/boat-libreterre.webp', alt: { en: 'Libreterre 52 ft catamaran', es: 'Catamarán Libreterre de 52 pies' } } },
-      { name: 'Catamaran with jacuzzi', usd: 1300, included: 15, extraUsd: 30, photo: { src: 'assets/img/excursions/boat-cat-jacuzzi.webp', alt: { en: 'Catamaran with jacuzzi', es: 'Catamarán con jacuzzi' } } },
+      { name: 'The Ocean King IV', usd: 1000, included: 15, extraUsd: 45, photo: { src: 'assets/img/excursions/boat-ocean-king.webp' } },
+      { name: 'Fountaine Pajot 43 ft', usd: 1100, included: 15, extraUsd: 25, photo: { src: 'assets/img/excursions/boat-fp43.webp' } },
+      { name: 'Libreterre 52 ft', usd: 1250, included: 20, extraUsd: 25, photo: { src: 'assets/img/excursions/boat-libreterre.webp' } },
+      { name: 'Catamaran with jacuzzi', usd: 1300, included: 15, extraUsd: 30, photo: { src: 'assets/img/excursions/boat-cat-jacuzzi.webp' } },
     ],
     from: { usd: 1000, condition: { en: 'whole boat, up to 15 people', es: 'barco entero, hasta 15 personas' } },
     sources: SG,
