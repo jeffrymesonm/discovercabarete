@@ -1,10 +1,11 @@
 /**
- * seo.mjs — SEO outputs of the build: <head> tags with hreflang alternates, sitemap.xml and the
- * JSON-LD <script> tag. Adapted from popcatamarantours/tools/lib/seo.mjs for this site's page map.
+ * seo.mjs — SEO outputs of the build: <head> tags with hreflang alternates, sitemap.xml (with
+ * <lastmod>) and the JSON-LD <script> tag. Adapted from popcatamarantours/tools/lib/seo.mjs for this site's page map.
  * Every version of a page lists all the others and x-default (English), so the annotations are
  * always reciprocal.
  */
 import { attr } from './html.mjs';
+import { checkedOn } from './freshness.mjs';
 import { ORIGIN, PAGES, LANGS, DEFAULT_LANG, LOCALES, pagePath } from '../../src/site.mjs';
 
 /**
@@ -42,14 +43,16 @@ export function seoHeadTags({ pageId, lang }) {
 }
 
 /**
- * sitemap.xml with one <url> per page version, each listing all versions and x-default.
+ * sitemap.xml with one <url> per page version, each listing all versions and x-default, and the
+ * day the page's facts were last checked as <lastmod>.
  * @returns {string} XML document.
  */
 export function sitemapXml() {
   const urls = PAGES.flatMap((page) => {
     const links = alternates(page.id)
       .map(({ hreflang, href }) => `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${attr(href)}"/>`).join('\n');
-    return LANGS.map((lang) => `  <url>\n    <loc>${attr(absoluteUrl(pagePath(page.id, lang)))}</loc>\n${links}\n  </url>`);
+    const lastmod = `    <lastmod>${checkedOn(page.id)}</lastmod>`;
+    return LANGS.map((lang) => `  <url>\n    <loc>${attr(absoluteUrl(pagePath(page.id, lang)))}</loc>\n${lastmod}\n${links}\n  </url>`);
   });
   return ['<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',

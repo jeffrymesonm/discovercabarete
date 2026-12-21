@@ -2,9 +2,9 @@
  * dance.mjs — /dance/: the week's dance nights (Tuesday to Friday only; other days have no fixed
  * night in the guide and are not shown) and what each place is.
  */
-import { esc } from '../../tools/lib/html.mjs';
-import { breadcrumbNode } from '../../tools/lib/schema.mjs';
-import { pageHero, nextLinks, dayList } from '../components.mjs';
+import { esc, attr } from '../../tools/lib/html.mjs';
+import { venueListNode } from '../../tools/lib/schema.mjs';
+import { pageHero, nextLinks, dayList, faqSection } from '../components.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
 import { VENUES, NIGHTS, DAY_NAMES } from '../data/dance.mjs';
@@ -21,7 +21,7 @@ export function render(lang) {
         </li>`).join('\n        ');
   const places = VENUES.map((v, i) => {
     const when = dayList(NIGHTS.filter((n) => n.venue === v.id).map((n) => n.day), lang);
-    return `<article class="info-card card" data-reveal style="--delay: ${i * 80}ms">
+    return `<article class="info-card card" id="${attr(v.id)}" data-reveal style="--delay: ${i * 80}ms">
           <h3 class="info-card__title display">${esc(v.name)}</h3>
           <p class="info-card__meta">${esc(when)}</p>
           <p class="info-card__text">${esc(t(v.description, lang))}</p>
@@ -44,7 +44,9 @@ export function render(lang) {
       </div>
     </section>
 
+    ${faqSection('dance', lang)}
+
     ${nextLinks('dance', lang, [{ page: 'getting-around', key: 'link.gettingAround' }, { page: 'eat', key: 'link.eat' }])}
   </main>`;
-  return { title: ui('page.dance.title', lang), description: ui('page.dance.description', lang), main, jsonLd: [breadcrumbNode('dance', lang)], scripts: [] };
+  return { title: ui('page.dance.title', lang), description: ui('page.dance.description', lang), main, jsonLd: [venueListNode(lang)], scripts: [] };
 }

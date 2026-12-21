@@ -42,3 +42,9 @@ test('local links and files must exist', () => {
   assert.equal(checkOutput('a.html', ok + '<img src="assets/img/nope.webp" alt="">', exists).length, 1);
   assert.deepEqual(checkOutput('404.html', ok + '<a href="/eat/">x</a>', exists), []);
 });
+
+test('no id used twice, and the JSON-LD has valid JSON', () => {
+  assert.equal(checkOutput('a.html', ok + '<div id="x"></div><p id="x"></p>', all).length, 1);
+  assert.deepEqual(checkOutput('a.html', ok + '<div id="x"></div><script type="application/ld+json">{"@id":"x"}</script>', all), []);
+  assert.equal(checkOutput('a.html', ok + '<script type="application/ld+json">{"@id": }</script>', all).length, 1);
+});

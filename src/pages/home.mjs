@@ -5,13 +5,14 @@
  *    and tonight's dance night (tonight.js; it names a venue, so it shows no stock photo);
  * 2. mood: one sentence about Cabarete over photos that follow the pointer (trail.js);
  * 3. the guide: every entry of the other pages, filterable by category (guide-filter.js);
- * 4. this week's dance nights; 5. the excursions with their lowest price; 6. getting around and tips.
+ * 4. this week's dance nights; 5. the excursions with their lowest price; 6. getting around and tips;
+ * 7. the questions visitors ask about Cabarete.
  * Before all that, on the first view of the session, the opening: a kite-shaped window of photos
  * that lands on the hero frame (intro-gate.js decides, preloader.js plays it).
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
-import { breadcrumbNode, websiteNode } from '../../tools/lib/schema.mjs';
-import { img, formatUsd, dayList, photoNote } from '../components.mjs';
+import { organizationNode, websiteNode, placeNode } from '../../tools/lib/schema.mjs';
+import { img, formatUsd, dayList, photoNote, faqSection } from '../components.mjs';
 import { relativeHref, rootPrefix } from '../site.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
@@ -72,8 +73,8 @@ const EVENT_PHOTOS = { 'weekly-dance': 'assets/img/intro/3.webp', 'master-of-the
  */
 function guideCards(lang) {
   return [
-    ...RESTAURANTS.map((r) => ({ category: 'eat', href: to(lang, 'eat'), title: r.name, meta: ui('eat.listTitle', lang), mark: t(r.cuisine, lang) })),
-    ...VENUES.map((v) => ({ category: 'dance', href: to(lang, 'dance'), title: v.name, meta: venueDays(v.id, lang), mark: venueMark(v.id, lang) })),
+    ...RESTAURANTS.map((r) => ({ category: 'eat', href: to(lang, 'eat', r.id), title: r.name, meta: ui('eat.listTitle', lang), mark: t(r.cuisine, lang) })),
+    ...VENUES.map((v) => ({ category: 'dance', href: to(lang, 'dance', v.id), title: v.name, meta: venueDays(v.id, lang), mark: venueMark(v.id, lang) })),
     ...ACTIVITIES.filter((a) => a.photo).map((a) => ({
       category: 'activities', href: to(lang, 'activities', a.id), title: t(a.name, lang),
       meta: ui('nav.activities', lang), photo: a.photo.src,
@@ -247,10 +248,12 @@ export function render(lang) {
     ${trips}
 
     ${plan}
+
+    ${faqSection('home', lang)}
   </main>`;
   return {
     title: ui('page.home.title', lang), description: ui('page.home.description', lang), main,
-    jsonLd: [websiteNode(lang), breadcrumbNode('home', lang)],
+    jsonLd: [organizationNode(), websiteNode(lang), placeNode(lang, { full: true })],
     scripts: ['intro', 'preloader', 'trail', 'guide-filter', 'tonight'],
     styles: ['preloader', 'kite'],
     head: `<script src="${prefix}assets/js/intro-gate.js"></script>\n  `,

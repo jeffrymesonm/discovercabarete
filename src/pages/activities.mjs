@@ -3,8 +3,7 @@
  * and general things to discover on your own (no prices, no named schools).
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
-import { breadcrumbNode } from '../../tools/lib/schema.mjs';
-import { pageHero, nextLinks, img, bookingSoon, photoNote } from '../components.mjs';
+import { pageHero, nextLinks, img, bookingSoon, photoNote, faqSection } from '../components.mjs';
 import { rootPrefix, relativeHref } from '../site.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
@@ -53,7 +52,9 @@ export function render(lang) {
       </div>
     </section>
 
+    ${faqSection('activities', lang)}
+
     ${nextLinks('activities', lang, [{ page: 'excursions', key: 'link.excursions' }, { page: 'dance', key: 'link.dance' }])}
   </main>`;
-  return { title: ui('page.activities.title', lang), description: ui('page.activities.description', lang), main, jsonLd: [breadcrumbNode('activities', lang)], scripts: [] };
+  return { title: ui('page.activities.title', lang), description: ui('page.activities.description', lang), main, jsonLd: [], scripts: [] };
 }

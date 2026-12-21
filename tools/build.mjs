@@ -5,7 +5,8 @@
  * (src/pages/), and writes:
  * - the 8 pages in English (root) and Spanish (/es/), each a folder with an index.html;
  * - 404.html (root-absolute links: GitHub Pages serves it at any depth);
- * - sitemap.xml (with language alternates), robots.txt and llms.txt (a summary for AI assistants);
+ * - sitemap.xml (with language alternates and the day each page's facts were checked), robots.txt
+ *   (search engines and AI assistants welcome) and llms.txt (the guide in plain text for AI assistants);
  * - assets/css/kite.css (the shapes of the home page's opening, from tools/lib/kite.mjs);
  * - docs/media-credits.md (who made each photo; docs/ is not published).
  * Generated pages and sitemap.xml carry the GENERATED banner on line 2: edit src/, never the output.
@@ -43,11 +44,14 @@ import { EVENTS } from '../src/data/events.mjs';
 import { TRANSPORT } from '../src/data/transport.mjs';
 import { TIPS, USEFUL_SITES } from '../src/data/tips.mjs';
 import { MEDIA } from '../src/data/media.mjs';
+import { CABARETE } from '../src/data/place.mjs';
+import { FAQS, faqsOf } from '../src/data/faq.mjs';
 import { checkEntries } from './lib/data-check.mjs';
 import { checkOutput } from './lib/output-check.mjs';
 import { versionAssets, assetVersion, textVersion } from './lib/assets.mjs';
 import { kiteCss } from './lib/kite.mjs';
 import { sitemapXml, absoluteUrl } from './lib/seo.mjs';
+import { checkedOn } from './lib/freshness.mjs';
 import { ROOT } from './lib/image-size.mjs';
 
 /** Line 2 of every generated page and of sitemap.xml. */
@@ -78,47 +82,69 @@ function validate() {
     ...checkEntries('excursions', EXCURSIONS), ...checkEntries('venues', VENUES), ...checkEntries('restaurants', RESTAURANTS),
     ...checkEntries('activities', ACTIVITIES), ...checkEntries('events', EVENTS), ...checkEntries('transport', TRANSPORT),
     ...checkEntries('tips', TIPS), ...(USEFUL_SITES.length ? checkEntries('useful-sites', USEFUL_SITES) : []),
+    ...checkEntries('place', [CABARETE]), ...checkEntries('faq', FAQS),
   ];
+  for (const f of FAQS) if (!PAGES.some((p) => p.id === f.page)) problems.push(`faq/${f.id}: unknown page ${f.page}`);
   const [en, es] = [Object.keys(UI.en), Object.keys(UI.es)];
   for (const key of en) if (!es.includes(key)) problems.push(`ui: es.${key} missing`);
   for (const key of es) if (!en.includes(key)) problems.push(`ui: en.${key} missing`);
   if (problems.length) throw new Error(`Data problems, nothing written:\n${problems.join('\n')}`);
 }
 
+/**
+ * AI crawlers named in robots.txt: those that train models, those that build AI search indexes and
+ * those that fetch a page when someone asks an assistant about it. All are welcome.
+ */
+export const AI_BOTS = [
+  'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User',
+  'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot',
+];
+
 /** robots.txt: everything allowed, answer engines named, sitemap given. */
 function robotsTxt() {
-  const bots = ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended'];
+  const bots = AI_BOTS;
   return ['User-agent: *', 'Allow: /', '', '# Answer engines are welcome to read and cite the guide.',
     ...bots.flatMap((bot) => [`User-agent: ${bot}`, 'Allow: /', '']), `Sitemap: ${absoluteUrl('/sitemap.xml')}`, ''].join('\n');
 }
 
-/** llms.txt: a plain-English summary of the guide for AI assistants (llmstxt.org format). */
+/** llms.txt: the guide in plain English for AI assistants (llmstxt.org format), with the place,
+ * when its facts were checked, the questions visitors ask and the Spanish pages. */
 function llmsTxt() {
   const lang = 'en';
   const venue = (id) => VENUES.find((v) => v.id === id);
+  const page = (id) => absoluteUrl(pagePath(id, lang));
+  const faqLines = (id) => faqsOf(id).flatMap((f) => [`### ${t(f.question, lang)}`, '', t(f.answer, lang), '']);
   const lines = [
     `# ${BRAND}`, '',
     `> ${ui('page.home.description', lang)} Booking is not open yet.`, '',
-    `Website: ${ORIGIN}/`, 'Languages: English at the root, Spanish under /es/', '',
+    `Website: ${ORIGIN}/`, 'Languages: English at the root, Spanish under /es/',
+    `About: ${t(CABARETE.description, lang)} Coordinates ${CABARETE.geo.latitude}, ${CABARETE.geo.longitude}.`,
+    `Facts last checked: ${checkedOn('home')}`, '',
     '## Pages', '',
-    ...PAGES.map((p) => `- [${ui(`nav.${p.id}`, lang)}](${absoluteUrl(pagePath(p.id, lang))}): ${ui(`page.${p.id}.description`, lang)}`), '',
-    '## Where to eat (top 5)', '',
+    ...PAGES.map((p) => `- [${ui(`nav.${p.id}`, lang)}](${page(p.id)}): ${ui(`page.${p.id}.description`, lang)}`), '',
+    '## Where to eat (top 5)', '', `Page: ${page('eat')}`, '',
     ...RESTAURANTS.map((r) => `- ${r.name} (${t(r.cuisine, lang)}): ${t(r.why, lang)}`), '', `${t(RANKING.label, lang)}.`, '',
-    '## Dance nights', '',
+    '## Dance nights', '', `Page: ${page('dance')}`, '',
     ...NIGHTS.map((n) => `- ${DAY_NAMES[lang][n.day]}: ${venue(n.venue).name}. ${t(venue(n.venue).description, lang)}`), '',
-    '## Excursions (prices in US dollars)', '',
+    '## Excursions (prices in US dollars)', '', `Page: ${page('excursions')}`, '',
     ...EXCURSIONS.map((e) => {
       const prices = e.boats
         ? e.boats.map((b) => `${b.name} ${formatUsd(b.usd)} for the whole boat, ${b.included} people included, +${formatUsd(b.extraUsd)} each extra person`).join('; ')
         : e.prices.map((p) => `${t(p.group, lang)} ${formatUsd(p.usd)}`).join('; ');
       return `- ${t(e.name, lang)}: ${t(e.summary, lang)} ${e.facts.map((f) => t(f, lang)).join('. ')}. ${t(e.priceUnit, lang)}: ${prices}.`;
     }), '', 'Booking is not open yet.', '',
-    '## Activities', '',
+    '## Activities', '', `Page: ${page('activities')}`, '',
     ...ACTIVITIES.map((a) => `- ${t(a.name, lang)}${a.bookable ? ' (bookable soon)' : ''}: ${t(a.body, lang)}`), '',
-    '## Events', '',
+    '## Events', '', `Page: ${page('events')}`, '',
     ...EVENTS.map((e) => `- ${t(e.name, lang)} (${t(e.when, lang)}): ${t(e.body, lang)}`), '',
-    '## Getting around', '',
+    '## Getting around', '', `Page: ${page('getting-around')}`, '',
     ...TRANSPORT.map((m) => `- ${t(m.name, lang)}: ${t(m.body, lang)}`), '',
+    '## Tips', '', `Page: ${page('tips')}`, '',
+    ...TIPS.map((tip) => `- ${t(tip.title, lang)}: ${t(tip.body, lang)}`), '',
+    '## Frequently asked questions', '',
+    ...PAGES.flatMap((p) => faqLines(p.id)),
+    '## Optional', '',
+    ...PAGES.map((p) => `- [${ui(`nav.${p.id}`, 'es')} (español)](${absoluteUrl(pagePath(p.id, 'es'))}): ${ui(`page.${p.id}.description`, 'es')}`), '',
   ];
   return lines.join('\n');
 }

@@ -84,7 +84,55 @@ test('local scripts and styles carry a content version', () => {
 test('llms.txt and robots.txt', () => {
   const llms = read('llms.txt');
   for (const name of ['Punta Rusia', 'Ojo Club', 'La Casita de Papi', 'Booking is not open yet']) assert.ok(llms.includes(name), name);
-  assert.match(read('robots.txt'), /Sitemap: https:\/\/discovercabarete\.com\/sitemap\.xml/);
+  for (const part of ['Facts last checked: 2026-', 'Puerto Plata province', '## Frequently asked questions', '### Can you drink the tap water in Cabarete?',
+    'Page: https://discovercabarete.com/eat/', 'https://discovercabarete.com/es/tips/']) assert.ok(llms.includes(part), part);
+  const robots = read('robots.txt');
+  assert.match(robots, /Sitemap: https:\/\/discovercabarete\.com\/sitemap\.xml/);
+  for (const bot of ['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended']) assert.match(robots, new RegExp(`User-agent: ${bot}\nAllow: /`), bot);
+  assert.doesNotMatch(robots, /Disallow/);
+});
+
+/** The JSON-LD graph of a generated page. */
+const ld = (html) => {
+  const scripts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.equal(scripts.length, 1);
+  return JSON.parse(scripts[0][1]);
+};
+
+test('every page: one JSON-LD graph whose questions are the visible ones', () => {
+  for (const p of PAGES) for (const l of LANGS) {
+    const html = page(p.id, l);
+    const nodes = ld(html)['@graph'];
+    const webPage = nodes.find((n) => [].concat(n['@type']).includes('WebPage'));
+    assert.ok(webPage && nodes.some((n) => n['@type'] === 'BreadcrumbList'), `${p.id}/${l}`);
+    const visible = [...html.matchAll(/<h3 class="faq__question">([^<]+)<\/h3>/g)].map((m) => m[1].replace(/&#39;/g, "'").replace(/&amp;/g, '&'));
+    assert.ok(visible.length > 0, `${p.id}/${l}`);
+    assert.deepEqual(webPage.mainEntity.map((q) => q.name), visible, `${p.id}/${l}`);
+  }
+});
+
+test('the home page describes the site, its publisher and Cabarete', () => {
+  const types = ld(page('home', 'en'))['@graph'].map((n) => [].concat(n['@type']).join('+'));
+  for (const type of ['WebSite', 'Organization', 'City+TouristDestination']) assert.ok(types.includes(type), type);
+});
+
+test('social previews: large image allowed, image size and description given', () => {
+  const html = page('dance', 'es');
+  assert.match(html, /<meta name="robots" content="index, follow, max-image-preview:large/);
+  assert.match(html, /<meta property="og:image:width" content="\d+">/);
+  assert.match(html, /<meta property="og:image:alt" content="[^"]+">/);
+});
+
+test('inner pages say when their facts were checked', () => {
+  assert.match(page('tips', 'en'), /<p class="page-hero__checked">Facts checked on <time datetime="2026-\d\d-\d\d">[A-Z][a-z]+ \d+, 2026<\/time><\/p>/);
+  assert.match(page('tips', 'es'), /<p class="page-hero__checked">Datos revisados el <time datetime="2026-\d\d-\d\d">\d+ de [a-z]+ de 2026<\/time><\/p>/);
+});
+
+test('restaurant and dance cards have anchors the home guide links to', () => {
+  assert.match(page('eat', 'en'), /<li class="info-card card" id="la-casita-de-papi"/);
+  assert.match(page('dance', 'en'), /<article class="info-card card" id="novus-beach"/);
+  assert.ok(page('home', 'en').includes('href="eat/#la-casita-de-papi"'));
+  assert.ok(page('home', 'es').includes('href="dance/#ojo-club"'));
 });
 
 test('Spanish pages are in Spanish', () => {
@@ -97,7 +145,8 @@ test('getting around: three groups, seven options, the walkable note first', () 
   const en = page('getting-around', 'en');
   for (const heading of ['Public transport', 'Private transport', 'Between provinces']) assert.match(en, new RegExp(`<h2[^>]*>${heading}</h2>`), heading);
   assert.equal(count(en, 'class="info-card__title'), 7);
-  assert.ok(en.indexOf('Cabarete is a walkable town') < en.indexOf('Carritos'));
+  const body = en.slice(en.indexOf('<main'));
+  assert.ok(body.indexOf('Cabarete is a walkable town') < body.indexOf('Carritos'));
   const es = page('getting-around', 'es');
   for (const heading of ['Transporte público', 'Transporte privado', 'Entre provincias']) assert.match(es, new RegExp(`<h2[^>]*>${heading}</h2>`), heading);
   assert.ok(es.includes('Hay transporte a Samaná dos veces al día.'));

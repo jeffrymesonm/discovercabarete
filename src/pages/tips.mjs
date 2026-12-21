@@ -3,8 +3,7 @@
  * user has sent pages to recommend (USEFUL_SITES).
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
-import { breadcrumbNode } from '../../tools/lib/schema.mjs';
-import { pageHero, nextLinks } from '../components.mjs';
+import { pageHero, nextLinks, faqSection } from '../components.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
 import { TIPS, USEFUL_SITES } from '../data/tips.mjs';
@@ -36,7 +35,9 @@ export function render(lang) {
       </ul>
     </section>${sites}
 
+    ${faqSection('tips', lang)}
+
     ${nextLinks('tips', lang, [{ page: 'getting-around', key: 'link.gettingAround' }, { page: 'excursions', key: 'link.excursions' }])}
   </main>`;
-  return { title: ui('page.tips.title', lang), description: ui('page.tips.description', lang), main, jsonLd: [breadcrumbNode('tips', lang)], scripts: [] };
+  return { title: ui('page.tips.title', lang), description: ui('page.tips.description', lang), main, jsonLd: [], scripts: [] };
 }

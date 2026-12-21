@@ -84,7 +84,7 @@ export const EXCURSIONS = [
       es: 'Cabalga por la playa y por el campo, hasta entrar en el mar.',
     },
     facts: [
-      { en: '1 h 30', es: '1 h 30' },
+      { en: '1 h 30 ride', es: 'Paseo de 1 h 30' },
       { en: 'Shared with other visitors', es: 'Compartida con otros visitantes' },
       PICKUP,
     ],

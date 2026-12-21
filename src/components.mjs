@@ -7,7 +7,11 @@ import { media } from './data/media.mjs';
 import { rootPrefix, relativeHref } from './site.mjs';
 import { t } from './text.mjs';
 import { ui } from './i18n/ui.mjs';
-import { DAY_NAMES } from './data/dance.mjs';
+import { longDate } from './format.mjs';
+import { faqsOf } from './data/faq.mjs';
+import { checkedOn } from '../tools/lib/freshness.mjs';
+
+export { formatUsd, dayList } from './format.mjs';
 
 /**
  * The phase-1 booking label. The only place it is written: phase 2 replaces this function.
@@ -16,16 +20,6 @@ import { DAY_NAMES } from './data/dance.mjs';
  */
 export function bookingSoon(lang) {
   return `<span class="btn btn--soon">${esc(ui('booking.soon', lang))}</span>`;
-}
-
-/**
- * A price in US dollars, the Dominican way (comma for thousands, point for cents), in both languages.
- * @param {number} usd - Amount.
- * @returns {string} E.g. "US$12", "US$123.95", "US$1,000".
- */
-export function formatUsd(usd) {
-  const [whole, cents] = usd.toFixed(2).split('.');
-  return `US$${whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}${cents === '00' ? '' : `.${cents}`}`;
 }
 
 /**
@@ -56,7 +50,20 @@ export function photoNote(file, lang, tag = 'p') {
 }
 
 /**
- * Header of an inner page: the handwritten <h1>, the quick answer and the page photo.
+ * "Facts checked on <date>": when the page's facts were last checked (see tools/lib/freshness.mjs).
+ * @param {string} pageId - Page id.
+ * @param {string} lang - Language code.
+ * @returns {string} A <p> with a <time>.
+ */
+export function checkedLine(pageId, lang) {
+  const iso = checkedOn(pageId);
+  const [before, after] = ui('page.checked', lang).split('{date}');
+  return `<p class="page-hero__checked">${esc(before)}<time datetime="${iso}">${esc(longDate(iso, lang))}</time>${esc(after)}</p>`;
+}
+
+/**
+ * Header of an inner page: the handwritten <h1>, the quick answer, when its facts were checked and
+ * the page photo.
  * @param {{pageId: string, lang: string}} options
  * @returns {string} Markup.
  */
@@ -66,6 +73,7 @@ export function pageHero({ pageId, lang }) {
       <div class="page-hero__head">
         <h1 class="page-hero__title display" data-words>${esc(ui(`page.${pageId}.h1`, lang))}</h1>
         <p class="page-hero__lead">${esc(ui(`page.${pageId}.lead`, lang))}</p>
+        ${checkedLine(pageId, lang)}
       </div>
       <figure class="page-hero__media card" data-reveal>
         <div class="page-hero__frame" data-zoom>
@@ -93,13 +101,36 @@ export function nextLinks(pageId, lang, items) {
 }
 
 /**
- * Weekdays written as a phrase: "Wednesday and Thursday" / "Miércoles y jueves" (Spanish writes
- * day names in lower case inside a sentence).
- * @param {number[]} days - Weekdays, 0 = Sunday.
+ * Frequently asked questions of a page (src/data/faq.mjs), each a question heading and its answer,
+ * all visible: they are what search engines and AI assistants quote. The page's JSON-LD carries
+ * the same questions (tools/lib/schema.mjs).
+ * @param {string} pageId - Page id.
  * @param {string} lang - Language code.
- * @returns {string} The phrase.
+ * @returns {string} The section, or "" for a page without questions.
  */
-export function dayList(days, lang) {
-  const names = days.map((d, i) => (lang === 'es' && i > 0 ? DAY_NAMES[lang][d].toLowerCase() : DAY_NAMES[lang][d]));
-  return names.length > 1 ? `${names.slice(0, -1).join(', ')} ${ui('dance.and', lang)} ${names[names.length - 1]}` : names[0];
+export function faqSection(pageId, lang) {
+  const faqs = faqsOf(pageId);
+  if (!faqs.length) return '';
+  const home = pageId === 'home';
+  const items = faqs.map((f, i) => `<div class="faq__item card" id="faq-${attr(f.id)}" data-reveal style="--delay: ${(i % 2) * 80}ms">
+          <h3 class="faq__question">${esc(t(f.question, lang))}</h3>
+          <p class="faq__answer">${esc(t(f.answer, lang))}</p>
+        </div>`).join('\n        ');
+  const title = `<h2 class="${home ? 'section__title' : 'block__title'} display" id="faq-title" data-words>${esc(ui('faq.title', lang))}</h2>`;
+  const list = `<div class="faq">
+        ${items}
+      </div>`;
+  return home
+    ? `<section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container section__head">
+        ${title}
+      </div>
+      <div class="container">
+      ${list}
+      </div>
+    </section>`
+    : `<section class="block container" id="faq" aria-labelledby="faq-title">
+      ${title}
+      ${list}
+    </section>`;
 }

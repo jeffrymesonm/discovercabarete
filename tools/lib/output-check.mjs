@@ -5,7 +5,9 @@
  * - exactly one <h1>; <meta charset> within the first 1024 bytes;
  * - no contact links (phase 1), no operator name, no template names;
  * - nothing loaded from another server (scripts, styles, fonts, images, video, frames);
- * - every local link and file exists.
+ * - every local link and file exists;
+ * - no id is used twice (anchors and aria references must be unique), and every JSON-LD block is
+ *   valid JSON (a broken one is dropped whole by search engines).
  */
 import path from 'node:path';
 
@@ -57,6 +59,12 @@ export function checkOutput(file, html, exists) {
   const charset = html.indexOf('<meta charset');
   if (charset < 0 || charset > 1024) problems.push(`${file}: <meta charset> missing or after byte 1024`);
   for (const [pattern, what] of FORBIDDEN) if (pattern.test(html)) problems.push(`${file}: contains ${what}`);
+
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  for (const id of new Set(ids.filter((id, i) => ids.indexOf(id) !== i))) problems.push(`${file}: id "${id}" is used more than once`);
+  for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try { JSON.parse(m[1]); } catch (error) { problems.push(`${file}: JSON-LD is not valid JSON (${error.message})`); }
+  }
 
   for (const m of html.matchAll(/<(script|link|img|source|video|iframe|audio|a)\b[^>]*>/gi)) {
     const tag = m[1].toLowerCase();

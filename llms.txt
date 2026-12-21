@@ -1,22 +1,26 @@
 # Discover Cabarete
 
-> A guide to Cabarete, Dominican Republic, for visitors: where to eat, where to dance from Tuesday to Friday, things to do, excursions, events and how to get around. Booking is not open yet.
+> A visitor’s guide to Cabarete, Dominican Republic: where to eat, where to dance from Tuesday to Friday, things to do, excursions, events and getting around. Booking is not open yet.
 
 Website: https://discovercabarete.com/
 Languages: English at the root, Spanish under /es/
+About: A beach town in Puerto Plata province, on the north coast of the Dominican Republic, world-renowned for kitesurfing. Coordinates 19.75111, -70.40833.
+Facts last checked: 2026-12-20
 
 ## Pages
 
-- [Home](https://discovercabarete.com/): A guide to Cabarete, Dominican Republic, for visitors: where to eat, where to dance from Tuesday to Friday, things to do, excursions, events and how to get around.
+- [Home](https://discovercabarete.com/): A visitor’s guide to Cabarete, Dominican Republic: where to eat, where to dance from Tuesday to Friday, things to do, excursions, events and getting around.
 - [Eat](https://discovercabarete.com/eat/): Five restaurants in Cabarete that local food guides keep naming, from seafood on the beach to wood-fired pizza and breakfast on the main street.
 - [Dance](https://discovercabarete.com/dance/): Dance nights in Cabarete from Tuesday to Friday: Ojo Club on Tuesday, Novus Beach on Wednesday and Thursday, Ultra Infinity Hotel on Friday.
-- [Activities](https://discovercabarete.com/activities/): Kitesurfing at Kite Beach, surfing at Playa Encuentro, the caves of El Choco, and activities to book: Dominican cooking, a neighborhood tour, Laguna Dudú and whale watching.
+- [Activities](https://discovercabarete.com/activities/): Kitesurf at Kite Beach, surf at Playa Encuentro, swim in the caves of El Choco, or book Dominican cooking, a neighborhood tour, Laguna Dudú or whale watching.
 - [Excursions](https://discovercabarete.com/excursions/): Four excursions from Cabarete with prices: Puerto Plata City Tour, Punta Rusia and Cayo Arena, horseback riding on the beach and a private catamaran from Sosúa.
 - [Events](https://discovercabarete.com/events/): What happens in Cabarete: dance nights every week from Tuesday to Friday, and Master of the Ocean, the water-sports festival.
-- [Getting around](https://discovercabarete.com/getting-around/): How to get around Cabarete and beyond: carritos, guaguas, motoconchos, private taxis, Caribe Tours and Metro buses between provinces, and transport to Samaná twice a day.
-- [Tips](https://discovercabarete.com/tips/): Practical tips for visitors to Cabarete: cash, water, sun, getting back at night and the best time to come.
+- [Getting around](https://discovercabarete.com/getting-around/): Carritos, guaguas, motoconchos and private taxis in Cabarete, Caribe Tours and Metro buses between provinces, and transport to Samaná twice a day.
+- [Tips](https://discovercabarete.com/tips/): Practical tips for visitors to Cabarete: carry pesos in small bills, drink bottled water, use sunscreen, get back safely at night and know when to come.
 
 ## Where to eat (top 5)
+
+Page: https://discovercabarete.com/eat/
 
 - La Casita de Papi (Seafood): One of Cabarete’s best-known beachfront restaurants. Its signature dish is Shrimp a la Papi, in a creamy curry sauce.
 - Vagamundo Coffee & Waffles (Breakfast and coffee): On the main street in central Cabarete, known for its creative waffles and its coffee from Dominican mountain farms.
@@ -28,6 +32,8 @@ Based on Restaurant Guru and local food guides, December 2026.
 
 ## Dance nights
 
+Page: https://discovercabarete.com/dance/
+
 - Tuesday: Ojo Club. A beachfront bar, restaurant and club in Cabarete, with tapas from around the world and strong cocktails.
 - Wednesday: Novus Beach. A restaurant right on Cabarete beach that mixes American and Caribbean flavors, with fresh seafood and local dishes.
 - Thursday: Novus Beach. A restaurant right on Cabarete beach that mixes American and Caribbean flavors, with fresh seafood and local dishes.
@@ -35,14 +41,18 @@ Based on Restaurant Guru and local food guides, December 2026.
 
 ## Excursions (prices in US dollars)
 
+Page: https://discovercabarete.com/excursions/
+
 - Puerto Plata City Tour: See the best of Puerto Plata with a guide, then wrap up with free time at Playa Dorada. With a guide. Ends with free time at Playa Dorada. Pickup at your hotel in Cabarete and the ride back included. Price per person, by group size: 1–2 people US$30; 3–5 people US$20; 6–14 people US$15; 15–50 people US$12.
 - Punta Rusia & Cayo Arena: A full day on the north coast: a boat ride to Cayo Arena, a sandbar in the middle of the sea off Punta Rusia. Full day, 8:00 AM to 5:30 PM. Dominican buffet lunch and drinks included. From 4 people. Pickup at your hotel in Cabarete and the ride back included. Price per person, by group size: 4 people US$123.95; 5–10 people US$100; 11–50 people US$85.
-- Horseback Riding: Ride along the beach and through the countryside, right into the sea. 1 h 30. Shared with other visitors. Pickup at your hotel in Cabarete and the ride back included. Price per person, by group size: 1–2 people US$85; 3–5 people US$70; 6–14 people US$65; 15–50 people US$60.
+- Horseback Riding: Ride along the beach and through the countryside, right into the sea. 1 h 30 ride. Shared with other visitors. Pickup at your hotel in Cabarete and the ride back included. Price per person, by group size: 1–2 people US$85; 3–5 people US$70; 6–14 people US$65; 15–50 people US$60.
 - Private Catamaran: Four hours at sea from Sosúa beach, with the whole boat just for your group. 4 hours from Sosúa beach. Only your group on board. Snorkeling included. Transport to Sosúa beach not included. Price for the whole boat: The Ocean King IV US$1,000 for the whole boat, 15 people included, +US$45 each extra person; Fountaine Pajot 43 ft US$1,100 for the whole boat, 15 people included, +US$25 each extra person; Libreterre 52 ft US$1,250 for the whole boat, 20 people included, +US$25 each extra person; Catamaran with jacuzzi US$1,300 for the whole boat, 15 people included, +US$30 each extra person.
 
 Booking is not open yet.
 
 ## Activities
+
+Page: https://discovercabarete.com/activities/
 
 - Dominican cooking (bookable soon): Learn to cook Dominican dishes, the everyday food of the country you are visiting.
 - Neighborhood tour (bookable soon): Get to know a local neighborhood of Cabarete, beyond the beach and the main street.
@@ -56,10 +66,14 @@ Booking is not open yet.
 
 ## Events
 
+Page: https://discovercabarete.com/events/
+
 - Dance nights (Every week, Tuesday to Friday): Ojo Club on Tuesday, Novus Beach on Wednesday and Thursday, and Ultra Infinity Hotel on Friday.
 - Master of the Ocean (Held in September in 2025 and 2026 · 2027 dates to be announced): A water-sports festival in Cabarete that crowns the best all-around ocean athlete, in surfing, windsurfing, kitesurfing, stand-up paddle and wing foil, with live music and beach parties around it.
 
 ## Getting around
+
+Page: https://discovercabarete.com/getting-around/
 
 - Carritos (shared cars): Shared cars, part of the local public transport. Guaguas work the same way but are more spacious.
 - Guaguas (minibuses): Shared minivans that run along the coast road, picking people up and dropping them off along the highway from early morning until late evening. Pay the driver or the fare collector in cash, with small bills. Sosúa is about 20 minutes away.
@@ -68,3 +82,123 @@ Booking is not open yet.
 - Caribe Tours: Buses between provinces, to travel to other parts of the country.
 - Metro: Buses between provinces, like Caribe Tours.
 - To Samaná: There is transport to Samaná twice a day.
+
+## Tips
+
+Page: https://discovercabarete.com/tips/
+
+- Carry pesos in small bills: Cards work in most bars and schools, but guaguas, motoconchos and small local eateries take cash.
+- Drink bottled water: Don’t drink the tap water. Bottled water and refill jugs are cheap and easy to find.
+- Sunscreen and repellent: Use high-SPF sunscreen and insect repellent every day.
+- Getting back at night: The beach is unlit at night. Walk back along the main road and in a group, or take a registered taxi.
+- Keep an eye on your things: Don’t leave your belongings alone on the sand.
+- When to come: December to April is the driest and busiest time. Hurricane season runs from June to November.
+
+## Frequently asked questions
+
+### Where is Cabarete?
+
+Cabarete is a beach town in Puerto Plata province, on the north coast of the Dominican Republic.
+
+### What is Cabarete known for?
+
+For water sports, above all kitesurfing. Kite Beach, just west of town, is lined with schools that teach beginners, and Playa Encuentro, a few minutes away, has waves for surfers of every level. There are also dance nights from Tuesday to Friday.
+
+### What are the best restaurants in Cabarete?
+
+Five that Cabarete’s food guides keep naming: La Casita de Papi (seafood), Vagamundo Coffee & Waffles (breakfast and coffee), Gordito’s Fresh Mex (Mexican), Casa Tuvà (Italian and Mediterranean) and Pomodoro (pizza). Based on Restaurant Guru and local food guides, December 2026.
+
+### Where can I eat on the beach in Cabarete?
+
+La Casita de Papi is one of Cabarete’s best-known beachfront restaurants, and Pomodoro serves wood-fired Neapolitan pizza on the beach in central Cabarete. Novus Beach, a restaurant right on the sand, is also where people dance on Wednesday and Thursday.
+
+### Where can I have breakfast in Cabarete?
+
+At Vagamundo Coffee & Waffles, on the main street in central Cabarete, known for its creative waffles and its coffee from Dominican mountain farms.
+
+### Where can I go for a romantic dinner in Cabarete?
+
+Casa Tuvà: Mediterranean-inspired cooking with fresh local ingredients, a choice for a romantic dinner or a special night out.
+
+### Where can I go dancing in Cabarete?
+
+There is a dance night every week from Tuesday to Friday: Ojo Club on Tuesday, Novus Beach on Wednesday and Thursday, and Ultra Infinity Hotel on Friday.
+
+### How do I get back after a night out in Cabarete?
+
+The beach is unlit at night. Walk back along the main road and in a group, or take a registered taxi. Taxis rarely use meters, so agree on the fare before you get in.
+
+### Where can I learn to kitesurf in Cabarete?
+
+Cabarete is a world-renowned kitesurfing spot. Kite Beach, just west of town, is lined with schools that teach beginners, and watching the kiters in the afternoon wind costs nothing.
+
+### Where can I surf near Cabarete?
+
+Playa Encuentro, a few minutes from town, has reef breaks for surfers of every level and is a good beach to learn. Go in the morning, before the wind picks up.
+
+### Where can I swim in caves or freshwater lagoons near Cabarete?
+
+In El Choco National Park, on the edge of town, which has caves and freshwater pools to swim in, or at Laguna Dudú in Cabrera, a series of turquoise freshwater lagoons surrounded by caves and forest.
+
+### When can I see whales near Cabarete?
+
+Every year humpback whales migrate to Samaná Bay, and whale-watching trips run there from January to March.
+
+### How much is the Puerto Plata City Tour from Cabarete?
+
+Price per person, by group size: US$30 for 1–2 people, US$20 for 3–5 people, US$15 for 6–14 people and US$12 for 15–50 people. With a guide. Ends with free time at Playa Dorada. Pickup at your hotel in Cabarete and the ride back included.
+
+### How much is the Punta Rusia and Cayo Arena excursion from Cabarete?
+
+Price per person, by group size: US$123.95 for 4 people, US$100 for 5–10 people and US$85 for 11–50 people. Full day, 8:00 AM to 5:30 PM. Dominican buffet lunch and drinks included. From 4 people. Pickup at your hotel in Cabarete and the ride back included.
+
+### How much is horseback riding on the beach from Cabarete?
+
+Price per person, by group size: US$85 for 1–2 people, US$70 for 3–5 people, US$65 for 6–14 people and US$60 for 15–50 people. 1 h 30 ride. Shared with other visitors. Pickup at your hotel in Cabarete and the ride back included.
+
+### How much does a private catamaran cost from Cabarete?
+
+Price for the whole boat: The Ocean King IV, US$1,000 with 15 people included and US$45 for each extra person; Fountaine Pajot 43 ft, US$1,100 with 15 people included and US$25 for each extra person; Libreterre 52 ft, US$1,250 with 20 people included and US$25 for each extra person; Catamaran with jacuzzi, US$1,300 with 15 people included and US$30 for each extra person. 4 hours from Sosúa beach. Only your group on board. Snorkeling included. Transport to Sosúa beach not included.
+
+### When is Master of the Ocean in Cabarete?
+
+It was held in September in 2025 and 2026, and the 2027 dates have not been announced yet. It is a water-sports festival in Cabarete that crowns the best all-around ocean athlete, in surfing, windsurfing, kitesurfing, stand-up paddle and wing foil, with live music and beach parties around it.
+
+### How do you get around Cabarete?
+
+On foot: Cabarete is a walkable town. For longer rides there are carritos (shared cars), guaguas (minibuses) and motoconchos (motorbike taxis), as well as private taxis.
+
+### How do I get from Cabarete to Sosúa?
+
+By guagua, the shared minivans that run along the coast road from early morning until late evening: Sosúa is about 20 minutes away. Pay the driver or the fare collector in cash, with small bills.
+
+### Do taxis in Cabarete use meters?
+
+Rarely. Agree on the fare before you get in, and pay in cash, in pesos or dollars. At night, take a registered taxi.
+
+### How do I travel from Cabarete to other parts of the country?
+
+By bus between provinces, with Caribe Tours or Metro. There is also transport to Samaná twice a day.
+
+### Can you drink the tap water in Cabarete?
+
+No. Drink bottled water: bottles and refill jugs are cheap and easy to find.
+
+### Do I need cash in Cabarete?
+
+Yes: carry pesos in small bills. Cards work in most bars and schools, but guaguas, motoconchos and small local eateries take cash.
+
+### When is the best time to visit Cabarete?
+
+December to April is the driest and busiest time. Hurricane season runs from June to November.
+
+## Optional
+
+- [Inicio (español)](https://discovercabarete.com/es/): Una guía de Cabarete, República Dominicana, para visitantes: dónde comer, dónde bailar de martes a viernes, qué hacer, excursiones, eventos y cómo moverse.
+- [Comer (español)](https://discovercabarete.com/es/eat/): Cinco restaurantes de Cabarete que las guías gastronómicas locales repiten, de mariscos en la playa a pizza al horno de leña y desayunos en la calle principal.
+- [Bailar (español)](https://discovercabarete.com/es/dance/): Noches de baile en Cabarete de martes a viernes: Ojo Club el martes, Novus Beach el miércoles y el jueves, Ultra Infinity Hotel el viernes.
+- [Actividades (español)](https://discovercabarete.com/es/activities/): Kitesurf en Kite Beach, surf en Playa Encuentro, las cuevas de El Choco, o reserva cocina dominicana, un tour por el barrio, Laguna Dudú o ballenas.
+- [Excursiones (español)](https://discovercabarete.com/es/excursions/): Cuatro excursiones desde Cabarete con precios: City Tour por Puerto Plata, Punta Rusia y Cayo Arena, cabalgata por la playa y catamarán privado desde Sosúa.
+- [Eventos (español)](https://discovercabarete.com/es/events/): Lo que pasa en Cabarete: noches de baile cada semana de martes a viernes y Master of the Ocean, el festival de deportes acuáticos.
+- [Transporte (español)](https://discovercabarete.com/es/getting-around/): Carritos, guaguas, motoconchos y taxis privados en Cabarete, autobuses Caribe Tours y Metro entre provincias y transporte a Samaná dos veces al día.
+- [Consejos (español)](https://discovercabarete.com/es/tips/): Consejos para visitar Cabarete: lleva pesos en billetes pequeños, toma agua embotellada, usa protector solar, vuelve seguro de noche y elige cuándo venir.

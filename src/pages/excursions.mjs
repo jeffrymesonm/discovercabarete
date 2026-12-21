@@ -3,8 +3,8 @@
  * and the phase-1 booking label. No deposits, payment methods or boat details beyond the table.
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
-import { breadcrumbNode, excursionListNode } from '../../tools/lib/schema.mjs';
-import { pageHero, nextLinks, img, bookingSoon, formatUsd } from '../components.mjs';
+import { excursionListNode } from '../../tools/lib/schema.mjs';
+import { pageHero, nextLinks, img, bookingSoon, formatUsd, faqSection } from '../components.mjs';
 import { rootPrefix } from '../site.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
@@ -74,10 +74,12 @@ export function render(lang) {
       <p class="source-note">${esc(ui('excursions.note', lang))}</p>
     </section>
 
+    ${faqSection('excursions', lang)}
+
     ${nextLinks('excursions', lang, [{ page: 'activities', key: 'link.activities' }, { page: 'eat', key: 'link.eat' }])}
   </main>`;
   return {
     title: ui('page.excursions.title', lang), description: ui('page.excursions.description', lang), main,
-    jsonLd: [breadcrumbNode('excursions', lang), excursionListNode(lang)], scripts: [],
+    jsonLd: [excursionListNode(lang)], scripts: [],
   };
 }

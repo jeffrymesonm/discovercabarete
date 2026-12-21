@@ -1,13 +1,18 @@
 /**
- * layout.mjs — The page shell around every page's <main>: <head> (meta, SEO, fonts, styles),
+ * layout.mjs — The page shell around every page's <main>: <head> (meta, SEO, social previews and
+ * the page's JSON-LD graph, fonts, styles),
  * the fixed bar with the full-screen menu and the EN/ES switch, and the footer with the giant
  * handwritten brand. Markup follows the Casa Canela template, with links between real pages.
  * The layout adds no <h1>: each page brings exactly one.
  */
 import { esc, attr } from '../tools/lib/html.mjs';
 import { seoHeadTags, jsonLdScript, absoluteUrl } from '../tools/lib/seo.mjs';
+import { graph, webPageNode, breadcrumbNode } from '../tools/lib/schema.mjs';
+import { imageSize } from '../tools/lib/image-size.mjs';
 import { BRAND, PAGES, LANGS, relativeHref, rootPrefix } from './site.mjs';
 import { ui } from './i18n/ui.mjs';
+import { t } from './text.mjs';
+import { media } from './data/media.mjs';
 
 /** Scripts every page loads, in order; a page's own scripts go before "menu". */
 const COMMON_SCRIPTS = { before: ['fit-text', 'words'], after: ['menu', 'scroll-effects', 'reveal', 'footer-year'] };
@@ -127,7 +132,8 @@ function footer(pageId, lang) {
  * A whole page.
  * @param {{pageId: string, lang: string, title: string, description: string, main: string,
  *   jsonLd: object[], scripts: string[], styles?: string[], head?: string, bodyStart?: string,
- *   ogImage?: string}} page - scripts/styles: file names without folder or extension;
+ *   ogImage?: string}} page - jsonLd: the page's own nodes (the layout adds the WebPage and the
+ *   breadcrumb); scripts/styles: file names without folder or extension;
  *   head: extra tags before the head script (the home's intro gate); bodyStart: markup before
  *   the bar (the home's opening); ogImage: path from the root (default: the page photo).
  * @returns {string} The HTML document.
@@ -135,6 +141,9 @@ function footer(pageId, lang) {
 export function renderDocument({ pageId, lang, title, description, main, jsonLd, scripts, styles = [], head = '', bodyStart = '', ogImage }) {
   const prefix = rootPrefix(pageId, lang);
   const image = ogImage || (pageId === 'home' ? 'assets/img/hero-poster.webp' : `assets/img/pages/${pageId}.webp`);
+  const { width, height } = imageSize(image);
+  const imageAlt = t(media(image).shows, lang);
+  const nodes = [webPageNode({ pageId, lang, title, description, image }), breadcrumbNode(pageId, lang), ...jsonLd];
   const sheets = ['styles', ...styles].map((name) => `<link rel="stylesheet" href="${prefix}assets/css/${name}.css">`).join('\n  ');
   const order = [...COMMON_SCRIPTS.before, ...scripts.filter((s) => ![...COMMON_SCRIPTS.before, ...COMMON_SCRIPTS.after].includes(s)), ...COMMON_SCRIPTS.after];
   const scriptTags = [...new Set(order)].map((name) => `<script src="${prefix}assets/js/${name}.js"></script>`).join('\n  ');
@@ -145,6 +154,7 @@ export function renderDocument({ pageId, lang, title, description, main, jsonLd,
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${attr(description)}">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#f5f0e8">
   <link rel="icon" href="${FAVICON}">
   ${seoHeadTags({ pageId, lang })}
@@ -153,12 +163,17 @@ export function renderDocument({ pageId, lang, title, description, main, jsonLd,
   <meta property="og:title" content="${attr(title)}">
   <meta property="og:description" content="${attr(description)}">
   <meta property="og:image" content="${attr(absoluteUrl(`/${image}`))}">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="${width}">
+  <meta property="og:image:height" content="${height}">
+  <meta property="og:image:alt" content="${attr(imageAlt)}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="${attr(imageAlt)}">
   ${head}${headScript(pageId)}
   <link rel="preload" href="${prefix}assets/fonts/shantell-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${prefix}assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   ${sheets}
-  ${jsonLd.map(jsonLdScript).join('\n  ')}
+  ${jsonLdScript(graph(nodes))}
 </head>
 <body>
   <svg class="sprite" aria-hidden="true" focusable="false">

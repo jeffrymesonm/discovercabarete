@@ -3,8 +3,8 @@
  * link to its official site. Dates appear only when a source publishes them.
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
-import { breadcrumbNode, eventNodes } from '../../tools/lib/schema.mjs';
-import { pageHero, nextLinks } from '../components.mjs';
+import { eventNodes } from '../../tools/lib/schema.mjs';
+import { pageHero, nextLinks, faqSection } from '../components.mjs';
 import { relativeHref } from '../site.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
@@ -52,7 +52,9 @@ export function render(lang) {
       </div>
     </section>
 
+    ${faqSection('events', lang)}
+
     ${nextLinks('events', lang, [{ page: 'dance', key: 'link.dance' }, { page: 'activities', key: 'link.activities' }])}
   </main>`;
-  return { title: ui('page.events.title', lang), description: ui('page.events.description', lang), main, jsonLd: [breadcrumbNode('events', lang), ...eventNodes(lang)], scripts: [] };
+  return { title: ui('page.events.title', lang), description: ui('page.events.description', lang), main, jsonLd: eventNodes(lang), scripts: [] };
 }

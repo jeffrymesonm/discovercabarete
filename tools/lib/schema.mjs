@@ -1,16 +1,50 @@
 /**
- * schema.mjs — JSON-LD nodes of the pages (schema.org). Built from src/data/, so they never say
- * more than the pages. Excursions name no provider: the operator is not named in phase 1.
+ * schema.mjs — JSON-LD nodes of the pages (schema.org), joined into one @graph per page by the
+ * layout. Built from src/data/, so they never say more than the pages. Excursions name no
+ * provider: the operator is not named in phase 1.
+ *
+ * Every page is a WebPage (also an FAQPage when it has questions) that is part of the WebSite and
+ * about Cabarete, the place, identified by its Wikipedia and Wikidata entries so search engines
+ * and AI assistants tie the guide to the right town. Nodes point at each other with @id.
  */
 import { absoluteUrl } from './seo.mjs';
+import { imageSize } from './image-size.mjs';
+import { checkedOn } from './freshness.mjs';
 import { BRAND, pagePath } from '../../src/site.mjs';
 import { ui } from '../../src/i18n/ui.mjs';
 import { t } from '../../src/text.mjs';
+import { media } from '../../src/data/media.mjs';
+import { CABARETE } from '../../src/data/place.mjs';
 import { RESTAURANTS } from '../../src/data/restaurants.mjs';
+import { VENUES } from '../../src/data/dance.mjs';
+import { ACTIVITIES } from '../../src/data/activities.mjs';
 import { EXCURSIONS } from '../../src/data/excursions.mjs';
 import { EVENTS } from '../../src/data/events.mjs';
+import { faqsOf } from '../../src/data/faq.mjs';
 
 const CONTEXT = 'https://schema.org';
+
+/** The publisher, the same in both languages. */
+const ORGANIZATION_ID = absoluteUrl('/#organization');
+
+/** Cabarete, the place, the same in both languages. */
+const PLACE_ID = absoluteUrl('/#cabarete');
+
+/** schema.org type of each dance venue, from what its sources say it is. */
+const VENUE_TYPES = { 'ojo-club': 'BarOrPub', 'novus-beach': 'Restaurant', 'ultra-infinity': 'Hotel' };
+
+const pageUrl = (pageId, lang) => absoluteUrl(pagePath(pageId, lang));
+const websiteId = (lang) => `${pageUrl('home', lang)}#website`;
+const address = { '@type': 'PostalAddress', addressLocality: CABARETE.name, addressRegion: CABARETE.province, addressCountry: CABARETE.country.code };
+
+/**
+ * The page's nodes as one JSON-LD document.
+ * @param {object[]} nodes - Nodes without @context.
+ * @returns {object} {"@context", "@graph"}.
+ */
+export function graph(nodes) {
+  return { '@context': CONTEXT, '@graph': nodes };
+}
 
 /**
  * Home → page breadcrumb (just Home on the home page).
@@ -21,31 +55,111 @@ const CONTEXT = 'https://schema.org';
 export function breadcrumbNode(pageId, lang) {
   const trail = pageId === 'home' ? ['home'] : ['home', pageId];
   return {
-    '@context': CONTEXT, '@type': 'BreadcrumbList',
-    itemListElement: trail.map((id, i) => ({ '@type': 'ListItem', position: i + 1, name: ui(`nav.${id}`, lang), item: absoluteUrl(pagePath(id, lang)) })),
+    '@type': 'BreadcrumbList', '@id': `${pageUrl(pageId, lang)}#breadcrumb`,
+    itemListElement: trail.map((id, i) => ({ '@type': 'ListItem', position: i + 1, name: ui(`nav.${id}`, lang), item: pageUrl(id, lang) })),
   };
 }
 
 /**
- * The site itself.
+ * The publisher of the guide.
+ * @returns {object} Organization.
+ */
+export function organizationNode() {
+  return { '@type': 'Organization', '@id': ORGANIZATION_ID, name: BRAND, url: absoluteUrl('/') };
+}
+
+/**
+ * The site itself, in one language.
  * @param {string} lang - Language code.
  * @returns {object} WebSite.
  */
 export function websiteNode(lang) {
-  return { '@context': CONTEXT, '@type': 'WebSite', name: BRAND, url: absoluteUrl(pagePath('home', lang)), inLanguage: lang, description: ui('page.home.description', lang) };
+  return {
+    '@type': 'WebSite', '@id': websiteId(lang), name: BRAND, url: pageUrl('home', lang), inLanguage: lang,
+    description: ui('page.home.description', lang), publisher: { '@id': ORGANIZATION_ID }, about: { '@id': PLACE_ID },
+  };
 }
 
 /**
- * The top 5 restaurants.
+ * Cabarete, the place. In full on the home page; elsewhere just enough to identify it.
+ * @param {string} lang - Language code.
+ * @param {{full?: boolean}} [options] - full: with description, coordinates, province and attractions.
+ * @returns {object} City and TouristDestination.
+ */
+export function placeNode(lang, { full = false } = {}) {
+  const base = { '@type': ['City', 'TouristDestination'], '@id': PLACE_ID, name: CABARETE.name, sameAs: CABARETE.sameAs };
+  if (!full) return base;
+  const activitiesUrl = pageUrl('activities', lang);
+  return {
+    ...base,
+    description: t(CABARETE.description, lang),
+    geo: { '@type': 'GeoCoordinates', latitude: CABARETE.geo.latitude, longitude: CABARETE.geo.longitude },
+    address,
+    containedInPlace: {
+      '@type': 'AdministrativeArea', name: CABARETE.province,
+      containedInPlace: { '@type': 'Country', name: t(CABARETE.country.name, lang), identifier: CABARETE.country.code },
+    },
+    includesAttraction: CABARETE.attractions.map((a) => {
+      const activity = ACTIVITIES.find((x) => x.id === a.activity);
+      if (!activity) throw new Error(`place: no activity ${a.activity}`);
+      return { '@type': 'TouristAttraction', name: t(a.name, lang), description: t(activity.body, lang), url: `${activitiesUrl}#${activity.id}` };
+    }),
+  };
+}
+
+/**
+ * The page itself: what it is about, when its facts were checked, its photo, which parts read
+ * well aloud and, when it has them, its questions and answers.
+ * @param {{pageId: string, lang: string, title: string, description: string, image: string}} page -
+ *   image: path of the page photo from the site root.
+ * @returns {object} WebPage (and FAQPage).
+ */
+export function webPageNode({ pageId, lang, title, description, image }) {
+  const url = pageUrl(pageId, lang);
+  const { width, height } = imageSize(image);
+  const faqs = faqsOf(pageId);
+  return {
+    '@type': faqs.length ? ['WebPage', 'FAQPage'] : 'WebPage', '@id': `${url}#webpage`, url, name: title, description, inLanguage: lang,
+    isPartOf: pageId === 'home' ? { '@id': websiteId(lang) } : { '@type': 'WebSite', '@id': websiteId(lang), name: BRAND, url: pageUrl('home', lang) },
+    about: pageId === 'home' ? { '@id': PLACE_ID } : placeNode(lang),
+    primaryImageOfPage: { '@type': 'ImageObject', url: absoluteUrl(`/${image}`), width, height, caption: t(media(image).shows, lang) },
+    dateModified: checkedOn(pageId),
+    breadcrumb: { '@id': `${url}#breadcrumb` },
+    speakable: { '@type': 'SpeakableSpecification', cssSelector: pageId === 'home' ? ['#hero-title', '.hero__text'] : ['.page-hero__title', '.page-hero__lead'] },
+    ...(faqs.length ? {
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: t(f.question, lang), acceptedAnswer: { '@type': 'Answer', text: t(f.answer, lang) } })),
+    } : {}),
+  };
+}
+
+/**
+ * The top 5 restaurants, each pointing at its card on the page.
  * @param {string} lang - Language code.
  * @returns {object} ItemList of Restaurant.
  */
 export function restaurantListNode(lang) {
+  const url = pageUrl('eat', lang);
   return {
-    '@context': CONTEXT, '@type': 'ItemList', name: ui('page.eat.h1', lang),
+    '@type': 'ItemList', name: ui('page.eat.h1', lang),
     itemListElement: RESTAURANTS.map((r, i) => ({
       '@type': 'ListItem', position: i + 1,
-      item: { '@type': 'Restaurant', name: r.name, servesCuisine: t(r.cuisine, lang), description: t(r.why, lang), address: { '@type': 'PostalAddress', addressLocality: 'Cabarete', addressCountry: 'DO' } },
+      item: { '@type': 'Restaurant', '@id': `${url}#${r.id}`, url: `${url}#${r.id}`, name: r.name, servesCuisine: t(r.cuisine, lang), description: t(r.why, lang), address },
+    })),
+  };
+}
+
+/**
+ * The dance venues, each pointing at its card on the page.
+ * @param {string} lang - Language code.
+ * @returns {object} ItemList of bars, restaurants and hotels.
+ */
+export function venueListNode(lang) {
+  const url = pageUrl('dance', lang);
+  return {
+    '@type': 'ItemList', name: ui('dance.venuesTitle', lang),
+    itemListElement: VENUES.map((v, i) => ({
+      '@type': 'ListItem', position: i + 1,
+      item: { '@type': VENUE_TYPES[v.id] || 'LocalBusiness', '@id': `${url}#${v.id}`, url: `${url}#${v.id}`, name: v.name, description: t(v.description, lang), address },
     })),
   };
 }
@@ -56,15 +170,16 @@ export function restaurantListNode(lang) {
  * @returns {object} ItemList of TouristTrip.
  */
 export function excursionListNode(lang) {
+  const url = pageUrl('excursions', lang);
   return {
-    '@context': CONTEXT, '@type': 'ItemList', name: ui('page.excursions.h1', lang),
+    '@type': 'ItemList', name: ui('page.excursions.h1', lang),
     itemListElement: EXCURSIONS.map((e, i) => {
       const all = e.boats ? e.boats.map((b) => b.usd) : e.prices.map((p) => p.usd);
       return {
         '@type': 'ListItem', position: i + 1,
         item: {
-          '@type': 'TouristTrip', name: t(e.name, lang), description: t(e.summary, lang), image: absoluteUrl(`/${e.photo.src}`),
-          offers: { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: Math.min(...all), highPrice: Math.max(...all) },
+          '@type': 'TouristTrip', '@id': `${url}#${e.id}`, url: `${url}#${e.id}`, name: t(e.name, lang), description: t(e.summary, lang), image: absoluteUrl(`/${e.photo.src}`),
+          offers: { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: Math.min(...all), highPrice: Math.max(...all), offerCount: all.length },
         },
       };
     }),
@@ -78,8 +193,8 @@ export function excursionListNode(lang) {
  */
 export function eventNodes(lang) {
   return EVENTS.filter((e) => e.dates).map((e) => ({
-    '@context': CONTEXT, '@type': 'Event', name: t(e.name, lang), description: t(e.body, lang), startDate: e.dates.start, endDate: e.dates.end,
-    location: { '@type': 'Place', name: 'Cabarete', address: { '@type': 'PostalAddress', addressLocality: 'Cabarete', addressCountry: 'DO' } },
+    '@type': 'Event', name: t(e.name, lang), description: t(e.body, lang), startDate: e.dates.start, endDate: e.dates.end,
+    location: { '@type': 'Place', name: CABARETE.name, address },
     ...(e.link ? { url: e.link } : {}),
   }));
 }

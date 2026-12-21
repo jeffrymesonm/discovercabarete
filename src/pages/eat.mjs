@@ -3,8 +3,8 @@
  * Cards have no photos: there are no licensed photos of these restaurants.
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
-import { breadcrumbNode, restaurantListNode } from '../../tools/lib/schema.mjs';
-import { pageHero, nextLinks } from '../components.mjs';
+import { restaurantListNode } from '../../tools/lib/schema.mjs';
+import { pageHero, nextLinks, faqSection } from '../components.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
 import { RANKING, RESTAURANTS } from '../data/restaurants.mjs';
@@ -14,7 +14,7 @@ import { RANKING, RESTAURANTS } from '../data/restaurants.mjs';
  * @returns {{title: string, description: string, main: string, jsonLd: object[], scripts: string[]}}
  */
 export function render(lang) {
-  const cards = RESTAURANTS.map((r, i) => `<li class="info-card card" data-reveal style="--delay: ${i * 80}ms">
+  const cards = RESTAURANTS.map((r, i) => `<li class="info-card card" id="${attr(r.id)}" data-reveal style="--delay: ${i * 80}ms">
           <h3 class="info-card__title display">${esc(r.name)}</h3>
           <p class="info-card__meta">${esc(t(r.cuisine, lang))}</p>
           <p class="info-card__text">${esc(t(r.why, lang))}</p>
@@ -30,10 +30,12 @@ export function render(lang) {
       <p class="source-note"><a href="${attr(RANKING.url)}" rel="noopener">${esc(t(RANKING.label, lang))}</a></p>
     </section>
 
+    ${faqSection('eat', lang)}
+
     ${nextLinks('eat', lang, [{ page: 'dance', key: 'link.dance' }, { page: 'excursions', key: 'link.excursions' }])}
   </main>`;
   return {
     title: ui('page.eat.title', lang), description: ui('page.eat.description', lang), main,
-    jsonLd: [breadcrumbNode('eat', lang), restaurantListNode(lang)], scripts: [],
+    jsonLd: [restaurantListNode(lang)], scripts: [],
   };
 }

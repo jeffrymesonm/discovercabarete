@@ -4,8 +4,7 @@
  * user sends them (each entry's price stays null and nothing is shown for it).
  */
 import { esc } from '../../tools/lib/html.mjs';
-import { breadcrumbNode } from '../../tools/lib/schema.mjs';
-import { pageHero, nextLinks } from '../components.mjs';
+import { pageHero, nextLinks, faqSection } from '../components.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
 import { TRANSPORT, TRANSPORT_GROUPS, TRANSPORT_NOTE } from '../data/transport.mjs';
@@ -36,7 +35,9 @@ export function render(lang) {
 
     ${groups}
 
+    ${faqSection('getting-around', lang)}
+
     ${nextLinks('getting-around', lang, [{ page: 'dance', key: 'link.dance' }, { page: 'tips', key: 'link.tips' }])}
   </main>`;
-  return { title: ui('page.getting-around.title', lang), description: ui('page.getting-around.description', lang), main, jsonLd: [breadcrumbNode('getting-around', lang)], scripts: [] };
+  return { title: ui('page.getting-around.title', lang), description: ui('page.getting-around.description', lang), main, jsonLd: [], scripts: [] };
 }
