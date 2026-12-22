@@ -66,6 +66,9 @@ export const MEDIA = [
   { file: 'assets/img/activities/whale-watching.webp', credit: owner, shows: { en: 'A humpback whale leaping out of the sea', es: 'Una ballena jorobada saltando fuera del mar' } },
   { file: 'assets/img/pages/excursions.webp', credit: owner, shows: SHOWS.puntaRusia },
 
+  // Brand (the logo the owner supplied)
+  { file: 'assets/img/logo.webp', credit: owner, shows: { en: 'Discover Cabarete logo: a palm tree, the sun and a kitesurfer on a wave above the name', es: 'Logotipo de Discover Cabarete: una palmera, el sol y un kitesurfista sobre una ola sobre el nombre' } },
+
   // Home
   { file: 'assets/img/hero-poster.webp', credit: SRC.northCoastBeach, shows: SHOWS.northCoastBeach },
   { file: 'assets/img/kite-beach.webp', credit: SRC.orangeKite, shows: { en: 'An orange kitesurfing kite against a blue sky', es: 'Una cometa de kitesurf naranja contra el cielo azul' } },
