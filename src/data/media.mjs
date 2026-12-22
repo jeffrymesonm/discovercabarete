@@ -69,6 +69,7 @@ export const MEDIA = [
   // Home
   { file: 'assets/img/hero-poster.webp', credit: SRC.northCoastBeach, shows: SHOWS.northCoastBeach },
   { file: 'assets/img/kite-beach.webp', credit: SRC.orangeKite, shows: { en: 'An orange kitesurfing kite against a blue sky', es: 'Una cometa de kitesurf naranja contra el cielo azul' } },
+  { file: 'assets/img/sister.webp', credit: owner, shows: { en: 'Playa Sosúa from the air: the turquoise bay, rows of umbrellas on the sand and the hotels of the town behind', es: 'Playa Sosúa desde el aire: la bahía turquesa, filas de sombrillas en la arena y los hoteles del pueblo detrás' } },
   { file: 'assets/img/intro/1.webp', credit: SRC.palmsBright, shows: { en: 'Palm trees on a white-sand beach with turquoise water', es: 'Palmeras en una playa de arena blanca con agua turquesa' } },
   { file: 'assets/img/intro/2.webp', credit: SRC.friedShrimp, shows: { en: 'A plate of fried shrimp on a restaurant table', es: 'Un plato de camarones fritos en la mesa de un restaurante' } },
   { file: 'assets/img/intro/3.webp', credit: SRC.dancers, shows: SHOWS.dancers },

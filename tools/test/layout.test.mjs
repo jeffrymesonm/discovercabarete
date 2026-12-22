@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PAGES, LANGS, EMAIL, relativeHref } from '../../src/site.mjs';
+import { PAGES, LANGS, EMAIL, SISTER, relativeHref } from '../../src/site.mjs';
 import { UI, ui } from '../../src/i18n/ui.mjs';
 import { bookingSoon, formatUsd, img, pageHero } from '../../src/components.mjs';
 import { renderDocument } from '../../src/layout.mjs';
@@ -36,6 +36,14 @@ test('the footer of every page gives the email address, and it is the only conta
     assert.deepEqual(html.match(/mailto:[^"]*/g), [`mailto:${EMAIL}`], `${p.id}/${lang}`);
     assert.ok(html.slice(html.indexOf('<footer')).includes(`${ui('footer.email', lang)} <a class="site-footer__email" href="mailto:${EMAIL}">${EMAIL}</a>`), `${p.id}/${lang}`);
   }
+});
+
+test('the footer of every page links to the sister guide of Sosúa, in the page language', () => {
+  for (const p of PAGES) for (const lang of LANGS) {
+    const html = doc(p.id, lang);
+    assert.ok(html.slice(html.indexOf('<footer')).includes(`${ui('footer.sister', lang)} <a href="${SISTER.url[lang]}" rel="noopener">Discover Sosúa</a>`), `${p.id}/${lang}`);
+  }
+  assert.deepEqual(SISTER.url, { en: 'https://discoversosua.com/', es: 'https://discoversosua.com/es/' });
 });
 
 test('the language switch leads to the same page in the other language', () => {

@@ -1109,7 +1109,7 @@ html:not(.js) .menu-toggle {
   line-height: 1.5;
 }
 
-/* Four excursions, then two planning cards, under the guide. */
+/* Four excursions, then three planning cards, under the guide. */
 .highlight-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1117,6 +1117,17 @@ html:not(.js) .menu-toggle {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* Three cards with a paragraph each: one per row on phones, with a wide photo. */
+@media (max-width: 767px) {
+  .highlight-grid--three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .highlight-grid--three .guide-item__img {
+    aspect-ratio: 16 / 9;
+  }
 }
 
 .section__more {
@@ -1161,8 +1172,8 @@ html:not(.js) .menu-toggle {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .highlight-grid--two {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .highlight-grid--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .guide-grid {
@@ -1358,6 +1369,12 @@ html:not(.js) .menu-toggle {
 
 .site-footer__contact {
   overflow-wrap: anywhere;
+}
+
+.site-footer__sister a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 /* A little smaller on 320px phones, so the address stays on one line. */
@@ -1762,7 +1779,8 @@ html:not(.js) .menu-toggle {
 }
 
 /* A long label takes two lines on a narrow phone instead of leaving the card. */
-.trip__actions .btn {
+.trip__actions .btn,
+.info-card__actions .btn {
   max-width: 100%;
   padding-block: 0.6rem;
   text-align: center;

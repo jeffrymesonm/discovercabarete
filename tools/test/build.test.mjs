@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { build, BANNER } from '../build.mjs';
-import { PAGES, LANGS, ORIGIN, EMAIL, basePath, pageFile } from '../../src/site.mjs';
+import { PAGES, LANGS, ORIGIN, EMAIL, SISTER, basePath, pageFile } from '../../src/site.mjs';
 import { TIPS } from '../../src/data/tips.mjs';
 import { ROOT } from '../lib/image-size.mjs';
 
@@ -120,6 +120,15 @@ test('tips: a heading per group, a card with its anchor per tip, official links'
 
 test('events link to the official festival site', () => {
   assert.ok(page('events', 'en').includes('href="https://www.masteroftheocean.org/"'));
+});
+
+test('the home page and llms.txt lead to the sister guide of Sosúa', () => {
+  for (const lang of LANGS) {
+    const card = page('home', lang).match(/<ul class="highlight-grid highlight-grid--three">[\s\S]*?<\/ul>/)[0];
+    assert.equal(count(card, 'class="guide-item__card card"'), 3, lang);
+    assert.ok(card.includes(`<a class="guide-item__card card" href="${SISTER.url[lang]}" rel="noopener">`), lang);
+  }
+  assert.ok(read('llms.txt').includes('Discover Sosúa, https://discoversosua.com/'));
 });
 
 test('404 is not indexed and links home in both languages', () => {

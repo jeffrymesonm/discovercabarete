@@ -8,6 +8,7 @@ Website: https://discovercabarete.com/
 Contact: discovercabaretesosua@gmail.com
 Languages: English at the root, Spanish under /es/
 About: A beach town in Puerto Plata province, on the north coast of the Dominican Republic, world-renowned for kitesurfing. Coordinates 19.75111, -70.40833.
+Sister guide, for the town 15 minutes away: Discover Sosúa, https://discoversosua.com/
 Facts last checked: 2026-12-22
 
 ## Pages

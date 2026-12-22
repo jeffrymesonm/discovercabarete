@@ -23,7 +23,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PAGES, LANGS, BRAND, EMAIL, ORIGIN, pageFile, pagePath } from '../src/site.mjs';
+import { PAGES, LANGS, BRAND, EMAIL, ORIGIN, SISTER, pageFile, pagePath } from '../src/site.mjs';
 import { UI, ui } from '../src/i18n/ui.mjs';
 import { t } from '../src/text.mjs';
 import { renderDocument } from '../src/layout.mjs';
@@ -121,6 +121,7 @@ function llmsTxt() {
     `> ${ui('page.home.description', lang)}`, '', booking, '',
     `Website: ${ORIGIN}/`, `Contact: ${EMAIL}`, 'Languages: English at the root, Spanish under /es/',
     `About: ${t(CABARETE.description, lang)} Coordinates ${CABARETE.geo.latitude}, ${CABARETE.geo.longitude}.`,
+    `Sister guide, for the town 15 minutes away: ${SISTER.name}, ${t(SISTER.url, lang)}`,
     `Facts last checked: ${checkedOn('home')}`, '',
     '## Pages', '',
     ...PAGES.map((p) => `- [${ui(`nav.${p.id}`, lang)}](${page(p.id)}): ${ui(`page.${p.id}.description`, lang)}`), '',

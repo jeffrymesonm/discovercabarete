@@ -5,15 +5,15 @@
  *    and tonight's dance night (tonight.js; it names a venue, so it shows no stock photo);
  * 2. mood: one sentence about Cabarete over photos that follow the pointer (trail.js);
  * 3. the guide: every entry of the other pages, filterable by category (guide-filter.js);
- * 4. this week's dance nights; 5. the excursions with their lowest price; 6. getting around and tips;
- * 7. the questions visitors ask about Cabarete.
+ * 4. this week's dance nights; 5. the excursions with their lowest price; 6. getting around,
+ *    tips and the sister guide of Sosúa; 7. the questions visitors ask about Cabarete.
  * Before all that, on the first view of the session, the opening: a kite-shaped window of photos
  * that lands on the hero frame (intro-gate.js decides, preloader.js plays it).
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
 import { organizationNode, websiteNode, placeNode } from '../../tools/lib/schema.mjs';
 import { img, formatUsd, dayList, photoNote, faqSection } from '../components.mjs';
-import { relativeHref, rootPrefix } from '../site.mjs';
+import { SISTER, relativeHref, rootPrefix } from '../site.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
 import { RESTAURANTS } from '../data/restaurants.mjs';
@@ -208,7 +208,7 @@ export function render(lang) {
         <h2 class="section__title display" id="plan-title" data-words>${esc(ui('home.planTitle', lang))}</h2>
       </div>
       <div class="container">
-        <ul class="highlight-grid highlight-grid--two">
+        <ul class="highlight-grid highlight-grid--three">
           ${['getting-around', 'tips'].map((id, i) => `<li data-reveal style="--delay: ${i * 80}ms">
             <a class="guide-item__card card" href="${to(lang, id)}">
               ${img({ file: `assets/img/pages/${id}.webp`, lang, prefix, className: 'guide-item__img', decorative: true })}
@@ -218,6 +218,15 @@ export function render(lang) {
               </span>
             </a>
           </li>`).join('\n          ')}
+          <li data-reveal style="--delay: 160ms">
+            <a class="guide-item__card card" href="${attr(t(SISTER.url, lang))}" rel="noopener">
+              ${img({ file: 'assets/img/sister.webp', lang, prefix, className: 'guide-item__img', decorative: true })}
+              <span class="guide-item__body">
+                <span class="guide-item__title display">${esc(ui('home.sisterTitle', lang))}</span>
+                <span class="guide-item__text">${esc(ui('home.sisterText', lang))}</span>
+              </span>
+            </a>
+          </li>
         </ul>
       </div>
     </section>`;

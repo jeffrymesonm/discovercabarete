@@ -81,6 +81,6 @@ test('no unused scripts ship', () => {
   assert.ok(!fs.existsSync(path.join(root, 'assets/js/hero-video.js')));
 });
 
-test('the booking button of an excursion wraps on narrow phones instead of leaving its card', () => {
-  assert.match(css, /\.trip__actions \.btn\s*{[^}]*max-width:\s*100%[^}]*white-space:\s*normal/);
+test('the buttons of excursion and info cards wrap on narrow phones instead of leaving their card', () => {
+  assert.match(css, /\.trip__actions \.btn,\s*\.info-card__actions \.btn\s*{[^}]*max-width:\s*100%[^}]*white-space:\s*normal/);
 });

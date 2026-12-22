@@ -26,6 +26,12 @@ export const BRAND = 'Discover Cabarete';
 /** Email address of the guide, the only contact the site gives. */
 export const EMAIL = 'discovercabaretesosua@gmail.com';
 
+/** The sister guide, for the town next door: every page links to it, in the page's language. */
+export const SISTER = {
+  name: 'Discover Sosúa',
+  url: { en: 'https://discoversosua.com/', es: 'https://discoversosua.com/es/' },
+};
+
 /** Site languages, default first. */
 export const LANGS = ['en', 'es'];
 

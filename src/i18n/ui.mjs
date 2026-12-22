@@ -28,6 +28,7 @@ export const UI = {
     'lang.es': 'Español',
     'footer.nav': 'Footer',
     'footer.email': 'Email us:',
+    'footer.sister': 'Our guide to Sosúa:',
     'footer.note': 'A visitor’s guide to Cabarete, Dominican Republic.',
     'booking.soon': 'Booking opens soon',
     'booking.on': 'Book on {site}',
@@ -59,6 +60,8 @@ export const UI = {
     'home.excursionsText': 'Four day trips from Cabarete. All four are open for booking.',
     'home.excursionsLink': 'See all excursions',
     'home.planTitle': 'Plan your stay',
+    'home.sisterTitle': 'Sosúa, next door',
+    'home.sisterText': 'A town on a calm bay for swimming, snorkeling and diving, about 15 minutes away. It has its own guide: beaches, food, live music and excursions. Open Discover Sosúa.',
 
     'next.title': 'Keep exploring',
     'link.dance': 'Where to dance this week',
@@ -163,6 +166,7 @@ export const UI = {
     'lang.es': 'Español',
     'footer.nav': 'Pie de página',
     'footer.email': 'Escríbenos:',
+    'footer.sister': 'Nuestra guía de Sosúa:',
     'footer.note': 'Una guía de Cabarete, República Dominicana, para quien la visita.',
     'booking.soon': 'Reservas muy pronto',
     'booking.on': 'Reservar en {site}',
@@ -194,6 +198,8 @@ export const UI = {
     'home.excursionsText': 'Cuatro paseos de un día desde Cabarete. Ya puedes reservar los cuatro.',
     'home.excursionsLink': 'Ver todas las excursiones',
     'home.planTitle': 'Planea tu estancia',
+    'home.sisterTitle': 'Sosúa, aquí al lado',
+    'home.sisterText': 'Un pueblo junto a una bahía tranquila para nadar, hacer snorkel y bucear, a unos 15 minutos. Tiene su propia guía: playas, comida, música en vivo y excursiones. Abre Discover Sosúa.',
 
     'next.title': 'Sigue explorando',
     'link.dance': 'Dónde bailar esta semana',
