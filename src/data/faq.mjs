@@ -89,8 +89,8 @@ const VENUE_NIGHTS = [...new Set(NIGHTS.map((n) => n.venue))]
 function priceSentence(e, lang) {
   const items = e.boats
     ? e.boats.map((b) => (lang === 'en'
-      ? `${b.name}, ${formatUsd(b.usd)} with ${b.included} people included and ${formatUsd(b.extraUsd)} for each extra person`
-      : `${b.name}, ${formatUsd(b.usd)} con ${b.included} personas incluidas y ${formatUsd(b.extraUsd)} por cada persona extra`))
+      ? `${b.name[lang]}, ${formatUsd(b.usd)} with ${b.included} people included and ${formatUsd(b.extraUsd)} for each extra person`
+      : `${b.name[lang]}, ${formatUsd(b.usd)} con ${b.included} personas incluidas y ${formatUsd(b.extraUsd)} por cada persona extra`))
     : e.prices.map((p) => `${formatUsd(p.usd)} ${lang === 'en' ? 'for' : 'para'} ${p.group[lang]}`);
   return `${e.priceUnit[lang]}: ${e.boats ? items.join('; ') : listPhrase(items, lang)}.`;
 }

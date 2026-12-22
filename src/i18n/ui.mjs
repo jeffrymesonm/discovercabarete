@@ -29,6 +29,7 @@ export const UI = {
     'footer.nav': 'Footer',
     'footer.note': 'A visitor’s guide to Cabarete, Dominican Republic.',
     'booking.soon': 'Booking opens soon',
+    'booking.catamaran': 'Book on Pop Catamaran Tours',
     'photo.label': 'Photo',
 
     'home.ctaExcursions': 'See excursions',
@@ -54,7 +55,7 @@ export const UI = {
     'home.weekTitle': 'Dance this week',
     'home.weekLink': 'See the dance nights',
     'home.excursionsTitle': 'Excursions, with prices',
-    'home.excursionsText': 'Four day trips from Cabarete. Booking opens soon.',
+    'home.excursionsText': 'Four day trips from Cabarete. The private catamaran is open for booking; the others open soon.',
     'home.excursionsLink': 'See all excursions',
     'home.planTitle': 'Plan your stay',
 
@@ -162,6 +163,7 @@ export const UI = {
     'footer.nav': 'Pie de página',
     'footer.note': 'Una guía de Cabarete, República Dominicana, para quien la visita.',
     'booking.soon': 'Reservas muy pronto',
+    'booking.catamaran': 'Reservar en Pop Catamaran Tours',
     'photo.label': 'Foto',
 
     'home.ctaExcursions': 'Ver excursiones',
@@ -187,7 +189,7 @@ export const UI = {
     'home.weekTitle': 'A bailar esta semana',
     'home.weekLink': 'Ver las noches de baile',
     'home.excursionsTitle': 'Excursiones, con precios',
-    'home.excursionsText': 'Cuatro paseos de un día desde Cabarete. Las reservas abren muy pronto.',
+    'home.excursionsText': 'Cuatro paseos de un día desde Cabarete. El catamarán privado ya se puede reservar; los demás, muy pronto.',
     'home.excursionsLink': 'Ver todas las excursiones',
     'home.planTitle': 'Planea tu estancia',
 

@@ -111,12 +111,14 @@ function robotsTxt() {
  * when its facts were checked, the questions visitors ask and the Spanish pages. */
 function llmsTxt() {
   const lang = 'en';
+  const catamaran = EXCURSIONS.find((e) => e.bookingUrl);
+  const booking = `Booking is open only for the private catamaran, on Pop Catamaran Tours: ${t(catamaran.bookingUrl, lang)}`;
   const venue = (id) => VENUES.find((v) => v.id === id);
   const page = (id) => absoluteUrl(pagePath(id, lang));
   const faqLines = (id) => faqsOf(id).flatMap((f) => [`### ${t(f.question, lang)}`, '', t(f.answer, lang), '']);
   const lines = [
     `# ${BRAND}`, '',
-    `> ${ui('page.home.description', lang)} Booking is not open yet.`, '',
+    `> ${ui('page.home.description', lang)}`, '', booking, '',
     `Website: ${ORIGIN}/`, 'Languages: English at the root, Spanish under /es/',
     `About: ${t(CABARETE.description, lang)} Coordinates ${CABARETE.geo.latitude}, ${CABARETE.geo.longitude}.`,
     `Facts last checked: ${checkedOn('home')}`, '',
@@ -129,10 +131,10 @@ function llmsTxt() {
     '## Excursions (prices in US dollars)', '', `Page: ${page('excursions')}`, '',
     ...EXCURSIONS.map((e) => {
       const prices = e.boats
-        ? e.boats.map((b) => `${b.name} ${formatUsd(b.usd)} for the whole boat, ${b.included} people included, +${formatUsd(b.extraUsd)} each extra person`).join('; ')
+        ? e.boats.map((b) => `${t(b.name, lang)} ${formatUsd(b.usd)} for the whole boat, ${b.included} people included, +${formatUsd(b.extraUsd)} each extra person`).join('; ')
         : e.prices.map((p) => `${t(p.group, lang)} ${formatUsd(p.usd)}`).join('; ');
       return `- ${t(e.name, lang)}: ${t(e.summary, lang)} ${e.facts.map((f) => t(f, lang)).join('. ')}. ${t(e.priceUnit, lang)}: ${prices}.`;
-    }), '', 'Booking is not open yet.', '',
+    }), '', booking, '',
     '## Activities', '', `Page: ${page('activities')}`, '',
     ...ACTIVITIES.map((a) => `- ${t(a.name, lang)}${a.bookable ? ' (bookable soon)' : ''}: ${t(a.body, lang)}`), '',
     '## Events', '', `Page: ${page('events')}`, '',

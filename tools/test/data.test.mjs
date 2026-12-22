@@ -33,11 +33,11 @@ test('excursion prices match the source', () => {
   assert.deepEqual(usd('city-tour'), [30, 20, 15, 12]);
   assert.deepEqual(usd('punta-rusia'), [123.95, 100, 85]);
   assert.deepEqual(usd('horseback'), [85, 70, 65, 60]);
-  assert.deepEqual(EXCURSIONS.find((e) => e.id === 'catamaran').boats.map((b) => [b.name, b.usd, b.included, b.extraUsd]), [
+  assert.deepEqual(EXCURSIONS.find((e) => e.id === 'catamaran').boats.map((b) => [b.name.en, b.usd, b.included, b.extraUsd]), [
     ['The Ocean King IV', 1000, 15, 45],
     ['Fountaine Pajot 43 ft', 1100, 15, 25],
     ['Libreterre 52 ft', 1250, 20, 25],
-    ['Catamaran with jacuzzi', 1300, 15, 30],
+    ['Blue Sky (with jacuzzi)', 1300, 15, 30],
   ]);
 });
 

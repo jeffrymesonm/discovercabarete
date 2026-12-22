@@ -2,14 +2,21 @@
  * excursions.mjs — The four excursions of the guide (City Tour, Punta Rusia, horseback riding and
  * private catamarans), with their prices.
  *
- * Source: sgcaribbeantransfertours llms.txt and excursions.html, checked 2026-12-20. The operator
+ * Source: sgcaribbeantransfertours llms.txt and excursions.html, checked 2026-12-20. That operator
  * is never named or linked on the site (phase 1 decision), so the source is internal.
+ * The private catamaran is the exception (the user's decision, 2026-12-22): it is booked on
+ * popcatamarantours.com, which has the same boats and prices, and each boat links to its page there.
  * Only catamarans are listed (the user asked for "los catamaranes", not the yachts), and nothing
  * about the boats beyond this table. No deposits or payment methods: those belong to booking.
  * Photo alt texts live in media.mjs, next to the file they describe.
  */
 
 const SG = [{ by: 'internal', note: 'sgcaribbeantransfertours llms.txt + excursions.html', checked: '2026-12-20' }];
+
+const POP = 'https://popcatamarantours.com';
+
+/** A name that is the same in both languages. */
+const same = (name) => ({ en: name, es: name });
 
 const PICKUP = {
   en: 'Pickup at your hotel in Cabarete and the ride back included',
@@ -116,12 +123,17 @@ export const EXCURSIONS = [
     priceUnit: { en: 'Price for the whole boat', es: 'Precio por el barco entero' },
     prices: [],
     boats: [
-      { name: 'The Ocean King IV', usd: 1000, included: 15, extraUsd: 45, photo: { src: 'assets/img/excursions/boat-ocean-king.webp' } },
-      { name: 'Fountaine Pajot 43 ft', usd: 1100, included: 15, extraUsd: 25, photo: { src: 'assets/img/excursions/boat-fp43.webp' } },
-      { name: 'Libreterre 52 ft', usd: 1250, included: 20, extraUsd: 25, photo: { src: 'assets/img/excursions/boat-libreterre.webp' } },
-      { name: 'Catamaran with jacuzzi', usd: 1300, included: 15, extraUsd: 30, photo: { src: 'assets/img/excursions/boat-cat-jacuzzi.webp' } },
+      { name: same('The Ocean King IV'), usd: 1000, included: 15, extraUsd: 45, photo: { src: 'assets/img/excursions/boat-ocean-king.webp' },
+        url: { en: `${POP}/boats/ocean-king-iv/`, es: `${POP}/es/barcos/ocean-king-iv/` } },
+      { name: same('Fountaine Pajot 43 ft'), usd: 1100, included: 15, extraUsd: 25, photo: { src: 'assets/img/excursions/boat-fp43.webp' },
+        url: { en: `${POP}/boats/fountaine-pajot-43/`, es: `${POP}/es/barcos/fountaine-pajot-43/` } },
+      { name: same('Libreterre 52 ft'), usd: 1250, included: 20, extraUsd: 25, photo: { src: 'assets/img/excursions/boat-libreterre.webp' },
+        url: { en: `${POP}/boats/libreterre-52/`, es: `${POP}/es/barcos/libreterre-52/` } },
+      { name: { en: 'Blue Sky (with jacuzzi)', es: 'Blue Sky (con jacuzzi)' }, usd: 1300, included: 15, extraUsd: 30, photo: { src: 'assets/img/excursions/boat-cat-jacuzzi.webp' },
+        url: { en: `${POP}/boats/catamaran-with-jacuzzi/`, es: `${POP}/es/barcos/catamaran-con-jacuzzi/` } },
     ],
     from: { usd: 1000, condition: { en: 'whole boat, up to 15 people', es: 'barco entero, hasta 15 personas' } },
+    bookingUrl: { en: `${POP}/catamaran-cabarete/`, es: `${POP}/es/catamaran-cabarete/` },
     sources: SG,
   },
 ];

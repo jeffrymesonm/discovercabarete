@@ -1,10 +1,11 @@
 /**
  * excursions.mjs — /excursions/: the four excursions with their lowest price, the full price table
- * and the phase-1 booking label. No deposits, payment methods or boat details beyond the table.
+ * and the phase-1 booking label, except for the private catamaran, which links to the site that books it.
+ * No deposits, payment methods or boat details beyond the table.
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
 import { excursionListNode } from '../../tools/lib/schema.mjs';
-import { pageHero, nextLinks, img, bookingSoon, formatUsd, faqSection } from '../components.mjs';
+import { pageHero, nextLinks, img, bookingAction, formatUsd, faqSection } from '../components.mjs';
 import { rootPrefix } from '../site.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
@@ -19,7 +20,7 @@ import { EXCURSIONS } from '../data/excursions.mjs';
 function priceTable(e, lang) {
   const caption = `<caption>${esc(t(e.priceUnit, lang))}</caption>`;
   if (e.boats) {
-    const rows = e.boats.map((b) => `<tr><th scope="row">${esc(b.name)}</th><td>${formatUsd(b.usd)}</td><td>${b.included}</td><td>+${formatUsd(b.extraUsd)}</td></tr>`).join('\n              ');
+    const rows = e.boats.map((b) => `<tr><th scope="row">${esc(t(b.name, lang))}</th><td>${formatUsd(b.usd)}</td><td>${b.included}</td><td>+${formatUsd(b.extraUsd)}</td></tr>`).join('\n              ');
     return `<div class="table-wrap"><table class="price-table">
               ${caption}
               <thead><tr><th scope="col">${esc(ui('excursions.boat', lang))}</th><th scope="col">${esc(ui('excursions.wholeBoat', lang))}</th><th scope="col">${esc(ui('excursions.people', lang))}</th><th scope="col">${esc(ui('excursions.extra', lang))}</th></tr></thead>
@@ -47,7 +48,7 @@ export function render(lang) {
   const trips = EXCURSIONS.map((e) => {
     const boats = e.boats ? `
             <ul class="boats">
-              ${e.boats.map((b) => `<li class="boats__item"><figure>${img({ file: b.photo.src, lang, prefix, className: 'boats__img' })}<figcaption>${esc(b.name)}</figcaption></figure></li>`).join('\n              ')}
+              ${e.boats.map((b) => `<li class="boats__item"><a class="boats__link" href="${attr(t(b.url, lang))}" rel="noopener"><figure>${img({ file: b.photo.src, lang, prefix, className: 'boats__img' })}<figcaption>${esc(t(b.name, lang))}</figcaption></figure></a></li>`).join('\n              ')}
             </ul>` : '';
     return `<article class="trip card" id="${attr(e.id)}" data-reveal>
           <div class="trip__media" data-zoom>${img({ file: e.photo.src, lang, prefix })}</div>
@@ -59,7 +60,7 @@ export function render(lang) {
             </ul>
             <p class="trip__price"><strong>${esc(ui('excursions.from', lang))} ${formatUsd(e.from.usd)}</strong> <span>${esc(t(e.from.condition, lang))}</span></p>
             ${priceTable(e, lang)}${boats}
-            <div class="trip__actions">${bookingSoon(lang)}</div>
+            <div class="trip__actions">${bookingAction(e, lang)}</div>
           </div>
         </article>`;
   }).join('\n        ');

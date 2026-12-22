@@ -1724,8 +1724,32 @@ html:not(.js) .menu-toggle {
   font-size: 0.85rem;
 }
 
+/* Each boat opens its page on the site that books it: the underline says so. */
+.boats__link {
+  display: block;
+  border-radius: calc(var(--radius) - 0.75rem);
+}
+
+.boats__link figcaption {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.boats__link:hover figcaption {
+  color: var(--color-accent-dark);
+}
+
 .trip__actions {
   padding-top: 0.25rem;
+}
+
+/* A long label takes two lines on a narrow phone instead of leaving the card. */
+.trip__actions .btn {
+  max-width: 100%;
+  padding-block: 0.6rem;
+  text-align: center;
+  white-space: normal;
 }
 
 /* "Photo: <place>" under a photo that shows another place than the one named next to it. */
