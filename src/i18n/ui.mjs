@@ -97,7 +97,7 @@ export const UI = {
     'events.yearly': 'Every year',
     'events.official': 'Official site',
     'events.seeDance': 'See the dance nights',
-    'route.title': 'Plan your ride',
+    'route.title': 'Guaguas and carritos: plan your ride',
     'route.text': 'Choose where you are and where you are going to see what to take, where to catch it, what it passes and what it costs. Everything runs along the coast road between Puerto Plata and Río San Juan.',
     'route.from': 'Where are you?',
     'route.to': 'Where are you going?',
@@ -187,8 +187,8 @@ export const UI = {
     'page.events.h1': 'Events in Cabarete',
     'page.events.lead': 'Every week there are dance nights from Tuesday to Friday, and every year Cabarete hosts Master of the Ocean, a water-sports festival held in September in 2025 and 2026.',
 
-    'page.getting-around.title': 'Getting around Cabarete: guaguas, motoconchos and taxis',
-    'page.getting-around.description': 'Carritos, guaguas, motoconchos and private taxis in Cabarete, Caribe Tours and Metro buses between provinces, and transport to Samaná twice a day.',
+    'page.getting-around.title': 'Getting around Cabarete: routes, fares and bus times',
+    'page.getting-around.description': 'Guaguas and carritos from Cabarete with their routes and fares, motoconchos, taxis, Caribe Tours times from Sosúa and transport to Samaná.',
     'page.getting-around.h1': 'Getting around Cabarete',
     'page.getting-around.lead': 'In town there are carritos (shared cars), guaguas (minibuses) and motoconchos (motorbike taxis), as well as private taxis. To travel between provinces there are Caribe Tours and Metro buses, and there is transport to Samaná twice a day.',
 
@@ -291,7 +291,7 @@ export const UI = {
     'events.yearly': 'Cada año',
     'events.official': 'Sitio oficial',
     'events.seeDance': 'Ver las noches de baile',
-    'route.title': 'Elige tu ruta',
+    'route.title': 'Guaguas y carritos: elige tu ruta',
     'route.text': 'Elige dónde estás y a dónde vas para ver qué tomar, dónde, por dónde pasa y cuánto cuesta. Todo va por la carretera de la costa, entre Puerto Plata y Río San Juan.',
     'route.from': '¿Dónde estás?',
     'route.to': '¿A dónde vas?',
@@ -381,8 +381,8 @@ export const UI = {
     'page.events.h1': 'Eventos en Cabarete',
     'page.events.lead': 'Cada semana hay noches de baile de martes a viernes, y cada año Cabarete recibe Master of the Ocean, un festival de deportes acuáticos que se celebró en septiembre en 2025 y 2026.',
 
-    'page.getting-around.title': 'Cómo moverse por Cabarete: guaguas, motoconchos y taxis',
-    'page.getting-around.description': 'Carritos, guaguas, motoconchos y taxis privados en Cabarete, autobuses Caribe Tours y Metro entre provincias y transporte a Samaná dos veces al día.',
+    'page.getting-around.title': 'Cómo moverse por Cabarete: rutas, precios y horarios',
+    'page.getting-around.description': 'Guaguas y carritos desde Cabarete con sus rutas y precios, motoconchos, taxis, horarios de Caribe Tours desde Sosúa y transporte a Samaná.',
     'page.getting-around.h1': 'Cómo moverse por Cabarete',
     'page.getting-around.lead': 'En el pueblo hay carritos (carros públicos), guaguas (minibuses) y motoconchos (motos taxi), además de taxis privados. Para viajar entre provincias están los autobuses Caribe Tours y Metro, y hay transporte a Samaná dos veces al día.',
 

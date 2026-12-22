@@ -19,7 +19,7 @@ Facts last checked: 2026-12-22
 - [Activities](https://discovercabarete.com/activities/): Kitesurf at Kite Beach, surf at Playa Encuentro, swim in the caves of El Choco, or book Dominican cooking, a neighborhood tour, Laguna Dudú or whale watching.
 - [Excursions](https://discovercabarete.com/excursions/): Four excursions from Cabarete with prices: Puerto Plata City Tour, Punta Rusia and Cayo Arena, horseback riding on the beach and a private catamaran from Sosúa.
 - [Events](https://discovercabarete.com/events/): What happens in Cabarete: dance nights every week from Tuesday to Friday, and Master of the Ocean, the water-sports festival.
-- [Getting around](https://discovercabarete.com/getting-around/): Carritos, guaguas, motoconchos and private taxis in Cabarete, Caribe Tours and Metro buses between provinces, and transport to Samaná twice a day.
+- [Getting around](https://discovercabarete.com/getting-around/): Guaguas and carritos from Cabarete with their routes and fares, motoconchos, taxis, Caribe Tours times from Sosúa and transport to Samaná.
 - [Tips](https://discovercabarete.com/tips/): Tips for visiting Cabarete: the free e-ticket, the closest airport, pesos and tipping, plugs, safe swimming, emergencies and the best months to come.
 - [Blog](https://discovercabarete.com/blog/): Articles about Cabarete: its history, how kitesurfing arrived, the caves of El Choco, merengue and bachata, public transport and the way to Samaná.
 
@@ -220,7 +220,23 @@ On foot: Cabarete is a walkable town. For longer rides there are carritos (share
 
 ### How do I get from Cabarete to Sosúa?
 
-By guagua, the shared minivans that run along the coast road from early morning until late evening: Sosúa is about 20 minutes away. Pay the driver or the fare collector in cash, with small bills.
+By guagua, the shared minivans that run along the coast road from early morning until late evening: Sosúa is about 20 minutes away. Pay the driver or the fare collector in cash, with small bills. The latest guagua fare list we have, from June 2020, says RD$30 per person; it may cost more today.
+
+### How do I get from Cabarete to Puerto Plata by public transport?
+
+By guagua, straight through: wave one down on the main road, on the side of the traffic going toward Sosúa and Puerto Plata. The latest guagua fare list we have, from June 2020, says RD$80 per person; it may cost more today.
+
+### How do I get from Cabarete to Río San Juan?
+
+By guagua or carrito, on the side of the main road going toward Río San Juan. The latest guagua fare list we have, from June 2020, says RD$100 per person; it may cost more today.
+
+### How do I get from Cabarete to Santo Domingo by bus?
+
+Go to Sosúa first by carrito or guagua, because the large buses do not leave from Cabarete. From the terminal in Sosúa, Caribe Tours leaves every 30 minutes, from 4:50 AM to 6:20 PM, for Santo Domingo (27 de Febrero) at RD$600–650. Times from the Caribe Tours website, looked up on December 22, 2026.
+
+### Do I need to book the Caribe Tours bus from Sosúa?
+
+There is no need to book. Be at the terminal 15 minutes before the bus you want, buy the ticket at the office and get on.
 
 ### Do taxis in Cabarete use meters?
 
@@ -322,7 +338,7 @@ November 26. It was established by presidential decree in 2005.
 - [Actividades (español)](https://discovercabarete.com/es/activities/): Kitesurf en Kite Beach, surf en Playa Encuentro, las cuevas de El Choco, o reserva cocina dominicana, un tour por el barrio, Laguna Dudú o ballenas.
 - [Excursiones (español)](https://discovercabarete.com/es/excursions/): Cuatro excursiones desde Cabarete con precios: City Tour por Puerto Plata, Punta Rusia y Cayo Arena, cabalgata por la playa y catamarán privado desde Sosúa.
 - [Eventos (español)](https://discovercabarete.com/es/events/): Lo que pasa en Cabarete: noches de baile cada semana de martes a viernes y Master of the Ocean, el festival de deportes acuáticos.
-- [Transporte (español)](https://discovercabarete.com/es/getting-around/): Carritos, guaguas, motoconchos y taxis privados en Cabarete, autobuses Caribe Tours y Metro entre provincias y transporte a Samaná dos veces al día.
+- [Transporte (español)](https://discovercabarete.com/es/getting-around/): Guaguas y carritos desde Cabarete con sus rutas y precios, motoconchos, taxis, horarios de Caribe Tours desde Sosúa y transporte a Samaná.
 - [Consejos (español)](https://discovercabarete.com/es/tips/): Consejos para visitar Cabarete: el e-ticket gratis, el aeropuerto más cercano, pesos y propinas, enchufes, el mar, emergencias y los mejores meses.
 - [Blog (español)](https://discovercabarete.com/es/blog/): Artículos sobre Cabarete: su historia, cómo llegó el kitesurf, las cuevas de El Choco, el merengue y la bachata, el transporte y cómo ir a Samaná.
 - [La historia de Cabarete (español)](https://discovercabarete.com/es/blog/historia-de-cabarete/): Cabarete lo fundaron en los años 1830 un traficante de esclavos de la Florida, su esposa africana y 53 personas que habían sido esclavizadas. Su historia.

@@ -45,8 +45,8 @@ export const post = {
           es: 'El carrito parece un carro particular, a menudo un Toyota Corolla viejo, con un letrero en el techo. Toca bocina al pasar, lleva seis pasajeros, cuatro atrás y dos delante, y para poco. La guagua es una van con la ruta en el parabrisas y un muchacho en la puerta que grita el destino y cobra. Para más, y tiene más espacio para una maleta o una bolsa de tablas.',
         } },
         { p: {
-          en: 'If one goes past without stopping, it is full. Wait a couple of minutes for the next.',
-          es: 'Si pasa de largo, es que va llena. Espera un par de minutos a la siguiente.',
+          en: 'If one goes past without stopping, it is full. Wait a couple of minutes for the next. See [the fare of each ride](page:getting-around#route).',
+          es: 'Si pasa de largo, es que va llena. Espera un par de minutos a la siguiente. Mira [el precio de cada trayecto](page:getting-around#route).',
         } },
       ],
     },
@@ -82,8 +82,8 @@ export const post = {
       heading: { en: 'To Santiago or Santo Domingo', es: 'A Santiago o Santo Domingo' },
       body: [
         { p: {
-          en: 'The large buses do not leave from Cabarete. Take a carrito, guagua or taxi to Sosúa and board Caribe Tours or Metro there. More in [getting around](page:getting-around#caribe-tours).',
-          es: 'Los autobuses grandes no salen de Cabarete. Ve a Sosúa en carrito, guagua o taxi y toma allí Caribe Tours o Metro. Más en [cómo moverse](page:getting-around#caribe-tours).',
+          en: 'The large buses do not leave from Cabarete. Take a carrito, guagua or taxi to Sosúa and board Caribe Tours or Metro there. See [the times and fares from Sosúa](page:getting-around#buses).',
+          es: 'Los autobuses grandes no salen de Cabarete. Ve a Sosúa en carrito, guagua o taxi y toma allí Caribe Tours o Metro. Mira [los horarios y precios desde Sosúa](page:getting-around#buses).',
         } },
       ],
     },

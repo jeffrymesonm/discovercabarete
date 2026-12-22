@@ -7,6 +7,7 @@ import { formatUsd } from '../../src/format.mjs';
 import { RESTAURANTS } from '../../src/data/restaurants.mjs';
 import { VENUES } from '../../src/data/dance.mjs';
 import { EXCURSIONS } from '../../src/data/excursions.mjs';
+import { BUSES } from '../../src/data/buses.mjs';
 
 test('every question has both languages and its sources', () => {
   assert.deepEqual(checkEntries('faq', FAQS), []);
@@ -52,8 +53,28 @@ test('excursion answers carry every price of the data', () => {
   }
 });
 
-test('getting-around answers give no fares yet', () => {
-  for (const f of faqsOf('getting-around')) assert.doesNotMatch(`${f.answer.en} ${f.answer.es}`, /\$/, f.id);
+/** The answer of a question of getting around. */
+const ride = (id, lang) => faqsOf('getting-around').find((f) => f.id === id).answer[lang];
+
+test('an answer with an old fare gives its date and says that it may cost more today', () => {
+  for (const f of faqsOf('getting-around')) {
+    if (/2020/.test(f.answer.es)) assert.match(f.answer.es, /hoy puede costar más/, f.id);
+    if (/2020/.test(f.answer.en)) assert.match(f.answer.en, /may cost more today/, f.id);
+  }
+});
+
+test('the buses to Santo Domingo leave every 30 minutes, as the answer says', () => {
+  const [bus] = BUSES.destinations;
+  const at = bus.departures.map((row) => Number(row.slice(0, 2)) * 60 + Number(row.slice(3, 5)));
+  assert.ok(at.slice(1).every((time, i) => time - at[i] === 30));
+});
+
+test('getting around answers how much it costs, at what time it leaves and whether to book', () => {
+  assert.match(ride('cabarete-to-sosua', 'es'), /junio de 2020.*RD\$30 por persona/);
+  assert.match(ride('cabarete-to-puerto-plata', 'es'), /^En guagua.*junio de 2020.*RD\$80 por persona/);
+  assert.match(ride('cabarete-to-rio-san-juan', 'en'), /June 2020.*RD\$100 per person/);
+  assert.equal(ride('cabarete-to-santo-domingo', 'es'), 'Ve primero a Sosúa en carrito o en guagua, porque los autobuses grandes no salen de Cabarete. Desde la terminal de Sosúa, Caribe Tours sale cada 30 minutos, de 4:50 AM a 6:20 PM, a Santo Domingo (27 de Febrero) por RD$600–650. Horarios de la web de Caribe Tours, consultados el 22 de diciembre de 2026.');
+  assert.match(ride('caribe-tours-book', 'es'), /^No hace falta reservar\..*15 minutos antes/);
 });
 
 test('the questions every visitor asks before flying are answered, each on its page', () => {
