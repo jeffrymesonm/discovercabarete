@@ -4,7 +4,7 @@
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
 import { venueListNode } from '../../tools/lib/schema.mjs';
-import { pageHero, nextLinks, dayList, faqSection } from '../components.mjs';
+import { pageHero, nextLinks, dayList, faqSection, postsSection } from '../components.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
 import { VENUES, NIGHTS, DAY_NAMES } from '../data/dance.mjs';
@@ -43,6 +43,8 @@ export function render(lang) {
         ${places}
       </div>
     </section>
+
+    ${postsSection('dance', lang)}
 
     ${faqSection('dance', lang)}
 

@@ -4,7 +4,7 @@
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
 import { eventNodes } from '../../tools/lib/schema.mjs';
-import { pageHero, nextLinks, faqSection } from '../components.mjs';
+import { pageHero, nextLinks, faqSection, postsSection } from '../components.mjs';
 import { relativeHref } from '../site.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
@@ -51,6 +51,8 @@ export function render(lang) {
         ${yearly}
       </div>
     </section>
+
+    ${postsSection('events', lang)}
 
     ${faqSection('events', lang)}
 

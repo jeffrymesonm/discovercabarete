@@ -14,6 +14,7 @@ import { EVENTS } from '../../src/data/events.mjs';
 import { TRANSPORT, TRANSPORT_NOTE } from '../../src/data/transport.mjs';
 import { TIPS, USEFUL_SITES } from '../../src/data/tips.mjs';
 import { faqsOf } from '../../src/data/faq.mjs';
+import { POSTS, postOf } from '../../src/data/blog/index.mjs';
 
 /** The data each inner page shows; the home page shows a bit of everything. */
 const PAGE_DATA = {
@@ -24,6 +25,7 @@ const PAGE_DATA = {
   events: EVENTS,
   'getting-around': [TRANSPORT_NOTE, ...TRANSPORT],
   tips: [...TIPS, ...USEFUL_SITES],
+  blog: POSTS,
 };
 
 /**
@@ -44,7 +46,7 @@ function datesOf(entries) {
 export function checkedOn(pageId) {
   const entries = pageId === 'home'
     ? [CABARETE, ...Object.values(PAGE_DATA).flat(), ...PAGES.flatMap((p) => faqsOf(p.id))]
-    : [...(PAGE_DATA[pageId] || []), ...faqsOf(pageId)];
+    : [...(PAGE_DATA[pageId] || [postOf(pageId)].filter(Boolean)), ...faqsOf(pageId)];
   const dates = datesOf(entries).sort();
   if (!dates.length) throw new Error(`No checked date for page ${pageId}`);
   return dates[dates.length - 1];

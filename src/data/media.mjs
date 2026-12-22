@@ -2,10 +2,12 @@
  * media.mjs — Every photo of the site: what it shows (its alt text, in both languages) and its credit.
  *
  * Owner: tour photos from the SG Caribbean site, the operator's own (never named on this site).
- * The rest are free to use without attribution (CC0 or public domain), found through Openverse and
- * Wikimedia Commons on 2026-12-20: Unsplash, Pexels and Pixabay refuse automated downloads or need an
- * API key. None shows Cabarete for sure, so no alt text says it does. There is no hero video: no free
- * one fitted, so the hero is a still photo (the spec's fallback).
+ * The rest are free, found through Openverse and Wikimedia Commons in December 2026: Unsplash, Pexels
+ * and Pixabay refuse automated downloads or need an API key. CC0 and public domain photos need no
+ * credit, and none of them shows Cabarete for sure, so no alt text says it does. Creative Commons
+ * photos that ask for one (BY, BY-SA) carry `licenseUrl`: the pages then print the author and the
+ * license under them (photoNote). There is no hero video: no free one fitted, so the hero is a still
+ * photo (the spec's fallback).
  * `place`: where a photo was taken when it shows another place than the one named next to it; the
  * pages then print "Photo: <place>" under it, so nobody takes it for the named place.
  */
@@ -13,6 +15,8 @@
 const owner = { license: 'Owner' };
 const cc0 = (url, author = null) => ({ license: 'CC0', url, author });
 const pd = (url, author = null) => ({ license: 'Public domain', url, author });
+/** A Creative Commons license that asks for the credit, e.g. cc('BY-SA', '3.0', url, author). */
+const cc = (kind, version, url, author) => ({ license: `CC ${kind} ${version}`, licenseUrl: `https://creativecommons.org/licenses/${kind.toLowerCase()}/${version}/`, url, author });
 
 /** Sources, by the short name used below. */
 const SRC = {
@@ -37,15 +41,24 @@ const SRC = {
   palmsBright: cc0('https://stocksnap.io/photo/tropical-beach-4ASM8GQGNN', 'Matt Moloney'),
   sunsetPalm: cc0('https://stocksnap.io/photo/tropical-beach-6M6QUT9CQS', 'Joe deSousa'),
   wideBeach: cc0('https://stocksnap.io/photo/tropical-beach-FRAT9SBXGY', 'Joe deSousa'),
+  // Blog: the first three show Cabarete
+  cabareteBeach: cc('BY', '3.0', 'https://commons.wikimedia.org/wiki/File:Cabarete_beach_-_panoramio.jpg', 'Maris Teteris'),
+  cabaretePalms: cc('BY', '2.0', 'https://commons.wikimedia.org/wiki/File:Cabarete,_Dominican_Republic_(8644953576).jpg', 'Alex Proimos'),
+  kiteBeach: cc('BY-SA', '2.5', 'https://commons.wikimedia.org/wiki/File:Kitebeach_at_cabarete_2.JPG', 'aroom'),
+  cayoLevantado: cc('BY', '2.0', 'https://commons.wikimedia.org/wiki/File:Cayo_Levantado,_Samana,_Dominican_Republic.jpg', 'viajor'),
+  guagua: cc('BY', '2.0', 'https://www.flickr.com/photos/73416633@N00/340035427', 'colros'),
 };
 
 /** Places of photos taken somewhere else than what they illustrate. */
 const PLACE = {
   tresOjos: { en: 'Los Tres Ojos caves, Santo Domingo', es: 'cuevas de Los Tres Ojos, Santo Domingo' },
   laRomana: { en: 'La Romana, Dominican Republic', es: 'La Romana, República Dominicana' },
+  cayoLevantado: { en: 'Cayo Levantado, Samaná', es: 'Cayo Levantado, Samaná' },
+  northCoast: { en: 'north coast', es: 'costa norte' },
 };
 
 const SHOWS = {
+  tresOjos: { en: 'A turquoise lagoon inside the Los Tres Ojos caves in Santo Domingo', es: 'Una laguna turquesa dentro de las cuevas de Los Tres Ojos, en Santo Domingo' },
   northCoastBeach: { en: 'Bathers in the sea on a palm-lined beach of the Dominican north coast', es: 'Bañistas en el mar de una playa con palmeras en la costa norte dominicana' },
   dancers: { en: 'Dancers in Dominican folk dresses in the colors of the flag', es: 'Bailarinas con trajes típicos dominicanos en los colores de la bandera' },
   romanaStreet: { en: 'A street vendor’s green stall in La Romana, Dominican Republic', es: 'El puesto verde de un vendedor callejero en La Romana, República Dominicana' },
@@ -94,6 +107,15 @@ export const MEDIA = [
   { file: 'assets/img/pages/events.webp', credit: SRC.kitesOverWaves, shows: SHOWS.kitesOverWaves },
   { file: 'assets/img/pages/getting-around.webp', credit: SRC.romanaStreet, shows: SHOWS.romanaStreet, place: PLACE.laRomana },
   { file: 'assets/img/pages/tips.webp', credit: SRC.sunsetPalm, shows: { en: 'Sunset over the sea behind a palm tree', es: 'Atardecer sobre el mar detrás de una palmera' } },
+  { file: 'assets/img/pages/blog.webp', credit: SRC.cabareteBeach, shows: { en: 'Cabarete Beach under a cloudy sky: the sea shining, a few walkers on the sand and palm trees behind', es: 'La playa de Cabarete bajo un cielo nublado: el mar brillante, algunos caminantes en la arena y palmeras detrás' } },
+
+  // Blog
+  { file: 'assets/img/blog/cabarete-history.webp', credit: SRC.cabaretePalms, shows: { en: 'A point full of palm trees in Cabarete, with surfers going into the water', es: 'Una punta llena de palmeras en Cabarete, con surfistas entrando al agua' } },
+  { file: 'assets/img/blog/kitesurfing.webp', credit: SRC.kiteBeach, shows: { en: 'Kites resting on the sand of Kite Beach in Cabarete, with others flying over the sea', es: 'Cometas sobre la arena de Kite Beach, en Cabarete, y otras volando sobre el mar' } },
+  { file: 'assets/img/blog/el-choco.webp', credit: SRC.tresOjos, shows: SHOWS.tresOjos, place: PLACE.tresOjos },
+  { file: 'assets/img/blog/merengue-bachata.webp', credit: SRC.dancers, shows: SHOWS.dancers },
+  { file: 'assets/img/blog/samana.webp', credit: SRC.cayoLevantado, place: PLACE.cayoLevantado, shows: { en: 'Tall palm trees and lounge chairs on the white sand of Cayo Levantado', es: 'Palmeras altas y tumbonas sobre la arena blanca de Cayo Levantado' } },
+  { file: 'assets/img/blog/public-transport.webp', credit: SRC.guagua, place: PLACE.northCoast, shows: { en: 'People getting into a white guagua, with two motorbikes parked in front', es: 'Gente subiendo a una guagua blanca, con dos motos estacionadas delante' } },
 
   // Activities
   { file: 'assets/img/activities/dominican-cooking.webp', credit: SRC.shrimpBowls, shows: { en: 'Bowls of peeled shrimp ready to cook', es: 'Tazones de camarones pelados listos para cocinar' } },
@@ -101,7 +123,7 @@ export const MEDIA = [
   { file: 'assets/img/activities/laguna-dudu-playa-grande.webp', credit: SRC.wideBeach, shows: { en: 'A wide beach under a blue sky with white clouds', es: 'Una playa amplia bajo un cielo azul con nubes blancas' } },
   { file: 'assets/img/activities/kitesurf.webp', credit: SRC.kiteOnSand, shows: { en: 'A kite on the sand and kitesurfers out at sea', es: 'Una cometa sobre la arena y kitesurfistas en el mar' } },
   { file: 'assets/img/activities/surf-encuentro.webp', credit: SRC.surferStanding, shows: { en: 'A surfer standing up on a small wave', es: 'Un surfista de pie sobre una ola pequeña' } },
-  { file: 'assets/img/activities/el-choco.webp', credit: SRC.tresOjos, shows: { en: 'A turquoise lagoon inside the Los Tres Ojos caves in Santo Domingo', es: 'Una laguna turquesa dentro de las cuevas de Los Tres Ojos, en Santo Domingo' }, place: PLACE.tresOjos },
+  { file: 'assets/img/activities/el-choco.webp', credit: SRC.tresOjos, shows: SHOWS.tresOjos, place: PLACE.tresOjos },
   { file: 'assets/img/activities/cabarete-beach.webp', credit: SRC.northCoastBeach, shows: SHOWS.northCoastBeach },
 ];
 

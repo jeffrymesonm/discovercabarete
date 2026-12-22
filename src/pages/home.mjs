@@ -6,13 +6,14 @@
  * 2. mood: one sentence about Cabarete over photos that follow the pointer (trail.js);
  * 3. the guide: every entry of the other pages, filterable by category (guide-filter.js);
  * 4. this week's dance nights; 5. the excursions with their lowest price; 6. getting around,
- *    tips and the sister guide of Sosúa; 7. the questions visitors ask about Cabarete.
+ *    tips and the sister guide of Sosúa; 7. three posts of the blog; 8. the questions visitors ask
+ *    about Cabarete.
  * Before all that, on the first view of the session, the opening: a kite-shaped window of photos
  * that lands on the hero frame (intro-gate.js decides, preloader.js plays it).
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
 import { organizationNode, websiteNode, placeNode } from '../../tools/lib/schema.mjs';
-import { img, formatUsd, dayList, photoNote, faqSection } from '../components.mjs';
+import { img, formatUsd, dayList, photoNote, faqSection, postCards } from '../components.mjs';
 import { SISTER, relativeHref, rootPrefix } from '../site.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
@@ -21,6 +22,7 @@ import { VENUES, NIGHTS, DAY_NAMES } from '../data/dance.mjs';
 import { ACTIVITIES } from '../data/activities.mjs';
 import { EXCURSIONS } from '../data/excursions.mjs';
 import { EVENTS } from '../data/events.mjs';
+import { POSTS } from '../data/blog/index.mjs';
 
 /** Photos of the pointer trail. */
 const TRAIL = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `assets/img/trail/${n}.webp`);
@@ -97,20 +99,6 @@ export function render(lang) {
   const nightsJson = JSON.stringify(NIGHTS.map((n) => ({ day: n.day, venue: venueName(n.venue) })));
 
   const hero = `<section class="hero" id="top" aria-labelledby="hero-title" data-hero>
-      <div class="float-card float-card--left" data-float="1" aria-hidden="true">
-        <div class="float-card__inner card">
-          ${img({ file: 'assets/img/kite-beach.webp', lang, prefix, className: 'float-card__img', decorative: true })}
-          <p class="label card glass"><span class="label__text display">${esc(ui('home.kiteCard', lang))}</span></p>
-        </div>
-      </div>
-      <div class="float-card float-card--right" data-float="0.75" aria-hidden="true" data-tonight
-           data-nights="${attr(nightsJson)}" data-day-names="${attr(JSON.stringify(DAY_NAMES[lang]))}" data-today-label="${attr(ui('home.today', lang))}">
-        <div class="float-card__inner card">
-          <span class="float-card__mark display">${esc(ui('home.tonightMark', lang))}</span>
-          <p class="label card glass"><span class="label__text display" data-tonight-text>${esc(ui('home.tonightFallback', lang))}</span></p>
-        </div>
-      </div>
-
       <div class="container hero__inner">
         <div class="hero__head">
           <h1 class="hero__title display wordmark" id="hero-title" data-fit="fill">${esc(ui('page.home.h1', lang))}</h1>
@@ -126,6 +114,21 @@ export function render(lang) {
             ${img({ file: 'assets/img/hero-poster.webp', lang, prefix, className: 'hero__image', loading: 'eager' })}
           </div>
         </div>
+      </div>
+
+      <div class="float-card float-card--left" data-float="1">
+        <a class="float-card__inner card" href="${to(lang, 'activities', 'kitesurf')}">
+          ${img({ file: 'assets/img/kite-beach.webp', lang, prefix, className: 'float-card__img', decorative: true })}
+          <p class="label card glass"><span class="label__text display">${esc(ui('home.kiteCard', lang))}</span></p>
+        </a>
+      </div>
+      <div class="float-card float-card--right" data-float="0.75" data-tonight
+           data-nights="${attr(nightsJson)}" data-day-names="${attr(JSON.stringify(DAY_NAMES[lang]))}" data-today-label="${attr(ui('home.today', lang))}">
+        <a class="float-card__inner card" href="${to(lang, 'dance')}">
+          <span class="sr-only">${esc(ui('home.ctaDance', lang))}: </span>
+          <span class="float-card__mark display">${esc(ui('home.tonightMark', lang))}</span>
+          <p class="label card glass"><span class="label__text display" data-tonight-text>${esc(ui('home.tonightFallback', lang))}</span></p>
+        </a>
       </div>
     </section>`;
 
@@ -231,6 +234,17 @@ export function render(lang) {
       </div>
     </section>`;
 
+  const articles = `<section class="section" id="articles" aria-labelledby="articles-title">
+      <div class="container section__head">
+        <h2 class="section__title display" id="articles-title" data-words>${esc(ui('home.blogTitle', lang))}</h2>
+        <p class="section__text">${esc(ui('home.blogText', lang))}</p>
+      </div>
+      <div class="container">
+        ${postCards(POSTS.slice(0, 3), 'home', lang)}
+        <p class="section__more"><a class="btn btn--secondary" href="${to(lang, 'blog')}">${esc(ui('home.blogLink', lang))}</a></p>
+      </div>
+    </section>`;
+
   const preloader = `<div class="preloader" aria-hidden="true" data-preloader>
     <div class="preloader__bg"></div>
     <div class="preloader__window" data-preloader-window>
@@ -257,6 +271,8 @@ export function render(lang) {
     ${trips}
 
     ${plan}
+
+    ${articles}
 
     ${faqSection('home', lang)}
   </main>`;

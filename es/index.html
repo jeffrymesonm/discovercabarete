@@ -19,6 +19,7 @@
   <meta property="og:url" content="https://discovercabarete.com/es/">
   <meta property="og:locale" content="es_ES">
   <meta property="og:locale:alternate" content="en_US">
+  <link rel="alternate" type="application/rss+xml" title="Discover Cabarete: Blog" href="https://discovercabarete.com/es/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Discover Cabarete">
   <meta property="og:title" content="Discover Cabarete: dónde comer, bailar y qué hacer">
@@ -39,7 +40,7 @@
   </script>
   <link rel="preload" href="../assets/fonts/shantell-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=063f376d6e">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=96d79172dc">
   <link rel="stylesheet" href="../assets/css/preloader.css?v=0192fb5804">
   <link rel="stylesheet" href="../assets/css/kite.css?v=1279c7d7c2">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebPage","FAQPage"],"@id":"https://discovercabarete.com/es/#webpage","url":"https://discovercabarete.com/es/","name":"Discover Cabarete: dónde comer, bailar y qué hacer","description":"Una guía de Cabarete, República Dominicana, para visitantes: dónde comer, dónde bailar de martes a viernes, qué hacer, excursiones, eventos y cómo moverse.","inLanguage":"es","isPartOf":{"@id":"https://discovercabarete.com/es/#website"},"about":{"@id":"https://discovercabarete.com/#cabarete"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://discovercabarete.com/assets/img/hero-poster.webp","width":1920,"height":1080,"caption":"Bañistas en el mar de una playa con palmeras en la costa norte dominicana"},"dateModified":"2026-12-22","breadcrumb":{"@id":"https://discovercabarete.com/es/#breadcrumb"},"speakable":{"@type":"SpeakableSpecification","cssSelector":["#hero-title",".hero__text"]},"mainEntity":[{"@type":"Question","name":"¿Dónde está Cabarete?","acceptedAnswer":{"@type":"Answer","text":"Cabarete es un pueblo de playa de la provincia de Puerto Plata, en la costa norte de la República Dominicana."}},{"@type":"Question","name":"¿Por qué es famoso Cabarete?","acceptedAnswer":{"@type":"Answer","text":"Por los deportes acuáticos, sobre todo el kitesurf. Kite Beach, justo al oeste del pueblo, está llena de escuelas que enseñan a principiantes, y Playa Encuentro, a pocos minutos, tiene olas para surfistas de todos los niveles. Además hay noches de baile de martes a viernes."}}]},{"@type":"BreadcrumbList","@id":"https://discovercabarete.com/es/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://discovercabarete.com/es/"}]},{"@type":"Organization","@id":"https://discovercabarete.com/#organization","name":"Discover Cabarete","url":"https://discovercabarete.com/","email":"discovercabaretesosua@gmail.com","logo":{"@type":"ImageObject","url":"https://discovercabarete.com/assets/img/logo.webp","width":400,"height":326}},{"@type":"WebSite","@id":"https://discovercabarete.com/es/#website","name":"Discover Cabarete","url":"https://discovercabarete.com/es/","inLanguage":"es","description":"Una guía de Cabarete, República Dominicana, para visitantes: dónde comer, dónde bailar de martes a viernes, qué hacer, excursiones, eventos y cómo moverse.","publisher":{"@id":"https://discovercabarete.com/#organization"},"about":{"@id":"https://discovercabarete.com/#cabarete"}},{"@type":["City","TouristDestination"],"@id":"https://discovercabarete.com/#cabarete","name":"Cabarete","sameAs":["https://en.wikipedia.org/wiki/Cabarete","https://www.wikidata.org/wiki/Q459919"],"description":"Un pueblo de playa de la provincia de Puerto Plata, en la costa norte de la República Dominicana, famoso en todo el mundo por el kitesurf.","geo":{"@type":"GeoCoordinates","latitude":19.75111,"longitude":-70.40833},"address":{"@type":"PostalAddress","addressLocality":"Cabarete","addressRegion":"Puerto Plata","addressCountry":"DO"},"containedInPlace":{"@type":"AdministrativeArea","name":"Puerto Plata","containedInPlace":{"@type":"Country","name":"República Dominicana","identifier":"DO"}},"includesAttraction":[{"@type":"TouristAttraction","name":"Kite Beach","description":"Cabarete es un lugar de kitesurf famoso en todo el mundo. Kite Beach, justo al oeste del pueblo, está llena de escuelas que enseñan a principiantes, y ver a los kiters con el viento de la tarde no cuesta nada.","url":"https://discovercabarete.com/es/activities/#kitesurf"},{"@type":"TouristAttraction","name":"Playa Encuentro","description":"Playa Encuentro, a pocos minutos del pueblo, tiene olas de arrecife para surfistas de todos los niveles y es buena para aprender. Ve por la mañana, antes de que suba el viento.","url":"https://discovercabarete.com/es/activities/#surf-encuentro"},{"@type":"TouristAttraction","name":"Parque Nacional El Choco","description":"A la orilla del pueblo, con cuevas y pozas de agua dulce para nadar, una laguna y senderos. En las entradas esperan guías, las cuevas cobran una entrada pequeña y conviene llevar calzado firme para bajar.","url":"https://discovercabarete.com/es/activities/#el-choco"}]}]}</script>
@@ -149,6 +150,12 @@
             <svg class="menu__icon" aria-hidden="true" focusable="false"><use href="#icon-arrow"></use></svg>
           </a>
         </li>
+        <li class="menu__item">
+          <a class="menu__link" href="blog/" style="--i: 8">
+            <span class="menu__label">Blog</span>
+            <svg class="menu__icon" aria-hidden="true" focusable="false"><use href="#icon-arrow"></use></svg>
+          </a>
+        </li>
       </ul>
       <div class="lang-switch lang-switch--menu" role="group" aria-label="Idioma">
           <a class="lang-switch__option" href="../" hreflang="en" lang="en">English</a>
@@ -159,20 +166,6 @@
 
   <main id="main" data-menu-inert>
     <section class="hero" id="top" aria-labelledby="hero-title" data-hero>
-      <div class="float-card float-card--left" data-float="1" aria-hidden="true">
-        <div class="float-card__inner card">
-          <img class="float-card__img" src="../assets/img/kite-beach.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
-          <p class="label card glass"><span class="label__text display">Kite Beach</span></p>
-        </div>
-      </div>
-      <div class="float-card float-card--right" data-float="0.75" aria-hidden="true" data-tonight
-           data-nights="[{&quot;day&quot;:2,&quot;venue&quot;:&quot;Ojo Club&quot;},{&quot;day&quot;:3,&quot;venue&quot;:&quot;Novus Beach&quot;},{&quot;day&quot;:4,&quot;venue&quot;:&quot;Novus Beach&quot;},{&quot;day&quot;:5,&quot;venue&quot;:&quot;Ultra Infinity Hotel&quot;}]" data-day-names="[&quot;Domingo&quot;,&quot;Lunes&quot;,&quot;Martes&quot;,&quot;Miércoles&quot;,&quot;Jueves&quot;,&quot;Viernes&quot;,&quot;Sábado&quot;]" data-today-label="Hoy">
-        <div class="float-card__inner card">
-          <span class="float-card__mark display">Mar–Vie</span>
-          <p class="label card glass"><span class="label__text display" data-tonight-text>De martes a viernes · noches de baile</span></p>
-        </div>
-      </div>
-
       <div class="container hero__inner">
         <div class="hero__head">
           <h1 class="hero__title display wordmark" id="hero-title" data-fit="fill">Discover Cabarete</h1>
@@ -188,6 +181,21 @@
             <img class="hero__image" src="../assets/img/hero-poster.webp" width="1920" height="1080" alt="Bañistas en el mar de una playa con palmeras en la costa norte dominicana" loading="eager" decoding="async" fetchpriority="high">
           </div>
         </div>
+      </div>
+
+      <div class="float-card float-card--left" data-float="1">
+        <a class="float-card__inner card" href="activities/#kitesurf">
+          <img class="float-card__img" src="../assets/img/kite-beach.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
+          <p class="label card glass"><span class="label__text display">Kite Beach</span></p>
+        </a>
+      </div>
+      <div class="float-card float-card--right" data-float="0.75" data-tonight
+           data-nights="[{&quot;day&quot;:2,&quot;venue&quot;:&quot;Ojo Club&quot;},{&quot;day&quot;:3,&quot;venue&quot;:&quot;Novus Beach&quot;},{&quot;day&quot;:4,&quot;venue&quot;:&quot;Novus Beach&quot;},{&quot;day&quot;:5,&quot;venue&quot;:&quot;Ultra Infinity Hotel&quot;}]" data-day-names="[&quot;Domingo&quot;,&quot;Lunes&quot;,&quot;Martes&quot;,&quot;Miércoles&quot;,&quot;Jueves&quot;,&quot;Viernes&quot;,&quot;Sábado&quot;]" data-today-label="Hoy">
+        <a class="float-card__inner card" href="dance/">
+          <span class="sr-only">Dónde bailar: </span>
+          <span class="float-card__mark display">Mar–Vie</span>
+          <p class="label card glass"><span class="label__text display" data-tonight-text>De martes a viernes · noches de baile</span></p>
+        </a>
       </div>
     </section>
 
@@ -541,6 +549,48 @@
       </div>
     </section>
 
+    <section class="section" id="articles" aria-labelledby="articles-title">
+      <div class="container section__head">
+        <h2 class="section__title display" id="articles-title" data-words>Del blog</h2>
+        <p class="section__text">De dónde viene Cabarete, cómo llegar a Samaná y cómo se usa una guagua, con las fuentes de cada artículo.</p>
+      </div>
+      <div class="container">
+        <ul class="post-grid post-grid--3">
+        <li data-reveal style="--delay: 0ms">
+          <article class="post-card card">
+            <img class="post-card__img" src="../assets/img/blog/cabarete-history.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">
+            <div class="post-card__body">
+              <p class="post-card__topic">Historia</p>
+              <h3 class="post-card__title display"><a class="post-card__link" href="blog/historia-de-cabarete/">La historia de Cabarete</a></h3>
+              <p class="post-card__text">Cabarete lo fundaron en los años 1830 un traficante de esclavos de la Florida, su esposa africana y 53 personas que habían sido esclavizadas. Su historia.</p><span class="photo-note">Foto: Alex Proimos, CC BY 2.0, recortada</span>
+            </div>
+          </article>
+        </li>
+        <li data-reveal style="--delay: 80ms">
+          <article class="post-card card">
+            <img class="post-card__img" src="../assets/img/blog/samana.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">
+            <div class="post-card__body">
+              <p class="post-card__topic">Cómo llegar</p>
+              <h3 class="post-card__title display"><a class="post-card__link" href="blog/como-llegar-a-samana-desde-cabarete/">Cómo llegar a Samaná desde Cabarete</a></h3>
+              <p class="post-card__text">Dos guaguas al día van de Cabarete hacia Samaná y Las Terrenas. Dónde paran, a qué hora, dónde se cambia y cómo es la carretera si vas en carro.</p><span class="photo-note">Foto: Cayo Levantado, Samaná, viajor, CC BY 2.0, recortada</span>
+            </div>
+          </article>
+        </li>
+        <li data-reveal style="--delay: 160ms">
+          <article class="post-card card">
+            <img class="post-card__img" src="../assets/img/blog/public-transport.webp" width="1200" height="675" alt="" loading="lazy" decoding="async">
+            <div class="post-card__body">
+              <p class="post-card__topic">Cómo moverse</p>
+              <h3 class="post-card__title display"><a class="post-card__link" href="blog/transporte-publico-en-cabarete/">Cómo usar el transporte público en Cabarete</a></h3>
+              <p class="post-card__text">Cómo ir de Cabarete a Sosúa, Puerto Plata o Playa Encuentro en carrito, guagua o motoconcho: dónde pararte, qué decir, cómo pagar y cuándo no usarlos.</p><span class="photo-note">Foto: costa norte, colros, CC BY 2.0, recortada</span>
+            </div>
+          </article>
+        </li>
+      </ul>
+        <p class="section__more"><a class="btn btn--secondary" href="blog/">Todos los artículos</a></p>
+      </div>
+    </section>
+
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="container section__head">
         <h2 class="section__title display" id="faq-title" data-words>Preguntas frecuentes</h2>
@@ -575,6 +625,7 @@
             <li><a class="footer-link" href="excursions/"><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>Excursiones</span></a></li>
             <li><a class="footer-link" href="getting-around/"><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>Transporte</span></a></li>
             <li><a class="footer-link" href="tips/"><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>Consejos</span></a></li>
+            <li><a class="footer-link" href="blog/"><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>Blog</span></a></li>
             <li><a class="footer-link" href="./"><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>Inicio</span></a></li>
           </ul>
           <ul class="footer-links" data-reveal style="--delay: 200ms">
