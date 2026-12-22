@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PAGES, LANGS, relativeHref } from '../../src/site.mjs';
+import { PAGES, LANGS, EMAIL, relativeHref } from '../../src/site.mjs';
 import { UI, ui } from '../../src/i18n/ui.mjs';
 import { bookingSoon, formatUsd, img, pageHero } from '../../src/components.mjs';
 import { renderDocument } from '../../src/layout.mjs';
@@ -26,7 +26,15 @@ test('the layout adds no h1, sets the language and keeps the charset first', () 
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
     assert.ok(html.indexOf('<meta charset="utf-8">') < 1024);
     assert.match(html, new RegExp(`<html lang="${lang}"`));
-    assert.doesNotMatch(html, /tel:|wa\.me|mailto:/);
+    assert.doesNotMatch(html, /tel:|wa\.me/);
+  }
+});
+
+test('the footer of every page gives the email address, and it is the only contact', () => {
+  for (const p of PAGES) for (const lang of LANGS) {
+    const html = doc(p.id, lang);
+    assert.deepEqual(html.match(/mailto:[^"]*/g), [`mailto:${EMAIL}`], `${p.id}/${lang}`);
+    assert.ok(html.slice(html.indexOf('<footer')).includes(`${ui('footer.email', lang)} <a class="site-footer__email" href="mailto:${EMAIL}">${EMAIL}</a>`), `${p.id}/${lang}`);
   }
 });
 

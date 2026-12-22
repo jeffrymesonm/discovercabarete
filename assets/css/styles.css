@@ -1356,6 +1356,23 @@ html:not(.js) .menu-toggle {
   height: 1rem;
 }
 
+.site-footer__contact {
+  overflow-wrap: anywhere;
+}
+
+/* A little smaller on 320px phones, so the address stays on one line. */
+.site-footer__email {
+  font-size: min(1rem, 4.6vw);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  transition: opacity 0.3s ease;
+}
+
+.site-footer__email:hover {
+  opacity: 0.75;
+}
+
 .site-footer__legal {
   color: rgba(245, 240, 232, 0.6);
   font-size: 0.875rem;

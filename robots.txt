@@ -35,4 +35,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://jeffrymesonm.github.io/discovercabarete/sitemap.xml
+Sitemap: https://discovercabarete.com/sitemap.xml

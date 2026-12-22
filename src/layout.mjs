@@ -9,7 +9,7 @@ import { esc, attr } from '../tools/lib/html.mjs';
 import { seoHeadTags, jsonLdScript, absoluteUrl } from '../tools/lib/seo.mjs';
 import { graph, webPageNode, breadcrumbNode } from '../tools/lib/schema.mjs';
 import { imageSize } from '../tools/lib/image-size.mjs';
-import { BRAND, PAGES, LANGS, relativeHref, rootPrefix } from './site.mjs';
+import { BRAND, EMAIL, PAGES, LANGS, relativeHref, rootPrefix } from './site.mjs';
 import { ui } from './i18n/ui.mjs';
 import { t } from './text.mjs';
 import { media } from './data/media.mjs';
@@ -99,7 +99,7 @@ function header(pageId, lang) {
 }
 
 /**
- * The footer: the giant brand, links to every page and both languages.
+ * The footer: the giant brand, links to every page and both languages, and the email address.
  * @param {string} pageId - Current page.
  * @param {string} lang - Language code.
  * @returns {string} Markup.
@@ -122,6 +122,7 @@ function footer(pageId, lang) {
             ${LANGS.map(langLink).join('\n            ')}
           </ul>
         </nav>
+        <p class="site-footer__contact">${esc(ui('footer.email', lang))} <a class="site-footer__email" href="mailto:${attr(EMAIL)}">${esc(EMAIL)}</a></p>
         <p class="site-footer__legal">© <span data-year>2026</span> ${esc(BRAND)} · ${esc(ui('footer.note', lang))}</p>
       </div>
     </div>

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { build, BANNER } from '../build.mjs';
-import { PAGES, LANGS, ORIGIN, basePath, pageFile } from '../../src/site.mjs';
+import { PAGES, LANGS, ORIGIN, EMAIL, basePath, pageFile } from '../../src/site.mjs';
 import { TIPS } from '../../src/data/tips.mjs';
 import { ROOT } from '../lib/image-size.mjs';
 
@@ -26,6 +26,15 @@ before(() => {
 test('writes the 16 pages and the site files', () => {
   for (const p of PAGES) for (const l of LANGS) assert.ok(files.includes(pageFile(p.id, l)), pageFile(p.id, l));
   for (const f of ['404.html', 'sitemap.xml', 'robots.txt', 'llms.txt']) assert.ok(files.includes(f), f);
+});
+
+test('CNAME tells GitHub Pages the domain of ORIGIN', () => {
+  assert.equal(read('CNAME'), 'discovercabarete.com\n');
+  assert.equal(new URL(ORIGIN).hostname, read('CNAME').trim());
+});
+
+test('nothing published points to the old GitHub Pages address', () => {
+  for (const file of files.filter((f) => !f.endsWith('.css'))) assert.doesNotMatch(read(file), /github\.io/, file);
 });
 
 test('every page says it is generated, on line 2', () => {
@@ -119,7 +128,7 @@ test('llms.txt and robots.txt', () => {
   const llms = read('llms.txt');
   for (const name of ['Punta Rusia', 'Ojo Club', 'La Casita de Papi', 'Booking is open only for the private catamaran', 'https://popcatamarantours.com/catamaran-cabarete/']) assert.ok(llms.includes(name), name);
   for (const part of ['Facts last checked: 2026-', 'Puerto Plata province', '## Frequently asked questions', '### Can you drink the tap water in Cabarete?',
-    `Page: ${ORIGIN}/eat/`, `${ORIGIN}/es/tips/`]) assert.ok(llms.includes(part), part);
+    `Page: ${ORIGIN}/eat/`, `${ORIGIN}/es/tips/`, `Contact: ${EMAIL}`]) assert.ok(llms.includes(part), part);
   const robots = read('robots.txt');
   assert.ok(robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`));
   for (const bot of ['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended']) assert.match(robots, new RegExp(`User-agent: ${bot}\nAllow: /`), bot);
@@ -148,6 +157,7 @@ test('every page: one JSON-LD graph whose questions are the visible ones', () =>
 test('the home page describes the site, its publisher and Cabarete', () => {
   const types = ld(page('home', 'en'))['@graph'].map((n) => [].concat(n['@type']).join('+'));
   for (const type of ['WebSite', 'Organization', 'City+TouristDestination']) assert.ok(types.includes(type), type);
+  assert.equal(ld(page('home', 'es'))['@graph'].find((n) => n['@type'] === 'Organization').email, EMAIL);
 });
 
 test('social previews: large image allowed, image size and description given', () => {

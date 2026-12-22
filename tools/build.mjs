@@ -7,6 +7,7 @@
  * - 404.html (root-absolute links: GitHub Pages serves it at any depth);
  * - sitemap.xml (with language alternates and the day each page's facts were checked), robots.txt
  *   (search engines and AI assistants welcome) and llms.txt (the guide in plain text for AI assistants);
+ * - CNAME (the domain of ORIGIN, for GitHub Pages);
  * - assets/css/kite.css (the shapes of the home page's opening, from tools/lib/kite.mjs);
  * - docs/media-credits.md (who made each photo; docs/ is not published).
  * Generated pages and sitemap.xml carry the GENERATED banner on line 2: edit src/, never the output.
@@ -22,7 +23,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PAGES, LANGS, BRAND, ORIGIN, pageFile, pagePath } from '../src/site.mjs';
+import { PAGES, LANGS, BRAND, EMAIL, ORIGIN, pageFile, pagePath } from '../src/site.mjs';
 import { UI, ui } from '../src/i18n/ui.mjs';
 import { t } from '../src/text.mjs';
 import { renderDocument } from '../src/layout.mjs';
@@ -119,7 +120,7 @@ function llmsTxt() {
   const lines = [
     `# ${BRAND}`, '',
     `> ${ui('page.home.description', lang)}`, '', booking, '',
-    `Website: ${ORIGIN}/`, 'Languages: English at the root, Spanish under /es/',
+    `Website: ${ORIGIN}/`, `Contact: ${EMAIL}`, 'Languages: English at the root, Spanish under /es/',
     `About: ${t(CABARETE.description, lang)} Coordinates ${CABARETE.geo.latitude}, ${CABARETE.geo.longitude}.`,
     `Facts last checked: ${checkedOn('home')}`, '',
     '## Pages', '',
@@ -199,6 +200,7 @@ export function build({ root = ROOT, outDir = root } = {}) {
   out.set('sitemap.xml', withBanner(sitemapXml()));
   out.set('robots.txt', robotsTxt());
   out.set('llms.txt', llmsTxt());
+  out.set('CNAME', `${new URL(ORIGIN).hostname}\n`);
 
   const exists = (rel) => out.has(rel) || fs.existsSync(path.join(root, rel));
   const problems = [...out].filter(([file]) => file.endsWith('.html')).flatMap(([file, html]) => checkOutput(file, html, exists));

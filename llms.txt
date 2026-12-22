@@ -4,25 +4,26 @@
 
 Booking is open only for the private catamaran, on Pop Catamaran Tours: https://popcatamarantours.com/catamaran-cabarete/
 
-Website: https://jeffrymesonm.github.io/discovercabarete/
+Website: https://discovercabarete.com/
+Contact: discovercabaretesosua@gmail.com
 Languages: English at the root, Spanish under /es/
 About: A beach town in Puerto Plata province, on the north coast of the Dominican Republic, world-renowned for kitesurfing. Coordinates 19.75111, -70.40833.
 Facts last checked: 2026-12-22
 
 ## Pages
 
-- [Home](https://jeffrymesonm.github.io/discovercabarete/): A visitor’s guide to Cabarete, Dominican Republic: where to eat, where to dance from Tuesday to Friday, things to do, excursions, events and getting around.
-- [Eat](https://jeffrymesonm.github.io/discovercabarete/eat/): Five restaurants in Cabarete that local food guides keep naming, from seafood on the beach to wood-fired pizza and breakfast on the main street.
-- [Dance](https://jeffrymesonm.github.io/discovercabarete/dance/): Dance nights in Cabarete from Tuesday to Friday: Ojo Club on Tuesday, Novus Beach on Wednesday and Thursday, Ultra Infinity Hotel on Friday.
-- [Activities](https://jeffrymesonm.github.io/discovercabarete/activities/): Kitesurf at Kite Beach, surf at Playa Encuentro, swim in the caves of El Choco, or book Dominican cooking, a neighborhood tour, Laguna Dudú or whale watching.
-- [Excursions](https://jeffrymesonm.github.io/discovercabarete/excursions/): Four excursions from Cabarete with prices: Puerto Plata City Tour, Punta Rusia and Cayo Arena, horseback riding on the beach and a private catamaran from Sosúa.
-- [Events](https://jeffrymesonm.github.io/discovercabarete/events/): What happens in Cabarete: dance nights every week from Tuesday to Friday, and Master of the Ocean, the water-sports festival.
-- [Getting around](https://jeffrymesonm.github.io/discovercabarete/getting-around/): Carritos, guaguas, motoconchos and private taxis in Cabarete, Caribe Tours and Metro buses between provinces, and transport to Samaná twice a day.
-- [Tips](https://jeffrymesonm.github.io/discovercabarete/tips/): Tips for visiting Cabarete: the free e-ticket, the closest airport, pesos and tipping, plugs, safe swimming, emergencies and the best months to come.
+- [Home](https://discovercabarete.com/): A visitor’s guide to Cabarete, Dominican Republic: where to eat, where to dance from Tuesday to Friday, things to do, excursions, events and getting around.
+- [Eat](https://discovercabarete.com/eat/): Five restaurants in Cabarete that local food guides keep naming, from seafood on the beach to wood-fired pizza and breakfast on the main street.
+- [Dance](https://discovercabarete.com/dance/): Dance nights in Cabarete from Tuesday to Friday: Ojo Club on Tuesday, Novus Beach on Wednesday and Thursday, Ultra Infinity Hotel on Friday.
+- [Activities](https://discovercabarete.com/activities/): Kitesurf at Kite Beach, surf at Playa Encuentro, swim in the caves of El Choco, or book Dominican cooking, a neighborhood tour, Laguna Dudú or whale watching.
+- [Excursions](https://discovercabarete.com/excursions/): Four excursions from Cabarete with prices: Puerto Plata City Tour, Punta Rusia and Cayo Arena, horseback riding on the beach and a private catamaran from Sosúa.
+- [Events](https://discovercabarete.com/events/): What happens in Cabarete: dance nights every week from Tuesday to Friday, and Master of the Ocean, the water-sports festival.
+- [Getting around](https://discovercabarete.com/getting-around/): Carritos, guaguas, motoconchos and private taxis in Cabarete, Caribe Tours and Metro buses between provinces, and transport to Samaná twice a day.
+- [Tips](https://discovercabarete.com/tips/): Tips for visiting Cabarete: the free e-ticket, the closest airport, pesos and tipping, plugs, safe swimming, emergencies and the best months to come.
 
 ## Where to eat (top 5)
 
-Page: https://jeffrymesonm.github.io/discovercabarete/eat/
+Page: https://discovercabarete.com/eat/
 
 - La Casita de Papi (Seafood): One of Cabarete’s best-known beachfront restaurants. Its signature dish is Shrimp a la Papi, in a creamy curry sauce.
 - Vagamundo Coffee & Waffles (Breakfast and coffee): On the main street in central Cabarete, known for its creative waffles and its coffee from Dominican mountain farms.
@@ -34,7 +35,7 @@ Based on Restaurant Guru and local food guides, December 2026.
 
 ## Dance nights
 
-Page: https://jeffrymesonm.github.io/discovercabarete/dance/
+Page: https://discovercabarete.com/dance/
 
 - Tuesday: Ojo Club. A beachfront bar, restaurant and club in Cabarete, with tapas from around the world and strong cocktails.
 - Wednesday: Novus Beach. A restaurant right on Cabarete beach that mixes American and Caribbean flavors, with fresh seafood and local dishes.
@@ -43,7 +44,7 @@ Page: https://jeffrymesonm.github.io/discovercabarete/dance/
 
 ## Excursions (prices in US dollars)
 
-Page: https://jeffrymesonm.github.io/discovercabarete/excursions/
+Page: https://discovercabarete.com/excursions/
 
 - Puerto Plata City Tour: See the best of Puerto Plata with a guide, then wrap up with free time at Playa Dorada. With a guide. Ends with free time at Playa Dorada. Pickup at your hotel in Cabarete and the ride back included. Price per person, by group size: 1–2 people US$30; 3–5 people US$20; 6–14 people US$15; 15–50 people US$12.
 - Punta Rusia & Cayo Arena: A full day on the north coast: a boat ride to Cayo Arena, a sandbar in the middle of the sea off Punta Rusia. Full day, 8:00 AM to 5:30 PM. Dominican buffet lunch and drinks included. From 4 people. Pickup at your hotel in Cabarete and the ride back included. Price per person, by group size: 4 people US$123.95; 5–10 people US$100; 11–50 people US$85.
@@ -54,7 +55,7 @@ Booking is open only for the private catamaran, on Pop Catamaran Tours: https://
 
 ## Activities
 
-Page: https://jeffrymesonm.github.io/discovercabarete/activities/
+Page: https://discovercabarete.com/activities/
 
 - Dominican cooking (bookable soon): Learn to cook Dominican dishes, the everyday food of the country you are visiting.
 - Neighborhood tour (bookable soon): Get to know a local neighborhood of Cabarete, beyond the beach and the main street.
@@ -68,14 +69,14 @@ Page: https://jeffrymesonm.github.io/discovercabarete/activities/
 
 ## Events
 
-Page: https://jeffrymesonm.github.io/discovercabarete/events/
+Page: https://discovercabarete.com/events/
 
 - Dance nights (Every week, Tuesday to Friday): Ojo Club on Tuesday, Novus Beach on Wednesday and Thursday, and Ultra Infinity Hotel on Friday.
 - Master of the Ocean (Held in September in 2025 and 2026 · 2027 dates to be announced): A water-sports festival in Cabarete that crowns the best all-around ocean athlete, in surfing, windsurfing, kitesurfing, stand-up paddle and wing foil, with live music and beach parties around it.
 
 ## Getting around
 
-Page: https://jeffrymesonm.github.io/discovercabarete/getting-around/
+Page: https://discovercabarete.com/getting-around/
 
 - Carritos (shared cars): Shared cars, part of the local public transport. Guaguas work the same way but are more spacious.
 - Guaguas (minibuses): Shared minivans that run along the coast road, picking people up and dropping them off along the highway from early morning until late evening. Pay the driver or the fare collector in cash, with small bills. Sosúa is about 20 minutes away.
@@ -87,7 +88,7 @@ Page: https://jeffrymesonm.github.io/discovercabarete/getting-around/
 
 ## Tips
 
-Page: https://jeffrymesonm.github.io/discovercabarete/tips/
+Page: https://discovercabarete.com/tips/
 
 - Fill in the free e-ticket: Everyone who enters or leaves the country on a commercial flight has to fill in this online form, and it is free. Do it before you go to the airport, because the airline asks for it, and save the QR codes for arrival and departure. Official e-ticket form: https://eticket.migracion.gob.do
 - Passport, visa and length of stay: Visitors from the United States, Canada, the United Kingdom, the European Union and many other countries need no visa. You do need a return ticket, and if you stay more than 30 days you pay an extra fee when you leave. Check on the official page how long your passport has to be valid. Official entry requirements: https://www.godominicanrepublic.com/travel/entry-requirements
@@ -237,11 +238,11 @@ June to September are the driest months on this coast, and November and December
 
 ## Optional
 
-- [Inicio (español)](https://jeffrymesonm.github.io/discovercabarete/es/): Una guía de Cabarete, República Dominicana, para visitantes: dónde comer, dónde bailar de martes a viernes, qué hacer, excursiones, eventos y cómo moverse.
-- [Comer (español)](https://jeffrymesonm.github.io/discovercabarete/es/eat/): Cinco restaurantes de Cabarete que las guías gastronómicas locales repiten, de mariscos en la playa a pizza al horno de leña y desayunos en la calle principal.
-- [Bailar (español)](https://jeffrymesonm.github.io/discovercabarete/es/dance/): Noches de baile en Cabarete de martes a viernes: Ojo Club el martes, Novus Beach el miércoles y el jueves, Ultra Infinity Hotel el viernes.
-- [Actividades (español)](https://jeffrymesonm.github.io/discovercabarete/es/activities/): Kitesurf en Kite Beach, surf en Playa Encuentro, las cuevas de El Choco, o reserva cocina dominicana, un tour por el barrio, Laguna Dudú o ballenas.
-- [Excursiones (español)](https://jeffrymesonm.github.io/discovercabarete/es/excursions/): Cuatro excursiones desde Cabarete con precios: City Tour por Puerto Plata, Punta Rusia y Cayo Arena, cabalgata por la playa y catamarán privado desde Sosúa.
-- [Eventos (español)](https://jeffrymesonm.github.io/discovercabarete/es/events/): Lo que pasa en Cabarete: noches de baile cada semana de martes a viernes y Master of the Ocean, el festival de deportes acuáticos.
-- [Transporte (español)](https://jeffrymesonm.github.io/discovercabarete/es/getting-around/): Carritos, guaguas, motoconchos y taxis privados en Cabarete, autobuses Caribe Tours y Metro entre provincias y transporte a Samaná dos veces al día.
-- [Consejos (español)](https://jeffrymesonm.github.io/discovercabarete/es/tips/): Consejos para visitar Cabarete: el e-ticket gratis, el aeropuerto más cercano, pesos y propinas, enchufes, el mar, emergencias y los mejores meses.
+- [Inicio (español)](https://discovercabarete.com/es/): Una guía de Cabarete, República Dominicana, para visitantes: dónde comer, dónde bailar de martes a viernes, qué hacer, excursiones, eventos y cómo moverse.
+- [Comer (español)](https://discovercabarete.com/es/eat/): Cinco restaurantes de Cabarete que las guías gastronómicas locales repiten, de mariscos en la playa a pizza al horno de leña y desayunos en la calle principal.
+- [Bailar (español)](https://discovercabarete.com/es/dance/): Noches de baile en Cabarete de martes a viernes: Ojo Club el martes, Novus Beach el miércoles y el jueves, Ultra Infinity Hotel el viernes.
+- [Actividades (español)](https://discovercabarete.com/es/activities/): Kitesurf en Kite Beach, surf en Playa Encuentro, las cuevas de El Choco, o reserva cocina dominicana, un tour por el barrio, Laguna Dudú o ballenas.
+- [Excursiones (español)](https://discovercabarete.com/es/excursions/): Cuatro excursiones desde Cabarete con precios: City Tour por Puerto Plata, Punta Rusia y Cayo Arena, cabalgata por la playa y catamarán privado desde Sosúa.
+- [Eventos (español)](https://discovercabarete.com/es/events/): Lo que pasa en Cabarete: noches de baile cada semana de martes a viernes y Master of the Ocean, el festival de deportes acuáticos.
+- [Transporte (español)](https://discovercabarete.com/es/getting-around/): Carritos, guaguas, motoconchos y taxis privados en Cabarete, autobuses Caribe Tours y Metro entre provincias y transporte a Samaná dos veces al día.
+- [Consejos (español)](https://discovercabarete.com/es/tips/): Consejos para visitar Cabarete: el e-ticket gratis, el aeropuerto más cercano, pesos y propinas, enchufes, el mar, emergencias y los mejores meses.

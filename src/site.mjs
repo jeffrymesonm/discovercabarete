@@ -6,17 +6,13 @@
  */
 
 /**
- * Address the site is published at, without a final slash. The single place to change it.
- *
- * For now it is the GitHub Pages address: discovercabarete.com is not registered yet (2026-12-22;
- * the user will buy it later), and canonicals that point to a domain that does not exist keep the
- * site out of search engines. Once the domain is bought and set up in GitHub Pages, put
- * 'https://discovercabarete.com' here and build again.
+ * Address the site is published at, without a final slash. The single place to change it: the
+ * build also writes its domain to CNAME, the file GitHub Pages takes the custom domain from.
  */
-export const ORIGIN = 'https://jeffrymesonm.github.io/discovercabarete';
+export const ORIGIN = 'https://discovercabarete.com';
 
 /**
- * Path the site hangs from at an address: "/discovercabarete/" on GitHub Pages, "/" on a domain.
+ * Path the site hangs from at an address: "/" on a domain, "/discovercabarete/" on github.io.
  * @param {string} [origin] - Address of the site.
  * @returns {string} Path that starts and ends with "/".
  */
@@ -26,6 +22,9 @@ export function basePath(origin = ORIGIN) {
 
 /** Visible brand name. */
 export const BRAND = 'Discover Cabarete';
+
+/** Email address of the guide, the only contact the site gives. */
+export const EMAIL = 'discovercabaretesosua@gmail.com';
 
 /** Site languages, default first. */
 export const LANGS = ['en', 'es'];
