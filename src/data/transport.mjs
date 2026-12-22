@@ -3,7 +3,8 @@
  * public transport (carritos, guaguas, motoconchos), private taxi, and between provinces (Caribe
  * Tours, Metro, transport to Samaná twice a day). The user will send a description of each later;
  * until then each one says only what the user said and what the cited pages say.
- * `price` stays null until the user sends the fares; the page shows no price meanwhile.
+ * `price` stays null until the user sends the fares; the page shows no price meanwhile. The fares of
+ * the guaguas and the carritos are in routes.mjs, and the buses from Sosúa in buses.mjs.
  */
 
 const USER = { by: 'user', checked: '2026-12-20' };

@@ -41,8 +41,8 @@ export const post = {
       heading: { en: 'Carrito or guagua?', es: '¿Carrito o guagua?' },
       body: [
         { p: {
-          en: 'A carrito is a private-looking car, often an old Toyota Corolla, with a sign on the roof. It honks as it goes by, takes as many people as fit and makes few stops. A guagua is a van with its route on the windshield and a young man at the door who calls out the destination and collects the fares. It stops more, and it has more room for a suitcase or a board bag.',
-          es: 'El carrito parece un carro particular, a menudo un Toyota Corolla viejo, con un letrero en el techo. Toca bocina al pasar, se llena con toda la gente que quepa y para poco. La guagua es una van con la ruta en el parabrisas y un muchacho en la puerta que grita el destino y cobra. Para más, y tiene más espacio para una maleta o una bolsa de tablas.',
+          en: 'A carrito is a private-looking car, often an old Toyota Corolla, with a sign on the roof. It honks as it goes by, takes six passengers, four in the back and two in the front, and makes few stops. A guagua is a van with its route on the windshield and a young man at the door who calls out the destination and collects the fares. It stops more, and it has more room for a suitcase or a board bag.',
+          es: 'El carrito parece un carro particular, a menudo un Toyota Corolla viejo, con un letrero en el techo. Toca bocina al pasar, lleva seis pasajeros, cuatro atrás y dos delante, y para poco. La guagua es una van con la ruta en el parabrisas y un muchacho en la puerta que grita el destino y cobra. Para más, y tiene más espacio para una maleta o una bolsa de tablas.',
         } },
         { p: {
           en: 'If one goes past without stopping, it is full. Wait a couple of minutes for the next.',

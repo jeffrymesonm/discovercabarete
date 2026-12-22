@@ -1,10 +1,14 @@
 /**
- * getting-around.mjs — /getting-around/: a note that Cabarete is walkable, then the options in the
- * user's three groups: public transport, private taxi, and between provinces. No prices until the
- * user sends them (each entry's price stays null and nothing is shown for it).
+ * getting-around.mjs — /getting-around/: the route planner of the coast road, a note that Cabarete is
+ * walkable, then the options in the user's three groups: public transport, private taxi, and between
+ * provinces, and the times of the buses from Sosúa. The fares are those of the planner and the buses;
+ * for the rest, no prices until the user sends them (each entry's price stays null and nothing is
+ * shown for it).
  */
 import { esc } from '../../tools/lib/html.mjs';
 import { pageHero, nextLinks, faqSection, postsSection } from '../components.mjs';
+import { routePlanner } from '../route-planner.mjs';
+import { busTimes } from '../bus-times.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
 import { TRANSPORT, TRANSPORT_GROUPS, TRANSPORT_NOTE } from '../data/transport.mjs';
@@ -29,11 +33,15 @@ export function render(lang) {
   const main = `<main id="main" data-menu-inert>
     ${pageHero({ pageId: 'getting-around', lang })}
 
+    ${routePlanner(lang)}
+
     <div class="block container block--note">
       <p class="block__text">${esc(t(TRANSPORT_NOTE.body, lang))}</p>
     </div>
 
     ${groups}
+
+    ${busTimes(lang)}
 
     ${postsSection('getting-around', lang)}
 
@@ -41,5 +49,5 @@ export function render(lang) {
 
     ${nextLinks('getting-around', lang, [{ page: 'dance', key: 'link.dance' }, { page: 'tips', key: 'link.tips' }])}
   </main>`;
-  return { title: ui('page.getting-around.title', lang), description: ui('page.getting-around.description', lang), main, jsonLd: [], scripts: [] };
+  return { title: ui('page.getting-around.title', lang), description: ui('page.getting-around.description', lang), main, jsonLd: [], scripts: ['route-planner'] };
 }

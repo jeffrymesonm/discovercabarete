@@ -12,6 +12,8 @@ import { ACTIVITIES } from '../../src/data/activities.mjs';
 import { EXCURSIONS } from '../../src/data/excursions.mjs';
 import { EVENTS } from '../../src/data/events.mjs';
 import { TRANSPORT, TRANSPORT_NOTE } from '../../src/data/transport.mjs';
+import { LINES } from '../../src/data/routes.mjs';
+import { BUSES } from '../../src/data/buses.mjs';
 import { TIPS, USEFUL_SITES } from '../../src/data/tips.mjs';
 import { faqsOf } from '../../src/data/faq.mjs';
 import { POSTS, postOf } from '../../src/data/blog/index.mjs';
@@ -23,7 +25,7 @@ const PAGE_DATA = {
   activities: ACTIVITIES,
   excursions: EXCURSIONS,
   events: EVENTS,
-  'getting-around': [TRANSPORT_NOTE, ...TRANSPORT],
+  'getting-around': [...LINES, BUSES, TRANSPORT_NOTE, ...TRANSPORT],
   tips: [...TIPS, ...USEFUL_SITES],
   blog: POSTS,
 };
