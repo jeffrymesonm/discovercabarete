@@ -1,6 +1,6 @@
 /**
  * excursions.mjs — /excursions/: the four excursions with their lowest price, the full price table
- * and the phase-1 booking label, except for the private catamaran, which links to the site that books it.
+ * and the button to the site that books each one.
  * No deposits, payment methods or boat details beyond the table.
  */
 import { esc, attr } from '../../tools/lib/html.mjs';

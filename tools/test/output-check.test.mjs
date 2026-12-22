@@ -19,8 +19,8 @@ test('charset must come early', () => {
   assert.equal(checkOutput('a.html', `<!doctype html>${' '.repeat(1100)}<meta charset="utf-8"><h1>A</h1>`, all).length, 1);
 });
 
-test('no contact links other than the site’s email, no operator or template names', () => {
-  for (const bad of ['<a href="tel:+1">x</a>', '<a href="https://wa.me/1">x</a>', '<a href="mailto:a@b.c">x</a>', `<a href="mailto:${EMAIL}.evil.com">x</a>`, `<a href="mailto:${EMAIL},a@b.c">x</a>`, 'SG Caribbean', 'caribbeansgtransferstours.com', 'Casa Canela', 'Vértice']) {
+test('no contact links other than the site’s email, no template names', () => {
+  for (const bad of ['<a href="tel:+1">x</a>', '<a href="https://wa.me/1">x</a>', '<a href="mailto:a@b.c">x</a>', `<a href="mailto:${EMAIL}.evil.com">x</a>`, `<a href="mailto:${EMAIL},a@b.c">x</a>`, 'Casa Canela', 'Vértice']) {
     assert.equal(checkOutput('a.html', ok + bad, all).length, 1, bad);
   }
   assert.deepEqual(checkOutput('a.html', ok + `<a href="mailto:${EMAIL}">x</a>`, all), []);

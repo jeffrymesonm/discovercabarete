@@ -47,16 +47,26 @@ test('stale generated pages are removed, other files kept', () => {
   assert.ok(fs.existsSync(path.join(outDir, 'keep.html')));
 });
 
-test('excursions: the booking label on the three that are not open yet, and the lowest price', () => {
-  assert.equal(count(page('excursions', 'en'), 'Booking opens soon'), 3);
-  assert.equal(count(page('excursions', 'es'), 'Reservas muy pronto'), 3);
+/** One excursion's card on the excursions page. */
+const tripCard = (id, lang) => page('excursions', lang).match(new RegExp(`<article class="trip card" id="${id}"[\\s\\S]*?</article>`))[0];
+
+test('excursions: all four can be booked, and the lowest price', () => {
+  for (const lang of LANGS) assert.doesNotMatch(page('excursions', lang), /btn--soon/);
   assert.ok(page('excursions', 'en').includes('from US$12'));
   assert.ok(page('excursions', 'es').includes('desde US$12'));
   assert.ok(page('excursions', 'en').includes('US$1,000'));
 });
 
+test('the other three excursions are booked on their own card of SG Caribbean, in the language of the page', () => {
+  const button = (id, lang) => tripCard(id, lang).match(/<div class="trip__actions">(.*?)<\/div>/)[1];
+  for (const [id, anchor] of [['city-tour', 'tour-city'], ['punta-rusia', 'exc1'], ['horseback', 'tour-horse']]) {
+    assert.equal(button(id, 'en'), `<a class="btn btn--primary" href="https://caribbeansgtransferstours.com/excursions.html#${anchor}" rel="noopener">Book on SG Caribbean</a>`);
+    assert.equal(button(id, 'es'), `<a class="btn btn--primary" href="https://caribbeansgtransferstours.com/es/excursions.html#${anchor}" rel="noopener">Reservar en SG Caribbean</a>`);
+  }
+});
+
 test('the private catamaran is booked on Pop Catamaran Tours, in the language of the page', () => {
-  const trip = (lang) => page('excursions', lang).match(/<article class="trip card" id="catamaran"[\s\S]*?<\/article>/)[0];
+  const trip = (lang) => tripCard('catamaran', lang);
   const links = (html) => [...html.matchAll(/<a\b[^>]*href="(https:[^"]*)"/g)].map((m) => m[1].replace('https://popcatamarantours.com', ''));
   assert.deepEqual(links(trip('en')), ['/boats/ocean-king-iv/', '/boats/fountaine-pajot-43/', '/boats/libreterre-52/', '/boats/catamaran-with-jacuzzi/', '/catamaran-cabarete/']);
   assert.deepEqual(links(trip('es')), ['/es/barcos/ocean-king-iv/', '/es/barcos/fountaine-pajot-43/', '/es/barcos/libreterre-52/', '/es/barcos/catamaran-con-jacuzzi/', '/es/catamaran-cabarete/']);
@@ -71,9 +81,9 @@ test('the boat with the jacuzzi goes by its name, in both languages', () => {
   for (const lang of ['en', 'es']) assert.doesNotMatch(page('excursions', lang), /Catamaran with jacuzzi/);
 });
 
-test('the home page says which excursion can be booked already', () => {
-  assert.ok(page('home', 'en').includes('The private catamaran is open for booking'));
-  assert.ok(page('home', 'es').includes('El catamarán privado ya se puede reservar'));
+test('the home page says the four excursions can be booked', () => {
+  assert.ok(page('home', 'en').includes('All four are open for booking'));
+  assert.ok(page('home', 'es').includes('Ya puedes reservar los cuatro'));
 });
 
 test('activities: the label only on the four the user will sell', () => {
@@ -126,7 +136,7 @@ test('local scripts and styles carry a content version', () => {
 
 test('llms.txt and robots.txt', () => {
   const llms = read('llms.txt');
-  for (const name of ['Punta Rusia', 'Ojo Club', 'La Casita de Papi', 'Booking is open only for the private catamaran', 'https://popcatamarantours.com/catamaran-cabarete/']) assert.ok(llms.includes(name), name);
+  for (const name of ['Punta Rusia', 'Ojo Club', 'La Casita de Papi', 'Booking is open for the four excursions', 'Book on SG Caribbean: https://caribbeansgtransferstours.com/excursions.html#tour-city', 'Book on Pop Catamaran Tours: https://popcatamarantours.com/catamaran-cabarete/']) assert.ok(llms.includes(name), name);
   for (const part of ['Facts last checked: 2026-', 'Puerto Plata province', '## Frequently asked questions', '### Can you drink the tap water in Cabarete?',
     `Page: ${ORIGIN}/eat/`, `${ORIGIN}/es/tips/`, `Contact: ${EMAIL}`]) assert.ok(llms.includes(part), part);
   const robots = read('robots.txt');

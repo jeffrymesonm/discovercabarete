@@ -3,7 +3,7 @@
  * page is checked for the rules of the spec, and one problem stops the whole build.
  *
  * - exactly one <h1>; <meta charset> within the first 1024 bytes;
- * - no contact links other than the site's own email address, no operator name, no template names;
+ * - no contact links other than the site's own email address, no template names;
  * - nothing loaded from another server (scripts, styles, fonts, images, video, frames);
  * - every local link and file exists;
  * - no id is used twice (anchors and aria references must be unique), and every JSON-LD block is
@@ -16,8 +16,6 @@ const FORBIDDEN = [
   [/\btel:/i, 'a tel: link'],
   [/wa\.me/i, 'a WhatsApp link'],
   [new RegExp(`mailto:(?!${EMAIL.replace(/\./g, '\\.')}")`, 'i'), 'a mailto: link to another address'],
-  [/SG Caribbean/i, 'the operator’s name'],
-  [/caribbeansgtransferstours/i, 'the operator’s site'],
   [/Casa Canela/i, 'a template name'],
   [/V[ée]rtice/i, 'a template name'],
 ];

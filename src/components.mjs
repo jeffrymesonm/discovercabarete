@@ -23,14 +23,13 @@ export function bookingSoon(lang) {
 }
 
 /**
- * What closes an excursion: the button to the site that takes its bookings, or the "soon" label.
- * @param {{bookingUrl?: {en: string, es: string}}} excursion - Excursion.
+ * What closes an excursion: the button to the site that takes its bookings.
+ * @param {{booking: {site: string, url: {en: string, es: string}}}} excursion - Excursion.
  * @param {string} lang - Language code.
  * @returns {string} Markup.
  */
-export function bookingAction(excursion, lang) {
-  if (!excursion.bookingUrl) return bookingSoon(lang);
-  return `<a class="btn btn--primary" href="${attr(t(excursion.bookingUrl, lang))}" rel="noopener">${esc(ui('booking.catamaran', lang))}</a>`;
+export function bookingAction({ booking }, lang) {
+  return `<a class="btn btn--primary" href="${attr(t(booking.url, lang))}" rel="noopener">${esc(ui('booking.on', lang).replace('{site}', booking.site))}</a>`;
 }
 
 /**

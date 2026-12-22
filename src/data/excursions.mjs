@@ -2,10 +2,10 @@
  * excursions.mjs — The four excursions of the guide (City Tour, Punta Rusia, horseback riding and
  * private catamarans), with their prices.
  *
- * Source: sgcaribbeantransfertours llms.txt and excursions.html, checked 2026-12-20. That operator
- * is never named or linked on the site (phase 1 decision), so the source is internal.
- * The private catamaran is the exception (the user's decision, 2026-12-22): it is booked on
- * popcatamarantours.com, which has the same boats and prices, and each boat links to its page there.
+ * Source: sgcaribbeantransfertours llms.txt and excursions.html, checked 2026-12-20.
+ * Each excursion links to the site that books it (the user's decision, 2026-12-22): the private
+ * catamaran to popcatamarantours.com, where each boat has its own page, and the other three to
+ * their card on caribbeansgtransferstours.com, which has the same prices.
  * Only catamarans are listed (the user asked for "los catamaranes", not the yachts), and nothing
  * about the boats beyond this table. No deposits or payment methods: those belong to booking.
  * Photo alt texts live in media.mjs, next to the file they describe.
@@ -14,6 +14,21 @@
 const SG = [{ by: 'internal', note: 'sgcaribbeantransfertours llms.txt + excursions.html', checked: '2026-12-20' }];
 
 const POP = 'https://popcatamarantours.com';
+const POP_NAME = 'Pop Catamaran Tours';
+const SG_NAME = 'SG Caribbean';
+
+/**
+ * Where SG Caribbean books an excursion: its card on that site's excursions page.
+ * @param {string} anchor - The card's id there.
+ * @returns {{site: string, url: {en: string, es: string}}}
+ */
+const onSg = (anchor) => ({
+  site: SG_NAME,
+  url: {
+    en: `https://caribbeansgtransferstours.com/excursions.html#${anchor}`,
+    es: `https://caribbeansgtransferstours.com/es/excursions.html#${anchor}`,
+  },
+});
 
 /** A name that is the same in both languages. */
 const same = (name) => ({ en: name, es: name });
@@ -58,6 +73,7 @@ export const EXCURSIONS = [
       { group: GROUP['15-50'], usd: 12 },
     ],
     from: { usd: 12, condition: { en: 'per person, groups of 15+', es: 'por persona, grupos de 15 o más' } },
+    booking: onSg('tour-city'),
     sources: SG,
   },
   {
@@ -81,6 +97,7 @@ export const EXCURSIONS = [
       { group: GROUP['11-50'], usd: 85 },
     ],
     from: { usd: 85, condition: { en: 'per person, groups of 11+', es: 'por persona, grupos de 11 o más' } },
+    booking: onSg('exc1'),
     sources: SG,
   },
   {
@@ -104,6 +121,7 @@ export const EXCURSIONS = [
       { group: GROUP['15-50'], usd: 60 },
     ],
     from: { usd: 60, condition: { en: 'per person, groups of 15+', es: 'por persona, grupos de 15 o más' } },
+    booking: onSg('tour-horse'),
     sources: SG,
   },
   {
@@ -133,7 +151,7 @@ export const EXCURSIONS = [
         url: { en: `${POP}/boats/catamaran-with-jacuzzi/`, es: `${POP}/es/barcos/catamaran-con-jacuzzi/` } },
     ],
     from: { usd: 1000, condition: { en: 'whole boat, up to 15 people', es: 'barco entero, hasta 15 personas' } },
-    bookingUrl: { en: `${POP}/catamaran-cabarete/`, es: `${POP}/es/catamaran-cabarete/` },
+    booking: { site: POP_NAME, url: { en: `${POP}/catamaran-cabarete/`, es: `${POP}/es/catamaran-cabarete/` } },
     sources: SG,
   },
 ];
