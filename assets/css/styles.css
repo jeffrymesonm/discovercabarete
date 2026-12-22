@@ -1447,8 +1447,10 @@ html:not(.js) .menu-toggle {
   list-style: none;
 }
 
+/* Links to a card (#la-casita-de-papi) stop below the fixed bar. */
 .info-card {
   position: relative;
+  scroll-margin-top: 6rem;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;

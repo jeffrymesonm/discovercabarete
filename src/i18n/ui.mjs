@@ -89,7 +89,10 @@ export const UI = {
     'transport.group.public': 'Public transport',
     'transport.group.private': 'Private transport',
     'transport.group.intercity': 'Between provinces',
-    'tips.title': 'Before you go',
+    'tips.group.before': 'Before you fly',
+    'tips.group.money': 'Money, power and phone',
+    'tips.group.health': 'Sun, sea and health',
+    'tips.group.safety': 'Safety',
     'tips.sites': 'Useful websites',
     'faq.title': 'Frequently asked questions',
     'page.checked': 'Facts checked on {date}',
@@ -132,10 +135,10 @@ export const UI = {
     'page.getting-around.h1': 'Getting around Cabarete',
     'page.getting-around.lead': 'In town there are carritos (shared cars), guaguas (minibuses) and motoconchos (motorbike taxis), as well as private taxis. To travel between provinces there are Caribe Tours and Metro buses, and there is transport to Samaná twice a day.',
 
-    'page.tips.title': 'Cabarete travel tips: cash, water, safety and when to go',
-    'page.tips.description': 'Practical tips for visitors to Cabarete: carry pesos in small bills, drink bottled water, use sunscreen, get back safely at night and know when to come.',
+    'page.tips.title': 'Cabarete travel tips: e-ticket, money, safety, when to go',
+    'page.tips.description': 'Tips for visiting Cabarete: the free e-ticket, the closest airport, pesos and tipping, plugs, safe swimming, emergencies and the best months to come.',
     'page.tips.h1': 'Tips for your trip',
-    'page.tips.lead': 'A few practical things to know before you go: carry pesos in small bills, drink bottled water, use sunscreen, and get back at night along the main road or by registered taxi.',
+    'page.tips.lead': 'What to know before you go to Cabarete: fill in the free e-ticket, fly into Puerto Plata if you can, carry pesos in small bills, drink bottled water, and get back at night along the main road or by registered taxi.',
   },
 
   es: {
@@ -219,7 +222,10 @@ export const UI = {
     'transport.group.public': 'Transporte público',
     'transport.group.private': 'Transporte privado',
     'transport.group.intercity': 'Entre provincias',
-    'tips.title': 'Antes de ir',
+    'tips.group.before': 'Antes de volar',
+    'tips.group.money': 'Dinero, luz y teléfono',
+    'tips.group.health': 'Sol, mar y salud',
+    'tips.group.safety': 'Seguridad',
     'tips.sites': 'Páginas útiles',
     'faq.title': 'Preguntas frecuentes',
     'page.checked': 'Datos revisados el {date}',
@@ -262,10 +268,10 @@ export const UI = {
     'page.getting-around.h1': 'Cómo moverse por Cabarete',
     'page.getting-around.lead': 'En el pueblo hay carritos (carros públicos), guaguas (minibuses) y motoconchos (motos taxi), además de taxis privados. Para viajar entre provincias están los autobuses Caribe Tours y Metro, y hay transporte a Samaná dos veces al día.',
 
-    'page.tips.title': 'Consejos para viajar a Cabarete: dinero, agua y cuándo ir',
-    'page.tips.description': 'Consejos para visitar Cabarete: lleva pesos en billetes pequeños, toma agua embotellada, usa protector solar, vuelve seguro de noche y elige cuándo venir.',
+    'page.tips.title': 'Consejos para viajar a Cabarete: e-ticket, dinero y clima',
+    'page.tips.description': 'Consejos para visitar Cabarete: el e-ticket gratis, el aeropuerto más cercano, pesos y propinas, enchufes, el mar, emergencias y los mejores meses.',
     'page.tips.h1': 'Consejos para tu viaje',
-    'page.tips.lead': 'Unas cuantas cosas prácticas antes de ir: lleva pesos en billetes pequeños, toma agua embotellada, usa protector solar y vuelve de noche por la carretera principal o en un taxi registrado.',
+    'page.tips.lead': 'Lo que hay que saber antes de ir a Cabarete: llena el e-ticket gratis, vuela a Puerto Plata si puedes, lleva pesos en billetes pequeños, toma agua embotellada y vuelve de noche por la carretera principal o en un taxi registrado.',
   },
 };
 

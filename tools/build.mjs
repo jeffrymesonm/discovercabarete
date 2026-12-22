@@ -140,7 +140,7 @@ function llmsTxt() {
     '## Getting around', '', `Page: ${page('getting-around')}`, '',
     ...TRANSPORT.map((m) => `- ${t(m.name, lang)}: ${t(m.body, lang)}`), '',
     '## Tips', '', `Page: ${page('tips')}`, '',
-    ...TIPS.map((tip) => `- ${t(tip.title, lang)}: ${t(tip.body, lang)}`), '',
+    ...TIPS.map((tip) => `- ${t(tip.title, lang)}: ${t(tip.body, lang)}${tip.link ? ` ${t(tip.link.label, lang)}: ${tip.link.url}` : ''}`), '',
     '## Frequently asked questions', '',
     ...PAGES.flatMap((p) => faqLines(p.id)),
     '## Optional', '',

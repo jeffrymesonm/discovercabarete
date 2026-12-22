@@ -5,8 +5,24 @@
  * Every page is a folder with an index.html, so URLs stay clean on GitHub Pages ("/eat/").
  */
 
-/** Canonical origin. The single place to change the domain. */
-export const ORIGIN = 'https://discovercabarete.com';
+/**
+ * Address the site is published at, without a final slash. The single place to change it.
+ *
+ * For now it is the GitHub Pages address: discovercabarete.com is not registered yet (2026-12-22;
+ * the user will buy it later), and canonicals that point to a domain that does not exist keep the
+ * site out of search engines. Once the domain is bought and set up in GitHub Pages, put
+ * 'https://discovercabarete.com' here and build again.
+ */
+export const ORIGIN = 'https://jeffrymesonm.github.io/discovercabarete';
+
+/**
+ * Path the site hangs from at an address: "/discovercabarete/" on GitHub Pages, "/" on a domain.
+ * @param {string} [origin] - Address of the site.
+ * @returns {string} Path that starts and ends with "/".
+ */
+export function basePath(origin = ORIGIN) {
+  return new URL(`${origin}/`).pathname;
+}
 
 /** Visible brand name. */
 export const BRAND = 'Discover Cabarete';

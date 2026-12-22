@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { build, BANNER } from '../build.mjs';
-import { PAGES, LANGS, pageFile } from '../../src/site.mjs';
+import { PAGES, LANGS, ORIGIN, basePath, pageFile } from '../../src/site.mjs';
+import { TIPS } from '../../src/data/tips.mjs';
 import { ROOT } from '../lib/image-size.mjs';
 
 let outDir;
@@ -67,6 +68,16 @@ test('tips: no useful-websites block while it is empty', () => {
   assert.doesNotMatch(page('tips', 'en'), /Useful websites/);
 });
 
+test('tips: a heading per group, a card with its anchor per tip, official links', () => {
+  const en = page('tips', 'en');
+  for (const heading of ['Before you fly', 'Money, power and phone', 'Sun, sea and health', 'Safety']) assert.match(en, new RegExp(`<h2[^>]*>${heading}</h2>`), heading);
+  for (const heading of ['Antes de volar', 'Dinero, luz y teléfono', 'Sol, mar y salud', 'Seguridad']) assert.match(page('tips', 'es'), new RegExp(`<h2[^>]*>${heading}</h2>`), heading);
+  assert.equal(count(en, 'class="info-card__title'), TIPS.length);
+  for (const tip of TIPS) assert.ok(en.includes(`<li class="info-card card" id="${tip.id}"`), tip.id);
+  assert.ok(en.includes('href="https://eticket.migracion.gob.do" rel="noopener"'));
+  assert.ok(read('llms.txt').includes('https://eticket.migracion.gob.do'));
+});
+
 test('events link to the official festival site', () => {
   assert.ok(page('events', 'en').includes('href="https://www.masteroftheocean.org/"'));
 });
@@ -74,7 +85,9 @@ test('events link to the official festival site', () => {
 test('404 is not indexed and links home in both languages', () => {
   const html = read('404.html');
   assert.match(html, /<meta name="robots" content="noindex/);
-  assert.ok(html.includes('href="/"') && html.includes('href="/es/"'));
+  assert.ok(html.includes(`<base href="${basePath()}">`), 'links start from the site root at any depth');
+  assert.ok(html.includes('href="./"') && html.includes('href="es/"'));
+  assert.doesNotMatch(html.replace(/<base[^>]*>/, ''), /(href|src)="\//);
 });
 
 test('local scripts and styles carry a content version', () => {
@@ -85,9 +98,9 @@ test('llms.txt and robots.txt', () => {
   const llms = read('llms.txt');
   for (const name of ['Punta Rusia', 'Ojo Club', 'La Casita de Papi', 'Booking is not open yet']) assert.ok(llms.includes(name), name);
   for (const part of ['Facts last checked: 2026-', 'Puerto Plata province', '## Frequently asked questions', '### Can you drink the tap water in Cabarete?',
-    'Page: https://discovercabarete.com/eat/', 'https://discovercabarete.com/es/tips/']) assert.ok(llms.includes(part), part);
+    `Page: ${ORIGIN}/eat/`, `${ORIGIN}/es/tips/`]) assert.ok(llms.includes(part), part);
   const robots = read('robots.txt');
-  assert.match(robots, /Sitemap: https:\/\/discovercabarete\.com\/sitemap\.xml/);
+  assert.ok(robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`));
   for (const bot of ['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended']) assert.match(robots, new RegExp(`User-agent: ${bot}\nAllow: /`), bot);
   assert.doesNotMatch(robots, /Disallow/);
 });

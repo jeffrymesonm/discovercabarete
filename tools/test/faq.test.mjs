@@ -55,3 +55,15 @@ test('excursion answers carry every price of the data', () => {
 test('getting-around answers give no fares yet', () => {
   for (const f of faqsOf('getting-around')) assert.doesNotMatch(`${f.answer.en} ${f.answer.es}`, /\$/, f.id);
 });
+
+test('the questions every visitor asks before flying are answered, each on its page', () => {
+  const pages = { 'e-ticket': 'tips', visa: 'tips', 'is-it-safe': 'tips', 'plug-adapter': 'tips', tipping: 'tips', 'closest-airport': 'getting-around', 'wind-season': 'activities' };
+  for (const [id, pageId] of Object.entries(pages)) assert.equal(FAQS.find((f) => f.id === id)?.page, pageId, id);
+});
+
+test('the safety answer does not play down what the governments it cites say', () => {
+  const f = FAQS.find((x) => x.id === 'is-it-safe');
+  assert.match(f.answer.en, /violent crime/);
+  assert.match(f.answer.es, /delitos violentos/);
+  assert.match(f.answer.en, /911/);
+});

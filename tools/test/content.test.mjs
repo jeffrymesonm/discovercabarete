@@ -5,7 +5,7 @@ import { RANKING, RESTAURANTS } from '../../src/data/restaurants.mjs';
 import { ACTIVITIES } from '../../src/data/activities.mjs';
 import { EVENTS } from '../../src/data/events.mjs';
 import { TRANSPORT, TRANSPORT_NOTE } from '../../src/data/transport.mjs';
-import { TIPS, USEFUL_SITES } from '../../src/data/tips.mjs';
+import { TIPS, TIP_GROUPS, USEFUL_SITES } from '../../src/data/tips.mjs';
 import { VENUES } from '../../src/data/dance.mjs';
 
 const COLLECTIONS = { RESTAURANTS, ACTIVITIES, EVENTS, TRANSPORT, TIPS };
@@ -60,17 +60,37 @@ test('transport: the walkable-town note has its source', () => {
   assert.match(TRANSPORT_NOTE.body.en, /walkable/);
 });
 
-test('tips: four to six, and no useful websites until the user sends them', () => {
-  assert.ok(TIPS.length >= 4 && TIPS.length <= 6);
+test('tips: grouped in page order, and no useful websites until the user sends them', () => {
+  assert.deepEqual(TIP_GROUPS, ['before', 'money', 'health', 'safety']);
+  assert.deepEqual(TIPS.map((tip) => tip.group), [...TIPS].sort((a, b) => TIP_GROUPS.indexOf(a.group) - TIP_GROUPS.indexOf(b.group)).map((tip) => tip.group));
+  for (const group of TIP_GROUPS) assert.ok(TIPS.filter((tip) => tip.group === group).length >= 3, group);
   assert.deepEqual(USEFUL_SITES, []);
+});
+
+test('tips: what every visitor has to know is there', () => {
+  for (const id of ['e-ticket', 'passport', 'airport', 'insurance', 'cash', 'power', 'water', 'sea', 'emergency', 'night']) assert.ok(TIPS.some((tip) => tip.id === id), id);
+});
+
+test('tips: links go to official pages the tip cites', () => {
+  const official = /^https:\/\/([a-z]+\.)*(gob\.do|godominicanrepublic\.com|cdc\.gov)(\/|$)/;
+  for (const tip of TIPS.filter((x) => x.link)) assert.match(tip.link.url, official, tip.id);
+  assert.equal(TIPS.find((tip) => tip.id === 'e-ticket').link.url, 'https://eticket.migracion.gob.do');
+});
+
+test('tips: the seasons are those of the north coast, where winter is the rainy time', () => {
+  const season = TIPS.find((tip) => tip.id === 'season');
+  assert.match(season.body.en, /June to September are the driest/);
+  assert.match(season.body.es, /De junio a septiembre son los meses más secos/);
+  assert.doesNotMatch(JSON.stringify(TIPS), /December to April is the driest/);
 });
 
 test('no prices in activities, transport or tips', () => {
   assert.doesNotMatch(JSON.stringify({ ACTIVITIES, TRANSPORT, TIPS }), /US\$|RD\$|DOP|€|\$\s?\d/);
 });
 
-test('no phone numbers anywhere in the guide data', () => {
-  assert.doesNotMatch(JSON.stringify({ ...COLLECTIONS, VENUES }), /\b(809|829|849|911)\b|\+1/);
+test('no phone numbers in the guide data, except 911 in the emergency tip', () => {
+  assert.doesNotMatch(JSON.stringify({ ...COLLECTIONS, VENUES }), /\b(809|829|849)\b|\+1/);
+  assert.doesNotMatch(JSON.stringify({ ...COLLECTIONS, VENUES, TIPS: TIPS.filter((tip) => tip.id !== 'emergency') }), /\b911\b/);
 });
 
 test('venues: only what the readable sources say (no karaoke claims left unverified)', () => {

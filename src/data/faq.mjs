@@ -234,6 +234,13 @@ export const FAQS = [
     answer: activity('whale-watching').body,
     sources: sourcesOf(activity('whale-watching')),
   },
+  {
+    id: 'wind-season',
+    page: 'activities',
+    question: { en: 'What is the best time of year to kitesurf or surf in Cabarete?', es: '¿Cuál es la mejor época para hacer kitesurf o surf en Cabarete?' },
+    answer: tip('wind').body,
+    sources: sourcesOf(tip('wind')),
+  },
 
   ...EXCURSIONS.map((e) => ({
     id: `price-${e.id}`,
@@ -255,6 +262,13 @@ export const FAQS = [
     sources: sourcesOf(moto),
   },
 
+  {
+    id: 'closest-airport',
+    page: 'getting-around',
+    question: { en: 'What is the closest airport to Cabarete?', es: '¿Cuál es el aeropuerto más cercano a Cabarete?' },
+    answer: tip('airport').body,
+    sources: sourcesOf(tip('airport')),
+  },
   {
     id: 'how-to-get-around',
     page: 'getting-around',
@@ -298,6 +312,31 @@ export const FAQS = [
   },
 
   {
+    id: 'e-ticket',
+    page: 'tips',
+    question: { en: 'Do I need an e-ticket to enter the Dominican Republic?', es: '¿Necesito el e-ticket para entrar a República Dominicana?' },
+    answer: both((lang) => `${lang === 'en' ? 'Yes, if you fly.' : 'Sí, si llegas en avión.'} ${tip('e-ticket').body[lang]}`),
+    sources: sourcesOf(tip('e-ticket')),
+  },
+  {
+    id: 'visa',
+    page: 'tips',
+    question: { en: 'Do I need a visa to visit Cabarete?', es: '¿Necesito visa para visitar Cabarete?' },
+    answer: both((lang) => `${lang === 'en' ? 'Most visitors don’t.' : 'La mayoría de los visitantes no.'} ${tip('passport').body[lang]}`),
+    sources: sourcesOf(tip('passport')),
+  },
+  {
+    id: 'is-it-safe',
+    page: 'tips',
+    question: { en: 'Is Cabarete safe for tourists?', es: '¿Es seguro Cabarete para los turistas?' },
+    // The governments write about the whole country, not Cabarete: the answer says so.
+    answer: {
+      en: 'Take precautions. For the Dominican Republic as a whole, the British and Canadian governments warn that theft such as bag-snatching and pickpocketing is common and that there is violent crime too. Don’t leave your things alone on the sand, keep your passport in the hotel safe, and at night walk along the main road in a group or take a registered taxi. In an emergency, dial 911.',
+      es: 'Toma precauciones. Para toda la República Dominicana, los gobiernos británico y canadiense avisan de que son comunes los robos, como tirones de bolso y carteristas, y de que también hay delitos violentos. No dejes tus cosas solas en la arena, guarda el pasaporte en la caja fuerte del hotel y, de noche, camina en grupo por la carretera principal o toma un taxi registrado. En una emergencia, marca el 911.',
+    },
+    sources: sourcesOf(tip('belongings'), tip('night'), tip('emergency')),
+  },
+  {
     id: 'tap-water',
     page: 'tips',
     question: { en: 'Can you drink the tap water in Cabarete?', es: '¿Se puede tomar el agua del grifo en Cabarete?' },
@@ -313,6 +352,20 @@ export const FAQS = [
     question: { en: 'Do I need cash in Cabarete?', es: '¿Necesito efectivo en Cabarete?' },
     answer: both((lang) => `${lang === 'en' ? 'Yes' : 'Sí'}: ${lowerFirst(tip('cash').title[lang])}. ${tip('cash').body[lang]}`),
     sources: sourcesOf(tip('cash')),
+  },
+  {
+    id: 'tipping',
+    page: 'tips',
+    question: { en: 'How much do you tip in Cabarete?', es: '¿Cuánta propina se deja en Cabarete?' },
+    answer: tip('tipping').body,
+    sources: sourcesOf(tip('tipping')),
+  },
+  {
+    id: 'plug-adapter',
+    page: 'tips',
+    question: { en: 'Do I need a plug adapter in Cabarete?', es: '¿Necesito un adaptador de enchufe en Cabarete?' },
+    answer: both((lang) => `${lang === 'en' ? 'Only if you come from a country with other plugs, such as those of Europe.' : 'Solo si vienes de un país con otros enchufes, como los de Europa.'} ${tip('power').body[lang]}`),
+    sources: sourcesOf(tip('power')),
   },
   {
     id: 'best-time',

@@ -1,9 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PAGES, LANGS, ORIGIN, BRAND, pagePath, pageFile, rootPrefix, relativeHref } from '../../src/site.mjs';
+import { PAGES, LANGS, ORIGIN, BRAND, basePath, pagePath, pageFile, rootPrefix, relativeHref } from '../../src/site.mjs';
 
 test('site constants', () => {
-  assert.equal(ORIGIN, 'https://discovercabarete.com');
+  assert.ok(['https://jeffrymesonm.github.io/discovercabarete', 'https://discovercabarete.com'].includes(ORIGIN));
+  assert.equal(basePath('https://jeffrymesonm.github.io/discovercabarete'), '/discovercabarete/');
+  assert.equal(basePath('https://discovercabarete.com'), '/');
   assert.equal(BRAND, 'Discover Cabarete');
   assert.deepEqual(LANGS, ['en', 'es']);
   assert.deepEqual(PAGES.map((p) => p.id), ['home', 'eat', 'dance', 'activities', 'excursions', 'events', 'getting-around', 'tips']);
