@@ -41,10 +41,11 @@ const SRC = {
   palmsBright: cc0('https://stocksnap.io/photo/tropical-beach-4ASM8GQGNN', 'Matt Moloney'),
   sunsetPalm: cc0('https://stocksnap.io/photo/tropical-beach-6M6QUT9CQS', 'Joe deSousa'),
   wideBeach: cc0('https://stocksnap.io/photo/tropical-beach-FRAT9SBXGY', 'Joe deSousa'),
-  // Blog: the first three show Cabarete
+  // Blog and services: the first four show Cabarete
   cabareteBeach: cc('BY', '3.0', 'https://commons.wikimedia.org/wiki/File:Cabarete_beach_-_panoramio.jpg', 'Maris Teteris'),
   cabaretePalms: cc('BY', '2.0', 'https://commons.wikimedia.org/wiki/File:Cabarete,_Dominican_Republic_(8644953576).jpg', 'Alex Proimos'),
   kiteBeach: cc('BY-SA', '2.5', 'https://commons.wikimedia.org/wiki/File:Kitebeach_at_cabarete_2.JPG', 'aroom'),
+  cabareteHut: cc('BY', '3.0', 'https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%BC%D0%B8%D0%BD%D0%B8%D0%BA%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0_-_panoramio_(4).jpg', 'Андрей Бобровский'),
   cayoLevantado: cc('BY', '2.0', 'https://commons.wikimedia.org/wiki/File:Cayo_Levantado,_Samana,_Dominican_Republic.jpg', 'viajor'),
   guagua: cc('BY', '2.0', 'https://www.flickr.com/photos/73416633@N00/340035427', 'colros'),
 };
@@ -106,6 +107,7 @@ export const MEDIA = [
   { file: 'assets/img/pages/activities.webp', credit: SRC.kitesFromBeach, shows: { en: 'Kitesurfers on the water, seen from the beach', es: 'Kitesurfistas en el agua, vistos desde la playa' } },
   { file: 'assets/img/pages/events.webp', credit: SRC.kitesOverWaves, shows: SHOWS.kitesOverWaves },
   { file: 'assets/img/pages/getting-around.webp', credit: SRC.romanaStreet, shows: SHOWS.romanaStreet, place: PLACE.laRomana },
+  { file: 'assets/img/pages/services.webp', credit: SRC.cabareteHut, shows: { en: 'A hut with a palm-leaf roof on the sand of Cabarete beach', es: 'Una caseta con techo de palma sobre la arena de la playa de Cabarete' } },
   { file: 'assets/img/pages/tips.webp', credit: SRC.sunsetPalm, shows: { en: 'Sunset over the sea behind a palm tree', es: 'Atardecer sobre el mar detrás de una palmera' } },
   { file: 'assets/img/pages/blog.webp', credit: SRC.cabareteBeach, shows: { en: 'Cabarete Beach under a cloudy sky: the sea shining, a few walkers on the sand and palm trees behind', es: 'La playa de Cabarete bajo un cielo nublado: el mar brillante, algunos caminantes en la arena y palmeras detrás' } },
 

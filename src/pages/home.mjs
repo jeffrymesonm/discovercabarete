@@ -211,17 +211,17 @@ export function render(lang) {
         <h2 class="section__title display" id="plan-title" data-words>${esc(ui('home.planTitle', lang))}</h2>
       </div>
       <div class="container">
-        <ul class="highlight-grid highlight-grid--three">
-          ${['getting-around', 'tips'].map((id, i) => `<li data-reveal style="--delay: ${i * 80}ms">
+        <ul class="highlight-grid highlight-grid--plan">
+          ${['getting-around', 'services', 'tips'].map((id, i) => `<li data-reveal style="--delay: ${i * 80}ms">
             <a class="guide-item__card card" href="${to(lang, id)}">
               ${img({ file: `assets/img/pages/${id}.webp`, lang, prefix, className: 'guide-item__img', decorative: true })}
               <span class="guide-item__body">
                 <span class="guide-item__title display">${esc(ui(`page.${id}.h1`, lang))}</span>
-                <span class="guide-item__text">${esc(ui(`page.${id}.lead`, lang))}</span>
+                <span class="guide-item__text">${esc(ui(`page.${id}.lead`, lang))}</span>${photoNote(`assets/img/pages/${id}.webp`, lang, 'span')}
               </span>
             </a>
           </li>`).join('\n          ')}
-          <li data-reveal style="--delay: 160ms">
+          <li data-reveal style="--delay: 240ms">
             <a class="guide-item__card card" href="${attr(t(SISTER.url, lang))}" rel="noopener">
               ${img({ file: 'assets/img/sister.webp', lang, prefix, className: 'guide-item__img', decorative: true })}
               <span class="guide-item__body">

@@ -6,11 +6,17 @@
  * read that day (Restaurant Guru's Cabarete ranking, Dominican Republic Revealed's 2026 list and
  * Wandering & Tasting's 2026 list), ties broken by Restaurant Guru votes. Ojo Club is left out
  * here because it is already the Tuesday dance venue. Each line says only what the guides say.
+ *
+ * `map` is the Google Maps search of the place (src/maps.mjs), opened on 2026-12-22. `town` is where
+ * it is when that is not Cabarete: Casa Tuvà moved in December 2026 to Playa Chiquita, Sosúa (its
+ * own post of December 1 and its customers' reviews on Google Maps).
  */
 
 const RG = { url: 'https://restaurantguru.com/Cabarete', checked: '2026-12-20' };
 const DRR = { url: 'https://drrevealed.com/blog/food-drink/best-restaurants-in-cabarete-2026-top-places-to-eat-drink', checked: '2026-12-20' };
 const WT = { url: 'https://wanderingandtasting.com/the-9-best-restaurants-in-cabarete/', checked: '2026-12-20' };
+
+const TUVA_MAP = { url: 'https://www.google.com/maps/search/?api=1&query=Restaurant%20Tuv%C3%A1%20Sos%C3%BAa', checked: '2026-12-22' };
 
 export const RANKING = {
   kind: 'guides',
@@ -26,6 +32,7 @@ export const RESTAURANTS = [
   {
     id: 'la-casita-de-papi',
     name: 'La Casita de Papi',
+    map: 'La Casita de Papi Cabarete',
     cuisine: { en: 'Seafood', es: 'Pescados y mariscos' },
     why: {
       en: 'One of Cabarete’s best-known beachfront restaurants. Its signature dish is Shrimp a la Papi, in a creamy curry sauce.',
@@ -36,6 +43,7 @@ export const RESTAURANTS = [
   {
     id: 'vagamundo',
     name: 'Vagamundo Coffee & Waffles',
+    map: 'Vagamundo Coffee & Waffles Cabarete',
     cuisine: { en: 'Breakfast and coffee', es: 'Desayunos y café' },
     why: {
       en: 'On the main street in central Cabarete, known for its creative waffles and its coffee from Dominican mountain farms.',
@@ -46,6 +54,7 @@ export const RESTAURANTS = [
   {
     id: 'gorditos',
     name: 'Gordito’s Fresh Mex',
+    map: 'Gordito’s Fresh Mex Cabarete',
     cuisine: { en: 'Mexican', es: 'Mexicana' },
     why: {
       en: 'On the main road in central Cabarete: fish tacos made with mahi caught that morning, and slow-braised carnitas.',
@@ -56,16 +65,19 @@ export const RESTAURANTS = [
   {
     id: 'casa-tuva',
     name: 'Casa Tuvà',
+    map: 'Restaurant Tuvá Sosúa',
+    town: 'Sosúa',
     cuisine: { en: 'Italian and Mediterranean', es: 'Italiana y mediterránea' },
     why: {
-      en: 'Mediterranean-inspired cooking with fresh local ingredients, a choice for a romantic dinner or a special night out.',
-      es: 'Cocina de inspiración mediterránea con ingredientes locales frescos, para una cena romántica o una noche especial.',
+      en: 'Mediterranean-inspired cooking with fresh local ingredients, a choice for a romantic dinner or a special night out. In December 2026 it moved to Playa Chiquita, in Sosúa.',
+      es: 'Cocina de inspiración mediterránea con ingredientes locales frescos, para una cena romántica o una noche especial. En diciembre de 2026 se mudó a Playa Chiquita, en Sosúa.',
     },
-    sources: [RG, WT],
+    sources: [RG, WT, TUVA_MAP],
   },
   {
     id: 'pomodoro',
     name: 'Pomodoro',
+    map: 'Pomodoro Cabarete',
     cuisine: { en: 'Pizza', es: 'Pizza' },
     why: {
       en: 'Wood-fired Neapolitan pizza on the beach in central Cabarete.',

@@ -21,6 +21,8 @@ const CANADA = { url: 'https://travel.gc.ca/destinations/dominican-republic', ch
 const CDC = { url: 'https://wwwnc.cdc.gov/travel/destinations/traveler/none/dominican-republic', checked: '2026-12-22' };
 /** Monthly rainfall of Puerto Plata, 1991-2020: June to September 55-90 mm, November 260 mm. */
 const CLIMATE = { url: 'https://www.climatestotravel.com/climate/dominican-republic', checked: '2026-12-22' };
+/** The tourist police itself: it took back the name POLITUR in May 2021 (Police Law 590-16). */
+const POLITUR = { url: 'https://politur.gob.do/', checked: '2026-12-22' };
 /** The regional 911 center, which names Cabarete among the towns it covers. */
 const PRESIDENCY_911 = { url: 'https://presidencia.gob.do/noticias/presidente-abinader-inaugura-centro-de-operaciones-tecnologicas-del-sistema-9-1-1', checked: '2026-12-22' };
 
@@ -189,10 +191,10 @@ export const TIPS = [
     group: 'safety',
     title: { en: 'In an emergency, dial 911', es: 'En una emergencia, marca el 911' },
     body: {
-      en: 'It is the number for the police, an ambulance or the fire department, and it covers Cabarete. The tourist police, CESTUR, assist visitors and help them file a report.',
-      es: 'Es el número de la policía, la ambulancia y los bomberos, y cubre Cabarete. La policía de turismo, CESTUR, atiende a los visitantes y les ayuda a poner una denuncia.',
+      en: 'It is the number for the police, an ambulance or the fire department, and it covers Cabarete. The tourist police, POLITUR, assist visitors and help them file a report.',
+      es: 'Es el número de la policía, la ambulancia y los bomberos, y cubre Cabarete. La policía de turismo, POLITUR, atiende a los visitantes y les ayuda a poner una denuncia.',
     },
-    sources: [GODR_TIPS, PRESIDENCY_911, CANADA],
+    sources: [GODR_TIPS, PRESIDENCY_911, CANADA, POLITUR],
   },
   {
     id: 'night',

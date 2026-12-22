@@ -60,7 +60,7 @@ test('the opening exists only on the home page, and only JavaScript starts it', 
     assert.match(h, /assets\/js\/intro-gate\.js\?v=/);
     assert.match(h, /assets\/css\/kite\.css\?v=/);
   }
-  for (const id of ['eat', 'dance', 'activities', 'excursions', 'events', 'getting-around', 'tips']) {
+  for (const id of ['eat', 'dance', 'activities', 'excursions', 'events', 'getting-around', 'services', 'tips']) {
     for (const l of LANGS) assert.doesNotMatch(page(id, l), /preloader\.js|intro-gate\.js|data-preloader/, `${id}/${l}`);
   }
 });

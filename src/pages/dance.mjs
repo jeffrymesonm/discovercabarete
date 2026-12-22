@@ -4,7 +4,7 @@
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
 import { venueListNode } from '../../tools/lib/schema.mjs';
-import { pageHero, nextLinks, dayList, faqSection, postsSection } from '../components.mjs';
+import { pageHero, nextLinks, dayList, faqSection, postsSection, mapAction } from '../components.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
 import { VENUES, NIGHTS, DAY_NAMES } from '../data/dance.mjs';
@@ -25,6 +25,7 @@ export function render(lang) {
           <h3 class="info-card__title display">${esc(v.name)}</h3>
           <p class="info-card__meta">${esc(when)}</p>
           <p class="info-card__text">${esc(t(v.description, lang))}</p>
+          ${mapAction({ query: v.map, name: v.name }, lang)}
         </article>`;
   }).join('\n        ');
   const main = `<main id="main" data-menu-inert>

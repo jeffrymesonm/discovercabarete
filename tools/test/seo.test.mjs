@@ -19,10 +19,10 @@ test('canonical and reciprocal hreflang alternates', () => {
   assert.ok(tags.includes('<meta property="og:locale" content="es_ES">'));
 });
 
-test('sitemap lists the 30 pages, each with the day its facts were checked', () => {
+test('sitemap lists the 32 pages, each with the day its facts were checked', () => {
   const xml = sitemapXml();
-  assert.equal((xml.match(/<loc>/g) || []).length, 30);
-  assert.equal((xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, 30);
+  assert.equal((xml.match(/<loc>/g) || []).length, 32);
+  assert.equal((xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, 32);
   assert.ok(xml.includes(`<loc>${ORIGIN}/getting-around/</loc>\n    <lastmod>${checkedOn('getting-around')}</lastmod>`));
 });
 

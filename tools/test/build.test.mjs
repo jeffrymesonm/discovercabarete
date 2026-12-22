@@ -23,8 +23,8 @@ before(() => {
   ({ files } = build({ root: ROOT, outDir }));
 });
 
-test('writes the 30 pages and the site files', () => {
-  assert.equal(files.filter((f) => f.endsWith('index.html')).length, 30);
+test('writes the 32 pages and the site files', () => {
+  assert.equal(files.filter((f) => f.endsWith('index.html')).length, 32);
   for (const p of SITE_PAGES) for (const l of LANGS) assert.ok(files.includes(pageFile(p.id, l)), pageFile(p.id, l));
   for (const f of ['404.html', 'sitemap.xml', 'robots.txt', 'llms.txt', 'feed.xml', 'es/feed.xml']) assert.ok(files.includes(f), f);
 });
@@ -127,8 +127,8 @@ test('events link to the official festival site', () => {
 
 test('the home page and llms.txt lead to the sister guide of Sosúa', () => {
   for (const lang of LANGS) {
-    const card = page('home', lang).match(/<ul class="highlight-grid highlight-grid--three">[\s\S]*?<\/ul>/)[0];
-    assert.equal(count(card, 'class="guide-item__card card"'), 3, lang);
+    const card = page('home', lang).match(/<ul class="highlight-grid highlight-grid--plan">[\s\S]*?<\/ul>/)[0];
+    assert.equal(count(card, 'class="guide-item__card card"'), 4, lang);
     assert.ok(card.includes(`<a class="guide-item__card card" href="${SISTER.url[lang]}" rel="noopener">`), lang);
   }
   assert.ok(read('llms.txt').includes('Discover Sosúa, https://discoversosua.com/'));
@@ -149,7 +149,7 @@ test('local scripts and styles carry a content version', () => {
 test('llms.txt and robots.txt', () => {
   const llms = read('llms.txt');
   for (const name of ['Punta Rusia', 'Ojo Club', 'La Casita de Papi', 'Booking is open for the four excursions', 'Book on SG Caribbean: https://caribbeansgtransferstours.com/excursions.html#tour-city', 'Book on Pop Catamaran Tours: https://popcatamarantours.com/catamaran-cabarete/']) assert.ok(llms.includes(name), name);
-  for (const part of ['Facts last checked: 2026-', 'Puerto Plata province', '## Frequently asked questions', '### Can you drink the tap water in Cabarete?',
+  for (const part of ['Facts last checked: 2026-', 'Puerto Plata province', '## Frequently asked questions', '### Can you drink the tap water in Cabarete?', '## Health and services', 'Centro Médico Bournigal',
     `Page: ${ORIGIN}/eat/`, `${ORIGIN}/es/tips/`, `Contact: ${EMAIL}`]) assert.ok(llms.includes(part), part);
   const robots = read('robots.txt');
   assert.ok(robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`));

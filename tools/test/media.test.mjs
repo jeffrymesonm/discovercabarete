@@ -57,6 +57,6 @@ test('self-hosted fonts are present', () => {
   for (const f of ['assets/fonts/shantell-sans.woff2', 'assets/fonts/inter.woff2', 'assets/fonts/OFL.txt']) assert.ok(fs.existsSync(path.join(root, f)), f);
 });
 
-test('photos that need a credit are used only in the blog, where the note prints it', () => {
-  for (const m of MEDIA.filter((x) => x.credit.licenseUrl)) assert.match(m.file, /^assets\/img\/(blog\/|pages\/blog\.webp$)/, m.file);
+test('photos that need a credit are used only where the note prints it: the blog and the services page', () => {
+  for (const m of MEDIA.filter((x) => x.credit.licenseUrl)) assert.match(m.file, /^assets\/img\/(blog\/|pages\/(blog|services)\.webp$)/, m.file);
 });

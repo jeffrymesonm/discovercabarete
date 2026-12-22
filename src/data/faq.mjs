@@ -19,6 +19,7 @@ import { EVENTS } from './events.mjs';
 import { TRANSPORT, TRANSPORT_NOTE } from './transport.mjs';
 import { LINES } from './routes.mjs';
 import { BUSES } from './buses.mjs';
+import { SERVICES } from './services.mjs';
 import { TIPS } from './tips.mjs';
 import { POSTS, postPageId } from './blog/index.mjs';
 
@@ -105,6 +106,7 @@ const restaurant = (id) => find(RESTAURANTS, id);
 const activity = (id) => find(ACTIVITIES, id);
 const excursion = (id) => find(EXCURSIONS, id);
 const transport = (id) => find(TRANSPORT, id);
+const service = (id) => find(SERVICES, id);
 const tip = (id) => find(TIPS, id);
 const novus = VENUE_NIGHTS.find((v) => v.venue.id === 'novus-beach');
 const moto = find(EVENTS, 'master-of-the-ocean');
@@ -382,6 +384,32 @@ export const FAQS = [
       ? `By bus between provinces, with ${transport('caribe-tours').name.en} or ${transport('metro').name.en}. ${transport('samana').body.en.replace(/^There is/, 'There is also')}`
       : `En autobús entre provincias, con ${transport('caribe-tours').name.es} o ${transport('metro').name.es}. ${transport('samana').body.es.replace(/^Hay/, 'También hay')}`)),
     sources: sourcesOf(transport('caribe-tours'), transport('metro'), transport('samana')),
+  },
+
+  {
+    id: 'nearest-hospital',
+    page: 'services',
+    question: { en: 'Where is the nearest hospital to Cabarete?', es: '¿Dónde está el hospital más cercano a Cabarete?' },
+    answer: both((lang) => (lang === 'en'
+      ? `The closest private hospital is ${service('centro-medico-cabarete').name.en}, on the main road just before Sosúa. Google Maps lists it as open 24 hours. In Puerto Plata, ${service('bournigal').name.en} has an emergency room open 24 hours. In an emergency, dial 911.`
+      : `El hospital privado más cercano es el ${service('centro-medico-cabarete').name.es}, en la carretera principal, justo antes de Sosúa. Google Maps indica que abre las 24 horas. En Puerto Plata, el ${service('bournigal').name.es} tiene emergencias las 24 horas. En una emergencia, marca el 911.`)),
+    sources: sourcesOf(service('centro-medico-cabarete'), service('bournigal'), service('call-911')),
+  },
+  {
+    id: 'pharmacy',
+    page: 'services',
+    question: { en: 'Is there a pharmacy in Cabarete?', es: '¿Hay farmacia en Cabarete?' },
+    answer: both((lang) => (lang === 'en'
+      ? `Yes, several. ${service('farmacia-wecare').name.en} is in the center, in the Ocean One plaza, and ${service('farmacia-gbc').name.en} is on the main road, a little east of Janet’s Supermarket.`
+      : `Sí, varias. ${service('farmacia-wecare').name.es} está en el centro, en la plaza Ocean One, y ${service('farmacia-gbc').name.es} está en la carretera principal, un poco al este del supermercado Janet’s.`)),
+    sources: sourcesOf(service('farmacia-wecare'), service('farmacia-gbc')),
+  },
+  {
+    id: 'banks-and-atms',
+    page: 'services',
+    question: { en: 'Are there banks and ATMs in Cabarete?', es: '¿Hay bancos y cajeros en Cabarete?' },
+    answer: both((lang) => `${lang === 'en' ? 'Yes.' : 'Sí.'} ${service('banks').text[lang]}`),
+    sources: sourcesOf(service('banks')),
   },
 
   {

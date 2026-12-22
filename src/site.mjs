@@ -54,7 +54,7 @@ export const DEFAULT_LANG = 'en';
 export const LOCALES = { en: 'en_US', es: 'es_ES' };
 
 /**
- * @typedef {'home'|'eat'|'dance'|'activities'|'excursions'|'events'|'getting-around'|'tips'|'blog'} PageId
+ * @typedef {'home'|'eat'|'dance'|'activities'|'excursions'|'events'|'getting-around'|'services'|'tips'|'blog'} PageId
  * @typedef {{id: PageId, slug: string | {en: string, es: string}}} PageDef
  */
 
@@ -67,6 +67,7 @@ export const PAGES = [
   { id: 'excursions', slug: 'excursions' },
   { id: 'events', slug: 'events' },
   { id: 'getting-around', slug: 'getting-around' },
+  { id: 'services', slug: 'health-and-services' },
   { id: 'tips', slug: 'tips' },
   { id: 'blog', slug: 'blog' },
 ];

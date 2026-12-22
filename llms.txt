@@ -20,6 +20,7 @@ Facts last checked: 2026-12-22
 - [Excursions](https://discovercabarete.com/excursions/): Four excursions from Cabarete with prices: Puerto Plata City Tour, Punta Rusia and Cayo Arena, horseback riding on the beach and a private catamaran from Sosúa.
 - [Events](https://discovercabarete.com/events/): What happens in Cabarete: dance nights every week from Tuesday to Friday, and Master of the Ocean, the water-sports festival.
 - [Getting around](https://discovercabarete.com/getting-around/): Guaguas and carritos from Cabarete with their routes and fares, motoconchos, taxis, Caribe Tours times from Sosúa and transport to Samaná.
+- [Services](https://discovercabarete.com/health-and-services/): Where to find a hospital, doctor, pharmacy, bank, ATM, supermarket or laundry in Cabarete, with their maps, and who to call in an emergency.
 - [Tips](https://discovercabarete.com/tips/): Tips for visiting Cabarete: the free e-ticket, the closest airport, pesos and tipping, plugs, safe swimming, emergencies and the best months to come.
 - [Blog](https://discovercabarete.com/blog/): Articles about Cabarete: its history, how kitesurfing arrived, the caves of El Choco, merengue and bachata, public transport and the way to Samaná.
 
@@ -30,7 +31,7 @@ Page: https://discovercabarete.com/eat/
 - La Casita de Papi (Seafood): One of Cabarete’s best-known beachfront restaurants. Its signature dish is Shrimp a la Papi, in a creamy curry sauce.
 - Vagamundo Coffee & Waffles (Breakfast and coffee): On the main street in central Cabarete, known for its creative waffles and its coffee from Dominican mountain farms.
 - Gordito’s Fresh Mex (Mexican): On the main road in central Cabarete: fish tacos made with mahi caught that morning, and slow-braised carnitas.
-- Casa Tuvà (Italian and Mediterranean): Mediterranean-inspired cooking with fresh local ingredients, a choice for a romantic dinner or a special night out.
+- Casa Tuvà (Italian and Mediterranean): Mediterranean-inspired cooking with fresh local ingredients, a choice for a romantic dinner or a special night out. In December 2026 it moved to Playa Chiquita, in Sosúa.
 - Pomodoro (Pizza): Wood-fired Neapolitan pizza on the beach in central Cabarete.
 
 Based on Restaurant Guru and local food guides, December 2026.
@@ -101,6 +102,25 @@ There is no need to book. Be at the terminal 15 minutes before the bus you want,
 - La Vega: RD$400, 28 departures a day, from 4:50 AM to 6:20 PM
 - Puerto Plata: RD$50, 28 departures a day, from 4:50 AM to 6:20 PM
 
+## Health and services
+
+Page: https://discovercabarete.com/health-and-services/
+
+- Dial 911: For the police, an ambulance or the fire department. The service covers Cabarete.
+- Centro Médico Cabarete: The closest private hospital. Despite its name it is not in town: it is on the main road, just before Sosúa. Google Maps lists it as open 24 hours. Map: https://www.google.com/maps/search/?api=1&query=Centro%20M%C3%A9dico%20Cabarete
+- Centro Médico Bournigal: A large private clinic in Puerto Plata, with an emergency room open 24 hours. Its website says that it takes most international and travel insurance and helps patients in Spanish, English, German and French. Map: https://www.google.com/maps/search/?api=1&query=Centro%20M%C3%A9dico%20Bournigal%20Puerto%20Plata
+- Tourist police: The tourist police (POLITUR, called CESTUR until 2021) assist visitors and help them file a report. This office is in Sosúa, a short way from Centro Médico Cabarete. Map: https://www.google.com/maps/search/?api=1&query=CESTUR%20Cabarete
+- Cemedin: A doctor’s office on the main street, across from Banco Popular, in the Royal Residence building. Visitors say in their Google reviews that the doctor speaks English. Map: https://www.google.com/maps/search/?api=1&query=Cemedin%20Cabarete
+- Dentists: There are several in town, most of them on the main street. Compare their hours and reviews on the map, and call before you go. Map: https://www.google.com/maps/search/?api=1&query=dentist%20Cabarete
+- Farmacia Wecare: A pharmacy in the center, in the Ocean One plaza. A local hotel recommends it because it is well stocked and its staff are helpful. Map: https://www.google.com/maps/search/?api=1&query=Farmacia%20Wecare%20Cabarete
+- Farmacia GBC: A pharmacy on the main road, a little east of Janet’s Supermarket, on the way to Río San Juan. Map: https://www.google.com/maps/search/?api=1&query=Farmacia%20GBC%20Cabarete
+- Janet’s Supermarket: The main supermarket in town, with groceries, toiletries and imported brands. On Sundays it closes early, around 1 PM. Map: https://www.google.com/maps/search/?api=1&query=Janet%E2%80%99s%20Supermarket%20Cabarete
+- Supermercado La Rosa: Smaller, at the other end of town, across the road from Vagamundo. It is open in the evening too, Sundays included. Map: https://www.google.com/maps/search/?api=1&query=Supermercado%20La%20Rosa%20Cabarete
+- Sirena Market: A large supermarket in Sosúa, for a big shop. Google Maps lists it as open 24 hours. Map: https://www.google.com/maps/search/?api=1&query=Sirena%20Market%20Sos%C3%BAa
+- Banks and ATMs: Banco Popular, Banreservas, BHD, Banco Santa Cruz and Scotiabank have branches along the main street. Most ATMs charge a fee for each withdrawal, and your own bank may add another. Map: https://www.google.com/maps/search/?api=1&query=bank%20Cabarete
+- Changing dollars or euros: Do it in town, at a bank or an exchange office, rather than at the airport, where it is expensive. Banks ask for your passport. Map: https://www.google.com/maps/search/?api=1&query=currency%20exchange%20Cabarete
+- Laundry: There are a few in town, such as Laundry Tejada, Splish Splash and Lavandería Janko. Go early: some close around 6 PM. Map: https://www.google.com/maps/search/?api=1&query=laundry%20Cabarete
+
 ## Tips
 
 Page: https://discovercabarete.com/tips/
@@ -120,7 +140,7 @@ Page: https://discovercabarete.com/tips/
 - Sunscreen and repellent: Use high-SPF sunscreen and insect repellent every day.
 - Swim with care: Many Dominican beaches have few or no lifeguards. Ask locals where it is safe to swim, stay in the swimming areas and respect the warning flags.
 - Vaccines and mosquitoes: Before you travel, ask your doctor whether your routine vaccines are up to date. Mosquitoes can carry dengue, so avoid their bites. For Puerto Plata province the CDC, the US health agency, does not recommend malaria medicine. CDC advice for travelers: https://wwwnc.cdc.gov/travel/destinations/traveler/none/dominican-republic
-- In an emergency, dial 911: It is the number for the police, an ambulance or the fire department, and it covers Cabarete. The tourist police, CESTUR, assist visitors and help them file a report.
+- In an emergency, dial 911: It is the number for the police, an ambulance or the fire department, and it covers Cabarete. The tourist police, POLITUR, assist visitors and help them file a report.
 - Getting back at night: The beach is unlit at night. Walk back along the main road and in a group, or take a registered taxi.
 - Keep an eye on your things: Don’t leave your belongings alone on the sand. Keep your passport and valuables in the hotel safe, and carry a copy of the passport.
 - On a motorbike, ask for a helmet: The country has a high death rate from motorbike and scooter accidents, and motoconchos rarely carry a helmet for you. Ask for one, and if there is none, take a taxi.
@@ -160,7 +180,7 @@ At Vagamundo Coffee & Waffles, on the main street in central Cabarete, known for
 
 ### Where can I go for a romantic dinner in Cabarete?
 
-Casa Tuvà: Mediterranean-inspired cooking with fresh local ingredients, a choice for a romantic dinner or a special night out.
+Casa Tuvà: Mediterranean-inspired cooking with fresh local ingredients, a choice for a romantic dinner or a special night out. In December 2026 it moved to Playa Chiquita, in Sosúa.
 
 ### Where can I go dancing in Cabarete?
 
@@ -245,6 +265,18 @@ Rarely. Agree on the fare before you get in, and pay in cash, in pesos or dollar
 ### How do I travel from Cabarete to other parts of the country?
 
 By bus between provinces, with Caribe Tours or Metro. There is also transport to Samaná twice a day.
+
+### Where is the nearest hospital to Cabarete?
+
+The closest private hospital is Centro Médico Cabarete, on the main road just before Sosúa. Google Maps lists it as open 24 hours. In Puerto Plata, Centro Médico Bournigal has an emergency room open 24 hours. In an emergency, dial 911.
+
+### Is there a pharmacy in Cabarete?
+
+Yes, several. Farmacia Wecare is in the center, in the Ocean One plaza, and Farmacia GBC is on the main road, a little east of Janet’s Supermarket.
+
+### Are there banks and ATMs in Cabarete?
+
+Yes. Banco Popular, Banreservas, BHD, Banco Santa Cruz and Scotiabank have branches along the main street. Most ATMs charge a fee for each withdrawal, and your own bank may add another.
 
 ### Do I need an e-ticket to enter the Dominican Republic?
 
@@ -339,6 +371,7 @@ November 26. It was established by presidential decree in 2005.
 - [Excursiones (español)](https://discovercabarete.com/es/excursions/): Cuatro excursiones desde Cabarete con precios: City Tour por Puerto Plata, Punta Rusia y Cayo Arena, cabalgata por la playa y catamarán privado desde Sosúa.
 - [Eventos (español)](https://discovercabarete.com/es/events/): Lo que pasa en Cabarete: noches de baile cada semana de martes a viernes y Master of the Ocean, el festival de deportes acuáticos.
 - [Transporte (español)](https://discovercabarete.com/es/getting-around/): Guaguas y carritos desde Cabarete con sus rutas y precios, motoconchos, taxis, horarios de Caribe Tours desde Sosúa y transporte a Samaná.
+- [Servicios (español)](https://discovercabarete.com/es/health-and-services/): Dónde hay hospital, médico, farmacia, banco, cajero, supermercado o lavandería en Cabarete, con sus mapas, y a quién llamar en una emergencia.
 - [Consejos (español)](https://discovercabarete.com/es/tips/): Consejos para visitar Cabarete: el e-ticket gratis, el aeropuerto más cercano, pesos y propinas, enchufes, el mar, emergencias y los mejores meses.
 - [Blog (español)](https://discovercabarete.com/es/blog/): Artículos sobre Cabarete: su historia, cómo llegó el kitesurf, las cuevas de El Choco, el merengue y la bachata, el transporte y cómo ir a Samaná.
 - [La historia de Cabarete (español)](https://discovercabarete.com/es/blog/historia-de-cabarete/): Cabarete lo fundaron en los años 1830 un traficante de esclavos de la Florida, su esposa africana y 53 personas que habían sido esclavizadas. Su historia.

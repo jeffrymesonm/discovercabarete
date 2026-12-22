@@ -9,7 +9,7 @@ test('site constants', () => {
   assert.equal(basePath('https://discovercabarete.com'), '/');
   assert.equal(BRAND, 'Discover Cabarete');
   assert.deepEqual(LANGS, ['en', 'es']);
-  assert.deepEqual(PAGES.map((p) => p.id), ['home', 'eat', 'dance', 'activities', 'excursions', 'events', 'getting-around', 'tips', 'blog']);
+  assert.deepEqual(PAGES.map((p) => p.id), ['home', 'eat', 'dance', 'activities', 'excursions', 'events', 'getting-around', 'services', 'tips', 'blog']);
   assert.deepEqual(SITE_PAGES.slice(0, PAGES.length), PAGES);
   assert.ok(SITE_PAGES.slice(PAGES.length).every((p) => p.id.startsWith('blog/')));
 });
@@ -28,6 +28,7 @@ test('pageFile: folder index files', () => {
   assert.equal(pageFile('home', 'es'), 'es/index.html');
   assert.equal(pageFile('getting-around', 'en'), 'getting-around/index.html');
   assert.equal(pageFile('eat', 'es'), 'es/eat/index.html');
+  assert.equal(pageFile('services', 'es'), 'es/health-and-services/index.html');
 });
 
 test('rootPrefix: path back to the site root', () => {
