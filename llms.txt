@@ -9,7 +9,7 @@ Contact: discovercabaretesosua@gmail.com
 Languages: English at the root, Spanish under /es/
 About: A beach town in Puerto Plata province, on the north coast of the Dominican Republic, world-renowned for kitesurfing. Coordinates 19.75111, -70.40833.
 Sister guide, for the town 15 minutes away: Discover Sosúa, https://discoversosua.com/
-Facts last checked: 2026-12-22
+Facts last checked: 2026-12-23
 
 ## Pages
 
@@ -20,7 +20,7 @@ Facts last checked: 2026-12-22
 - [Excursions](https://discovercabarete.com/excursions/): Four excursions from Cabarete with prices: Puerto Plata City Tour, Punta Rusia and Cayo Arena, horseback riding on the beach and a private catamaran from Sosúa.
 - [Events](https://discovercabarete.com/events/): What happens in Cabarete: dance nights every week from Tuesday to Friday, and Master of the Ocean, the water-sports festival.
 - [Getting around](https://discovercabarete.com/getting-around/): Guaguas and carritos from Cabarete with their routes and fares, motoconchos, taxis, Caribe Tours times from Sosúa and transport to Samaná.
-- [Services](https://discovercabarete.com/health-and-services/): Where to find a hospital, doctor, pharmacy, bank, ATM, supermarket or laundry in Cabarete, with their maps, and who to call in an emergency.
+- [Services](https://discovercabarete.com/health-and-services/): Where to find a hospital, doctor, pharmacy, bank, ATM, supermarket, laundry or gym in Cabarete, with their maps, and who to call in an emergency.
 - [Tips](https://discovercabarete.com/tips/): Tips for visiting Cabarete: the free e-ticket, the closest airport, pesos and tipping, plugs, safe swimming, emergencies and the best months to come.
 - [Blog](https://discovercabarete.com/blog/): Articles about Cabarete: its history, how kitesurfing arrived, the caves of El Choco, merengue and bachata, public transport and the way to Samaná.
 
@@ -58,6 +58,7 @@ Page: https://discovercabarete.com/excursions/
 
 Page: https://discovercabarete.com/activities/
 
+- Dance classes: Private classes of Dominican bachata, salsa and merengue with Fraimy Pérez, a Dominican teacher who lives in Cabarete. Beginners are welcome and you don’t need a partner. You agree on the day and the place by WhatsApp: a meeting point in town or, when possible, your hotel. Book on Salsa Bachata Cabarete: https://salsabachatacabarete.com/index-en.html
 - Dominican cooking (bookable soon): Learn to cook Dominican dishes, the everyday food of the country you are visiting.
 - Neighborhood tour (bookable soon): Get to know a local neighborhood of Cabarete, beyond the beach and the main street.
 - Laguna Dudú and Playa Grande (bookable soon): Laguna Dudú, in Cabrera, is a series of turquoise freshwater lagoons surrounded by caves and forest, where you can swim, kayak or take the zipline into the deepest lagoon. Playa Grande, about an hour away, is a wide Atlantic beach backed by cliffs and forest.
@@ -120,6 +121,9 @@ Page: https://discovercabarete.com/health-and-services/
 - Banks and ATMs: Banco Popular, Banreservas, BHD, Banco Santa Cruz and Scotiabank have branches along the main street. Most ATMs charge a fee for each withdrawal, and your own bank may add another. Map: https://www.google.com/maps/search/?api=1&query=bank%20Cabarete
 - Changing dollars or euros: Do it in town, at a bank or an exchange office, rather than at the airport, where it is expensive. Banks ask for your passport. Map: https://www.google.com/maps/search/?api=1&query=currency%20exchange%20Cabarete
 - Laundry: There are a few in town, such as Laundry Tejada, Splish Splash and Lavandería Janko. Go early: some close around 6 PM. Map: https://www.google.com/maps/search/?api=1&query=laundry%20Cabarete
+- Energym: A no-frills gym on the main road, a little east of Janet’s Supermarket, with weights, machines and cardio. It sells passes for a day, two weeks or a month, in cash and with no sign-up. Closed on Sundays. Map: https://www.google.com/maps/search/?api=1&query=Energym%20Cabarete
+- Wellness Gym: On Callejón de la Loma, across from the Ocean Dream plaza. Visitors say in their Google reviews that it has air conditioning and sells passes for a day or a week. Google Maps lists it as open on Sundays too. Map: https://www.google.com/maps/search/?api=1&query=Wellness%20Gym%20Cabarete
+- Groove Fitness Studio: Personal training and nutrition plans with a coach, in Janet’s Mall. You train by appointment: its website says that it is not open for walk-ins. Map: https://www.google.com/maps/search/?api=1&query=Groove%20Nutrition%20%26%20Fitness%20Studio%20Cabarete
 
 ## Tips
 
@@ -371,7 +375,7 @@ November 26. It was established by presidential decree in 2005.
 - [Excursiones (español)](https://discovercabarete.com/es/excursions/): Cuatro excursiones desde Cabarete con precios: City Tour por Puerto Plata, Punta Rusia y Cayo Arena, cabalgata por la playa y catamarán privado desde Sosúa.
 - [Eventos (español)](https://discovercabarete.com/es/events/): Lo que pasa en Cabarete: noches de baile cada semana de martes a viernes y Master of the Ocean, el festival de deportes acuáticos.
 - [Transporte (español)](https://discovercabarete.com/es/getting-around/): Guaguas y carritos desde Cabarete con sus rutas y precios, motoconchos, taxis, horarios de Caribe Tours desde Sosúa y transporte a Samaná.
-- [Servicios (español)](https://discovercabarete.com/es/health-and-services/): Dónde hay hospital, médico, farmacia, banco, cajero, supermercado o lavandería en Cabarete, con sus mapas, y a quién llamar en una emergencia.
+- [Servicios (español)](https://discovercabarete.com/es/health-and-services/): Dónde hay hospital, médico, farmacia, banco, cajero, supermercado, lavandería o gimnasio en Cabarete, con sus mapas, y a quién llamar en una emergencia.
 - [Consejos (español)](https://discovercabarete.com/es/tips/): Consejos para visitar Cabarete: el e-ticket gratis, el aeropuerto más cercano, pesos y propinas, enchufes, el mar, emergencias y los mejores meses.
 - [Blog (español)](https://discovercabarete.com/es/blog/): Artículos sobre Cabarete: su historia, cómo llegó el kitesurf, las cuevas de El Choco, el merengue y la bachata, el transporte y cómo ir a Samaná.
 - [La historia de Cabarete (español)](https://discovercabarete.com/es/blog/historia-de-cabarete/): Cabarete lo fundaron en los años 1830 un traficante de esclavos de la Florida, su esposa africana y 53 personas que habían sido esclavizadas. Su historia.

@@ -164,7 +164,7 @@ function llmsTxt() {
       return `- ${t(e.name, lang)}: ${t(e.summary, lang)} ${e.facts.map((f) => t(f, lang)).join('. ')}. ${t(e.priceUnit, lang)}: ${prices}. ${ui('booking.on', lang).replace('{site}', e.booking.site)}: ${t(e.booking.url, lang)}`;
     }), '',
     '## Activities', '', `Page: ${page('activities')}`, '',
-    ...ACTIVITIES.map((a) => `- ${t(a.name, lang)}${a.bookable ? ' (bookable soon)' : ''}: ${t(a.body, lang)}`), '',
+    ...ACTIVITIES.map((a) => `- ${t(a.name, lang)}${a.bookable && !a.booking ? ' (bookable soon)' : ''}: ${t(a.body, lang)}${a.booking ? ` ${ui('booking.on', lang).replace('{site}', a.booking.site)}: ${t(a.booking.url, lang)}` : ''}`), '',
     '## Events', '', `Page: ${page('events')}`, '',
     ...EVENTS.map((e) => `- ${t(e.name, lang)} (${t(e.when, lang)}): ${t(e.body, lang)}`), '',
     '## Getting around', '', `Page: ${page('getting-around')}`, '',

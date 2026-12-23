@@ -1,9 +1,9 @@
 /**
  * services.mjs — Where to go in and near Cabarete when something is needed: emergencies, doctors,
- * pharmacies, supermarkets, banks and laundries, in the groups the page shows them.
+ * pharmacies, supermarkets, banks, laundries and gyms, in the groups the page shows them.
  *
- * Every place was found open on Google Maps on 2026-12-22, and most are in a second source too.
- * Phones and most hours are not copied here: they live on the map each card links to (see
+ * Every place was found open on Google Maps on 2026-12-22 (the gyms, on 2026-12-23), and most are
+ * in a second source too. Phones and most hours are not copied here: they live on the map each card links to (see
  * src/maps.mjs). 911 is the only number.
  *
  * `map`: the search and its kind: "place" (one business, with hours and phone), "list" (several to
@@ -13,8 +13,9 @@
 import { mapUrl } from '../maps.mjs';
 
 const CHECKED = '2026-12-22';
+const GYMS_CHECKED = '2026-12-23';
 /** The Google Maps search a card links to, as its source. */
-const onMaps = (query) => ({ url: mapUrl(query), checked: CHECKED });
+const onMaps = (query, checked = CHECKED) => ({ url: mapUrl(query), checked });
 
 const GODR_TIPS = { url: 'https://www.godominicanrepublic.com/travel/travel-tips', checked: CHECKED };
 const PRESIDENCY_911 = { url: 'https://presidencia.gob.do/noticias/presidente-abinader-inaugura-centro-de-operaciones-tecnologicas-del-sistema-9-1-1', checked: CHECKED };
@@ -26,9 +27,11 @@ const BOURNIGAL = { url: 'https://centromedicobournigal.com/', checked: CHECKED 
 const EXTREME_SHOPS = { url: 'https://extremehotels.com/cabarete-supermarkets-colmados/', checked: CHECKED };
 const EXTREME_MONEY = { url: 'https://extremehotels.com/tipping-haggling-guide-to-money-cabarete/', checked: CHECKED };
 const WIKIVOYAGE = { url: 'https://en.wikivoyage.org/wiki/Cabarete', checked: CHECKED };
+const ENERGYM = { url: 'https://energymcabarete.com/', checked: GYMS_CHECKED };
+const GROOVE = { url: 'https://gofitwithalden.com/gym', checked: GYMS_CHECKED };
 
 /** Groups, in page order. Their headings are the services.group.* strings. */
-export const SERVICE_GROUPS = ['urgent', 'health', 'shops', 'money'];
+export const SERVICE_GROUPS = ['urgent', 'health', 'shops', 'money', 'fitness'];
 
 export const SERVICES = [
   {
@@ -200,5 +203,42 @@ export const SERVICES = [
     },
     map: { query: 'laundry Cabarete', kind: 'list' },
     sources: [onMaps('laundry Cabarete')],
+  },
+
+  {
+    id: 'energym',
+    group: 'fitness',
+    type: 'ExerciseGym',
+    name: { en: 'Energym', es: 'Energym' },
+    text: {
+      en: 'A no-frills gym on the main road, a little east of Janet’s Supermarket, with weights, machines and cardio. It sells passes for a day, two weeks or a month, in cash and with no sign-up. Closed on Sundays.',
+      es: 'Un gimnasio sencillo en la carretera principal, un poco al este del supermercado Janet’s, con pesas, máquinas y cardio. Vende pases de un día, dos semanas o un mes, en efectivo y sin inscripción. Los domingos cierra.',
+    },
+    map: { query: 'Energym Cabarete', kind: 'place' },
+    sources: [ENERGYM, onMaps('Energym Cabarete', GYMS_CHECKED)],
+  },
+  {
+    id: 'wellness-gym',
+    group: 'fitness',
+    type: 'ExerciseGym',
+    name: { en: 'Wellness Gym', es: 'Wellness Gym' },
+    text: {
+      en: 'On Callejón de la Loma, across from the Ocean Dream plaza. Visitors say in their Google reviews that it has air conditioning and sells passes for a day or a week. Google Maps lists it as open on Sundays too.',
+      es: 'En el Callejón de la Loma, frente a la plaza Ocean Dream. Los visitantes cuentan en sus reseñas de Google que tiene aire acondicionado y vende pases por día o por semana. Google Maps indica que abre también los domingos.',
+    },
+    map: { query: 'Wellness Gym Cabarete', kind: 'place' },
+    sources: [onMaps('Wellness Gym Cabarete', GYMS_CHECKED)],
+  },
+  {
+    id: 'groove-studio',
+    group: 'fitness',
+    type: 'ExerciseGym',
+    name: { en: 'Groove Fitness Studio', es: 'Groove Fitness Studio' },
+    text: {
+      en: 'Personal training and nutrition plans with a coach, in Janet’s Mall. You train by appointment: its website says that it is not open for walk-ins.',
+      es: 'Entrenamiento personal y planes de nutrición con un entrenador, en Janet’s Mall. Se entrena con cita: su web dice que no está abierto al público general.',
+    },
+    map: { query: 'Groove Nutrition & Fitness Studio Cabarete', kind: 'place' },
+    sources: [GROOVE, onMaps('Groove Nutrition & Fitness Studio Cabarete', GYMS_CHECKED)],
   },
 ];

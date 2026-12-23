@@ -1,8 +1,10 @@
 /**
  * activities.mjs — Things to do in and around Cabarete.
  *
- * "bookable" are the four the user will sell (2026-12-20): they carry "Booking opens soon".
- * The others are general information, with no prices, schedules or named schools.
+ * "bookable" are the four the user will sell (2026-12-20), which carry "Booking opens soon", and the
+ * dance classes, the option the user chose (2026-12-23): they have a "booking", the teacher's own
+ * site, which also has the prices. The others are general information, with no prices, schedules or
+ * named schools.
  * Photo alt texts live in media.mjs, next to the file they describe.
  */
 
@@ -12,6 +14,18 @@ const HOSTELWORLD = { url: 'https://www.hostelworld.com/blog/?p=1306807', checke
 const DOMINICAN_ABROAD = { url: 'https://www.dominicanabroad.com/things-to-do-in-cabarete-travel/', checked: '2026-12-20' };
 
 export const ACTIVITIES = [
+  {
+    id: 'dance-classes',
+    bookable: true,
+    booking: { site: 'Salsa Bachata Cabarete', url: { en: 'https://salsabachatacabarete.com/index-en.html', es: 'https://salsabachatacabarete.com/' } },
+    name: { en: 'Dance classes', es: 'Clases de baile' },
+    body: {
+      en: 'Private classes of Dominican bachata, salsa and merengue with Fraimy Pérez, a Dominican teacher who lives in Cabarete. Beginners are welcome and you don’t need a partner. You agree on the day and the place by WhatsApp: a meeting point in town or, when possible, your hotel.',
+      es: 'Clases privadas de bachata dominicana, salsa y merengue con Fraimy Pérez, instructor dominicano que vive en Cabarete. Puedes empezar desde cero y venir sin pareja. El día y el lugar se acuerdan por WhatsApp: un punto de encuentro en el pueblo o, cuando se puede, tu hotel.',
+    },
+    photo: { src: 'assets/img/activities/dance-classes.webp' },
+    sources: [{ by: 'user', checked: '2026-12-23' }, { url: 'https://salsabachatacabarete.com/', checked: '2026-12-23' }],
+  },
   {
     id: 'dominican-cooking',
     bookable: true,
