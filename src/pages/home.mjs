@@ -14,7 +14,7 @@
 import { esc, attr } from '../../tools/lib/html.mjs';
 import { kitesurferSvg } from '../../tools/lib/kitesurfer.mjs';
 import { organizationNode, websiteNode, placeNode } from '../../tools/lib/schema.mjs';
-import { img, formatUsd, dayList, photoNote, faqSection, postCards } from '../components.mjs';
+import { img, picture, formatUsd, dayList, photoNote, faqSection, postCards } from '../components.mjs';
 import { SISTER, relativeHref, rootPrefix } from '../site.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
@@ -25,10 +25,10 @@ import { EXCURSIONS } from '../data/excursions.mjs';
 import { EVENTS } from '../data/events.mjs';
 import { POSTS } from '../data/blog/index.mjs';
 
-/** Photos of the pointer trail. */
+/** Photos of the pointer trail (drawings where there is none yet). */
 const TRAIL = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `assets/img/trail/${n}.webp`);
 
-/** Photos the kite window cycles through during the opening. */
+/** Photos the kite window cycles through during the opening (plain sailcloth until there are photos). */
 const INTRO = [1, 2, 3, 4, 5].map((n) => `assets/img/intro/${n}.webp`);
 
 /** Guide filters, in order. */
@@ -66,7 +66,7 @@ function venueMark(venueId, lang) {
 }
 
 /** Photos of the event cards. */
-const EVENT_PHOTOS = { 'weekly-dance': 'assets/img/intro/3.webp', 'master-of-the-ocean': 'assets/img/pages/events.webp' };
+const EVENT_PHOTOS = { 'weekly-dance': 'assets/img/pages/dance.webp', 'master-of-the-ocean': 'assets/img/pages/events.webp' };
 
 /**
  * Every card of the guide, in category order. A card shows a photo, or, for restaurants and dance
@@ -119,7 +119,7 @@ export function render(lang) {
 
       <div class="float-card float-card--left" data-float="1">
         <a class="float-card__inner card" href="${to(lang, 'activities', 'kitesurf')}">
-          ${img({ file: 'assets/img/kite-beach.webp', lang, prefix, className: 'float-card__img', decorative: true })}
+          ${picture({ file: 'assets/img/kite-beach.webp', lang, prefix, className: 'float-card__img', decorative: true })}
           <p class="label card glass"><span class="label__text display">${esc(ui('home.kiteCard', lang))}</span></p>
         </a>
       </div>
@@ -135,7 +135,7 @@ export function render(lang) {
 
   const mood = `<section class="mood" aria-labelledby="mood-title" data-trail>
       <div class="trail" aria-hidden="true">
-        ${TRAIL.map((file) => `<div class="trail__item" data-trail-item>${img({ file, lang, prefix, decorative: true })}</div>`).join('\n        ')}
+        ${TRAIL.map((file) => `<div class="trail__item" data-trail-item>${picture({ file, lang, prefix, decorative: true })}</div>`).join('\n        ')}
       </div>
       <div class="container mood__inner">
         <h2 class="mood__title display" id="mood-title" data-words>${esc(ui('home.moodTitle', lang))}</h2>
@@ -148,7 +148,7 @@ export function render(lang) {
 
   const cards = guideCards(lang).map((c, i) => `<li class="guide-item" data-category="${c.category}" data-reveal style="--delay: ${(i % 4) * 80}ms">
             <a class="guide-item__card card" href="${c.href}">
-              ${c.photo ? img({ file: c.photo, lang, prefix, className: 'guide-item__img', decorative: true }) : `<span class="guide-item__mark display" aria-hidden="true">${esc(c.mark)}</span>`}
+              ${c.photo ? picture({ file: c.photo, lang, prefix, className: 'guide-item__img', decorative: true }) : `<span class="guide-item__mark display" aria-hidden="true">${esc(c.mark)}</span>`}
               <span class="guide-item__body">
                 <span class="guide-item__title display">${esc(c.title)}</span>
                 <span class="guide-item__meta">${esc(c.meta)}</span>${c.photo ? photoNote(c.photo, lang, 'span') : ''}
@@ -215,7 +215,7 @@ export function render(lang) {
         <ul class="highlight-grid highlight-grid--plan">
           ${['getting-around', 'services', 'tips'].map((id, i) => `<li data-reveal style="--delay: ${i * 80}ms">
             <a class="guide-item__card card" href="${to(lang, id)}">
-              ${img({ file: `assets/img/pages/${id}.webp`, lang, prefix, className: 'guide-item__img', decorative: true })}
+              ${picture({ file: `assets/img/pages/${id}.webp`, lang, prefix, className: 'guide-item__img', decorative: true })}
               <span class="guide-item__body">
                 <span class="guide-item__title display">${esc(ui(`page.${id}.h1`, lang))}</span>
                 <span class="guide-item__text">${esc(ui(`page.${id}.lead`, lang))}</span>${photoNote(`assets/img/pages/${id}.webp`, lang, 'span')}
@@ -252,7 +252,7 @@ export function render(lang) {
     <div class="preloader__window" data-preloader-window>
       ${img({ file: 'assets/img/hero-poster.webp', lang, prefix, className: 'preloader__hero', decorative: true }).replace('<img ', '<img data-preloader-hero ')}
       <div class="preloader__slides" data-preloader-slides>
-        ${INTRO.map((file, i) => img({ file, lang, prefix, className: i === 0 ? 'is-active' : undefined, decorative: true })).join('\n        ')}
+        ${INTRO.map((file, i) => picture({ file, lang, prefix, className: i === 0 ? 'is-active' : undefined, decorative: true })).join('\n        ')}
       </div>
     </div>
     <div class="preloader__meta">

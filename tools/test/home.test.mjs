@@ -75,6 +75,14 @@ test('the opening lands on the same photo the hero shows', () => {
   }
 });
 
+test('until there are photos of Cabarete for it, the kite of the opening changes its sailcloth', () => {
+  const slides = page('home', 'en').match(/data-preloader-slides>[\s\S]*?<\/div>/)[0];
+  assert.equal((slides.match(/<span class="art[ "]/g) || []).length, 5);
+  assert.equal((slides.match(/class="art is-active"/g) || []).length, 1);
+  const script = fs.readFileSync(new URL('../../assets/js/preloader.js', import.meta.url), 'utf8');
+  assert.match(script, /querySelector\('\[data-preloader-slides\]'\)/);
+});
+
 test('the floating cards of the hero are links, each to its own page', () => {
   const targets = { left: 'activities/#kitesurf', right: 'dance/' };
   for (const l of LANGS) {

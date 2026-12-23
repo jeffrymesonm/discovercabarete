@@ -121,7 +121,8 @@ html.is-preloading:not(.preloader-done) {
     transform 0.9s var(--ease-in-out);
 }
 
-.preloader__window img {
+.preloader__window img,
+.preloader__slides .art {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -135,12 +136,42 @@ html.is-preloading:not(.preloader-done) {
   transition: opacity 0.45s ease;
 }
 
-.preloader__slides img {
+.preloader__slides > * {
   opacity: 0;
 }
 
-.preloader__slides img.is-active {
+.preloader__slides > .is-active {
   opacity: 1;
+}
+
+/* Until there are photos, the kite changes its sailcloth: panels of two colors, taken from the logo.
+   The sail is too narrow for the drawings, so they stay out of it. */
+.preloader__slides .art {
+  --sail-1: var(--color-bg);
+  --sail-2: #f5a623;
+  background: repeating-conic-gradient(from -80deg at 50% 150%, var(--sail-1) 0 10deg, var(--sail-2) 10deg 20deg);
+}
+
+.preloader__slides .art:nth-child(2) {
+  --sail-2: #8fd0cf;
+}
+
+.preloader__slides .art:nth-child(3) {
+  --sail-1: #ffd166;
+  --sail-2: #f5a623;
+}
+
+.preloader__slides .art:nth-child(4) {
+  --sail-1: #8fd0cf;
+  --sail-2: #ffd166;
+}
+
+.preloader__slides .art:nth-child(5) {
+  --sail-2: #ee7b3b;
+}
+
+.preloader__slides .art svg {
+  display: none;
 }
 
 .preloader.is-expanding .preloader__slides {

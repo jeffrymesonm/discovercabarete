@@ -221,10 +221,16 @@ test('getting around: three groups, seven options, the walkable note first', () 
 });
 
 test('a photo of another place says where it was taken', () => {
-  assert.match(page('activities', 'en'), /id="el-choco"[\s\S]*?Photo: Los Tres Ojos caves, Santo Domingo[\s\S]*?<\/article>/);
-  assert.match(page('activities', 'es'), /id="el-choco"[\s\S]*?Foto: cuevas de Los Tres Ojos, Santo Domingo[\s\S]*?<\/article>/);
-  assert.match(page('activities', 'en'), /id="neighborhood-tour"[\s\S]*?Photo: La Romana, Dominican Republic[\s\S]*?<\/article>/);
-  assert.match(page('getting-around', 'en'), /page-hero__media[\s\S]*?Photo: La Romana, Dominican Republic/);
+  assert.match(page('blog', 'en'), /href="how-to-get-to-samana-from-cabarete\/"[\s\S]*?Photo: Cayo Levantado, Samaná/);
+  assert.match(page('blog', 'es'), /Foto: Cayo Levantado, Samaná/);
+});
+
+test('El Choco shows an icon until there is a photo of El Choco itself', () => {
+  for (const lang of LANGS) {
+    const card = page('activities', lang).match(/<article class="info-card card" id="el-choco"[\s\S]*?<\/article>/)[0];
+    assert.match(card, /class="art"[\s\S]*?<svg/, lang);
+    assert.doesNotMatch(card, /<img\b|photo-note/, lang);
+  }
 });
 
 test('the top 5 shows no rank numbers (the dance venue was left out of the method)', () => {

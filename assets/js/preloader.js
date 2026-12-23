@@ -30,7 +30,8 @@
   var windowEl = preloader ? preloader.querySelector('[data-preloader-window]') : null;
   var rider = preloader ? preloader.querySelector('[data-preloader-rider]') : null;
   var heroCopy = preloader ? preloader.querySelector('[data-preloader-hero]') : null;
-  var slides = preloader ? Array.prototype.slice.call(preloader.querySelectorAll('[data-preloader-slides] img')) : [];
+  var slidesBox = preloader ? preloader.querySelector('[data-preloader-slides]') : null;
+  var slides = slidesBox ? Array.prototype.slice.call(slidesBox.children) : []; // photos, or sailcloth (.art)
   var bar = preloader ? preloader.querySelector('[data-preloader-bar]') : null;
   var counter = preloader ? preloader.querySelector('[data-preloader-count]') : null;
   var heroMedia = document.querySelector('[data-hero-media]');
@@ -235,7 +236,7 @@
 
   /**
    * Calls back once an image has loaded (or failed), or after a timeout — whichever is first.
-   * @param {HTMLImageElement|null} image - Image to wait for.
+   * @param {HTMLElement|null} image - Image to wait for (sailcloth is part of the page: no wait).
    * @param {number} timeout - Maximum wait in ms.
    * @param {Function} callback - Called exactly once.
    * @returns {void}
@@ -254,7 +255,7 @@
     };
 
     // complete is also true for an image that already failed: no point waiting for it.
-    if (!image || image.complete) {
+    if (!image || image.complete !== false) {
       done();
       return;
     }
