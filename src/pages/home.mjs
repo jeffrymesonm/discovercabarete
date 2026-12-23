@@ -8,10 +8,11 @@
  * 4. this week's dance nights; 5. the excursions with their lowest price; 6. getting around,
  *    tips and the sister guide of Sosúa; 7. three posts of the blog; 8. the questions visitors ask
  *    about Cabarete.
- * Before all that, on the first view of the session, the opening: a kite-shaped window of photos
- * that lands on the hero frame (intro-gate.js decides, preloader.js plays it).
+ * Before all that, on the first view of the session, the opening: a kitesurfer whose kite is a window
+ * of photos that lands on the hero frame (intro-gate.js decides, preloader.js plays it).
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
+import { kitesurferSvg } from '../../tools/lib/kitesurfer.mjs';
 import { organizationNode, websiteNode, placeNode } from '../../tools/lib/schema.mjs';
 import { img, formatUsd, dayList, photoNote, faqSection, postCards } from '../components.mjs';
 import { SISTER, relativeHref, rootPrefix } from '../site.mjs';
@@ -247,6 +248,7 @@ export function render(lang) {
 
   const preloader = `<div class="preloader" aria-hidden="true" data-preloader>
     <div class="preloader__bg"></div>
+    ${kitesurferSvg()}
     <div class="preloader__window" data-preloader-window>
       ${img({ file: 'assets/img/hero-poster.webp', lang, prefix, className: 'preloader__hero', decorative: true }).replace('<img ', '<img data-preloader-hero ')}
       <div class="preloader__slides" data-preloader-slides>

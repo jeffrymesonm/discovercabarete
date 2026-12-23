@@ -57,6 +57,7 @@ test('the opening exists only on the home page, and only JavaScript starts it', 
     const h = page('home', l);
     assert.doesNotMatch(h.match(/<html[^>]*>/)[0], /is-preloading/);
     assert.match(h, /data-preloader/);
+    assert.match(h, /<svg[^>]*data-preloader-rider/);
     assert.match(h, /assets\/js\/intro-gate\.js\?v=/);
     assert.match(h, /assets\/css\/kite\.css\?v=/);
   }

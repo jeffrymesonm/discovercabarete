@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { kitePoints, framePoints, polygon, kiteCss } from '../lib/kite.mjs';
+import { SCENE, kiteLines, kitesurferSvg, limbPath } from '../lib/kitesurfer.mjs';
 
 const inBox = (pts) => pts.every(([x, y]) => x >= 0 && x <= 100 && y >= 0 && y <= 100);
 
@@ -34,4 +35,30 @@ test('polygon() and the generated CSS', () => {
   assert.match(css, /--kite-shape:polygon\(/);
   assert.match(css, /--kite-frame:polygon\(/);
   assert.match(css, /@media \(max-width: 767px\)\{:root\{--kite-shape:polygon\(/);
+});
+
+/** Kite points in scene units: hundredths of the window's width from its middle, y down. */
+const inScene = (tall) => kitePoints(40, { tall }).map(([x, y]) => [x - 50, ((y - 50) * (tall ? 125 : 56.25)) / 100]);
+const near = ([ax, ay], [bx, by]) => Math.hypot(ax - bx, ay - by) < 0.05;
+
+test('the lines are tied to the wing tips, in the wide and in the tall box', () => {
+  const [left, right] = kiteLines();
+  for (const tall of [false, true]) {
+    const kite = inScene(tall);
+    assert.ok(near(kite[0], left.tip), `left, tall: ${tall}`);
+    assert.ok(near(kite[19], right.tip), `right, tall: ${tall}`);
+  }
+});
+
+test('the scene box holds the kite and the ends of the lines', () => {
+  const [x, y, width, height] = SCENE;
+  const points = [...inScene(false), ...kiteLines().flatMap(({ inside, tip, bar }) => [inside, tip, bar])];
+  for (const [px, py] of points) assert.ok(px >= x && px <= x + width && py >= y && py <= y + height, `${px},${py}`);
+});
+
+test('the kitesurfer is one SVG of the whole scene, without broken numbers', () => {
+  const svg = kitesurferSvg();
+  assert.match(svg, /^<svg [^>]*data-preloader-rider[^>]*viewBox="-41 -21\.5 88 119"/);
+  assert.doesNotMatch(svg, /NaN|undefined|Infinity/);
+  assert.match(limbPath([[0, 0, 2], [10, 0, 2]]), /^M0 2.*A2 2 0 0 0 10 -2.*A2 2 0 0 0 0 2Z$/);
 });

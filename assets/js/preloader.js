@@ -1,18 +1,19 @@
 /**
  * preloader.js — The opening of the home page (adapted from the construction template's preloader).
- * A turquoise screen; a window cut like a kitesurf kite cycles through Cabarete photos while a
- * rolling counter goes from 00 to 100; then the window flattens into the hero frame and lands
- * exactly on top of it.
+ * A turquoise screen; a kitesurfer holds a kite that is a window: it cycles through Cabarete photos
+ * while a rolling counter goes from 00 to 100; then the window flattens into the hero frame and
+ * lands exactly on top of it.
  *
  * Timeline (approximate):
- *   0 ms      the window copies the hero frame's box, shrunk into a kite in the middle of the
- *             screen (clip-path: var(--kite-shape), assets/css/kite.css); window, bar and counter
- *             fade in; the photos change every 450 ms
+ *   0 ms      the window copies the hero frame's box, shrunk into the kite of the scene in the
+ *             middle of the screen (clip-path: var(--kite-shape), assets/css/kite.css); window,
+ *             kitesurfer, bar and counter fade in; the photos change every 450 ms
  *   400 ms    the counter starts (≈1.9 s, eased; shorter if this script started late). It holds
  *             at 90 until the hero photo loads, or until the exit must start to end by 6.5 s
  *             after the page started loading (LIMIT). Too late for that: no opening at all.
  *   at 100    +250 ms  the photos give way to the hero photo                  (.is-expanding)
  *             +550 ms  the kite flattens into the rectangle (--kite-frame)     (.is-flattening)
+ *                      and the kitesurfer fades out
  *             +450 ms  the window grows into place, the turquoise fades,      (.is-placing)
  *                      <html> gets .is-loaded and "site:loaded" fires → the hero copy appears
  *             +900 ms  the real hero takes over: window.siteReleasePage() (intro-gate.js)
@@ -27,6 +28,7 @@
   var root = document.documentElement;
   var preloader = document.querySelector('[data-preloader]');
   var windowEl = preloader ? preloader.querySelector('[data-preloader-window]') : null;
+  var rider = preloader ? preloader.querySelector('[data-preloader-rider]') : null;
   var heroCopy = preloader ? preloader.querySelector('[data-preloader-hero]') : null;
   var slides = preloader ? Array.prototype.slice.call(preloader.querySelectorAll('[data-preloader-slides] img')) : [];
   var bar = preloader ? preloader.querySelector('[data-preloader-bar]') : null;
@@ -71,8 +73,7 @@
 
   window.DCOpening = { plan: plan, LIMIT: LIMIT, SEQUENCE: SEQUENCE };
   var HOLD_VALUE = 90;                                   // counter waits here for the hero photo
-  var KITE_SPAN = 0.96;                                   // kite width ÷ window width (kite.mjs)
-  var KITE_WIDTH = { min: 260, share: 0.34, max: 460 };   // on-screen kite width (px / share of the screen)
+  var SCENE = { maxWidth: 460, width: 0.76, height: 0.66 }; // kite + rider: px / share of the screen
   var INERT_TARGETS = '.skip-link, .site-nav, main, .site-footer'; // page parts hidden behind the opening
 
   /**
@@ -111,7 +112,7 @@
   }
 
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!root.classList.contains('is-preloading') || !preloader || !windowEl || !heroMedia || !counter || reducedMotion || root.classList.contains('preloader-done')) {
+  if (!root.classList.contains('is-preloading') || !preloader || !windowEl || !rider || !heroMedia || !counter || reducedMotion || root.classList.contains('preloader-done')) {
     releaseNow();
     return;
   }
@@ -149,8 +150,10 @@
   var slideTimer = null;
 
   /**
-   * Copies the hero frame's box onto the window and shrinks it into a centred kite.
-   * Safe to call again (fonts, resize): the kite stays centred, so nothing visibly jumps.
+   * Sizes the scene (kite and kitesurfer, centred by the CSS), copies the hero frame's box onto the
+   * window and shrinks it into the scene's kite. The SVG's viewBox is the whole scene, in hundredths
+   * of the window's width from the window's middle (tools/lib/kitesurfer.mjs).
+   * Safe to call again (fonts, resize): the scene stays centred, so nothing visibly jumps.
    * @returns {boolean} False when the hero frame has no size (nothing to animate).
    */
   function layout() {
@@ -160,16 +163,22 @@
     var viewHeight = preloader.clientHeight;
     if (!rect.width || !rect.height) return false;
 
-    var kiteWidth = rect.width * KITE_SPAN;
-    var targetWidth = Math.min(KITE_WIDTH.max, Math.max(KITE_WIDTH.min, viewWidth * KITE_WIDTH.share));
-    var scale = Math.min(1, targetWidth / kiteWidth);
+    var scene = rider.viewBox.baseVal;
+    var sceneWidth = Math.min(SCENE.maxWidth, viewWidth * SCENE.width, (viewHeight * SCENE.height * scene.width) / scene.height);
+    var scale = Math.min(1, (sceneWidth / scene.width) * (100 / rect.width));
+    var unit = (rect.width * scale) / 100; // px per scene unit
+    var kiteX = viewWidth / 2 - (scene.x + scene.width / 2) * unit;
+    var kiteY = viewHeight / 2 - (scene.y + scene.height / 2) * unit;
+
+    rider.style.width = (scene.width * unit).toFixed(2) + 'px';
+    rider.style.height = (scene.height * unit).toFixed(2) + 'px';
 
     windowEl.style.left = rect.left + 'px';
     windowEl.style.top = rect.top + 'px';
     windowEl.style.width = rect.width + 'px';
     windowEl.style.height = rect.height + 'px';
-    windowEl.style.setProperty('--dx', (viewWidth / 2 - (rect.left + rect.width / 2)).toFixed(2) + 'px');
-    windowEl.style.setProperty('--dy', (viewHeight / 2 - (rect.top + rect.height / 2)).toFixed(2) + 'px');
+    windowEl.style.setProperty('--dx', (kiteX - (rect.left + rect.width / 2)).toFixed(2) + 'px');
+    windowEl.style.setProperty('--dy', (kiteY - (rect.top + rect.height / 2)).toFixed(2) + 'px');
     windowEl.style.setProperty('--s', scale.toFixed(4));
 
     // scroll-effects.js zooms the real photo ([data-zoom]); the copy takes the same transform, so the

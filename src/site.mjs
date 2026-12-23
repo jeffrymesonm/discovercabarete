@@ -38,6 +38,12 @@ export const EMAIL = 'discovercabaretesosua@gmail.com';
  */
 export const INDEXNOW_KEY = 'dae4da32c9afbfd05af2368ff226b812';
 
+/**
+ * Google Analytics measurement ID of the site. It is public. assets/js/analytics.js loads it only for
+ * visitors who accept the notice.
+ */
+export const ANALYTICS_ID = 'G-RJDTWXPYM6';
+
 /** The sister guide, for the town next door: every page links to it, in the page's language. */
 export const SISTER = {
   name: 'Discover Sosúa',

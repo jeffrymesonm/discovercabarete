@@ -3,6 +3,7 @@
  * Turquoise screen; a window shaped like a kitesurf kite (--kite-shape, generated into kite.css)
  * shows Cabarete photos while a counter rolls from 00 to 100, then opens into the hero photo
  * (--kite-frame, the same number of points, so the browser can morph one into the other).
+ * Under the kite, the silhouette of its kitesurfer (tools/lib/kitesurfer.mjs), in cream.
  * Only shown while <html> has .is-preloading (set by assets/js/intro-gate.js) and not yet .preloader-done.
  */
 
@@ -43,8 +44,43 @@ html.is-preloading:not(.preloader-done) {
 }
 
 /*
+ * The kitesurfer: an SVG of the whole scene (the kite's place is empty) in the middle of the screen.
+ * preloader.js gives it its size and puts the window where its kite goes. It leaves as the kite
+ * opens, behind the window.
+ */
+.preloader__rider {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  color: var(--color-bg);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.5s var(--ease-out);
+}
+
+.preloader.is-ready .preloader__rider {
+  opacity: 1;
+}
+
+.preloader.is-flattening .preloader__rider {
+  opacity: 0;
+  transition-duration: 0.25s;
+}
+
+.preloader__lines {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke; /* as thin on a phone as on a big screen */
+  opacity: 0.8;
+}
+
+/*
  * The window sits exactly over the hero frame (preloader.js copies its box), shrunk and moved to
- * the middle of the screen, cut to the kite's outline. The exit flattens the kite into the
+ * the kite's place in the scene, cut to the kite's outline. The exit flattens the kite into the
  * rectangle and finally drops the transform so it lands on the real photo.
  */
 .preloader__window {
