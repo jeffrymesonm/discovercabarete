@@ -53,8 +53,8 @@ const tripCard = (id, lang) => page('excursions', lang).match(new RegExp(`<artic
 
 test('excursions: all four can be booked, and the lowest price', () => {
   for (const lang of LANGS) assert.doesNotMatch(page('excursions', lang), /btn--soon/);
-  assert.ok(page('excursions', 'en').includes('from US$12'));
-  assert.ok(page('excursions', 'es').includes('desde US$12'));
+  assert.ok(page('excursions', 'en').includes('from US$17'));
+  assert.ok(page('excursions', 'es').includes('desde US$17'));
   assert.ok(page('excursions', 'en').includes('US$1,000'));
 });
 
