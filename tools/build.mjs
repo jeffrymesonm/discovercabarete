@@ -157,7 +157,7 @@ function llmsTxt() {
   const lines = [
     `# ${BRAND}`, '',
     `> ${ui('page.home.description', lang)}`, '', booking, '',
-    `Website: ${ORIGIN}/`, `Contact: ${EMAIL}`, 'Languages: English at the root, Spanish under /es/',
+    `Website: ${ORIGIN}/`, `Contact: ${EMAIL}, or the form at ${page('home')}#contact`, 'Languages: English at the root, Spanish under /es/',
     `About: ${t(CABARETE.description, lang)} Coordinates ${CABARETE.geo.latitude}, ${CABARETE.geo.longitude}.`,
     `Sister guide, for the town 15 minutes away: ${SISTER.name}, ${t(SISTER.url, lang)}`,
     `Facts last checked: ${checkedOn('home')}`, '',

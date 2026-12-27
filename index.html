@@ -42,7 +42,7 @@
   </script>
   <link rel="preload" href="assets/fonts/shantell-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=48691bc3e2">
+  <link rel="stylesheet" href="assets/css/styles.css?v=697594d8f7">
   <link rel="stylesheet" href="assets/css/preloader.css?v=2202adfa0f">
   <link rel="stylesheet" href="assets/css/kite.css?v=515ec6484c">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebPage","FAQPage"],"@id":"https://discovercabarete.com/#webpage","url":"https://discovercabarete.com/","name":"Discover Cabarete: where to eat, dance and what to do","description":"A visitor’s guide to Cabarete, Dominican Republic: where to eat, where to dance from Tuesday to Friday, things to do, excursions, events and getting around.","inLanguage":"en","isPartOf":{"@id":"https://discovercabarete.com/#website"},"about":{"@id":"https://discovercabarete.com/#cabarete"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://discovercabarete.com/assets/img/hero-poster.webp","width":1920,"height":1080,"caption":"Bathers in the sea on a palm-lined beach of the Dominican north coast"},"dateModified":"2026-12-27","breadcrumb":{"@id":"https://discovercabarete.com/#breadcrumb"},"speakable":{"@type":"SpeakableSpecification","cssSelector":["#hero-title",".hero__text"]},"mainEntity":[{"@type":"Question","name":"Where is Cabarete?","acceptedAnswer":{"@type":"Answer","text":"Cabarete is a beach town in Puerto Plata province, on the north coast of the Dominican Republic."}},{"@type":"Question","name":"What is Cabarete known for?","acceptedAnswer":{"@type":"Answer","text":"For water sports, above all kitesurfing. Kite Beach, just west of town, is lined with schools that teach beginners, and Playa Encuentro, a few minutes away, has waves for surfers of every level. There are also dance nights from Tuesday to Friday."}}]},{"@type":"BreadcrumbList","@id":"https://discovercabarete.com/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://discovercabarete.com/"}]},{"@type":"Organization","@id":"https://discovercabarete.com/#organization","name":"Discover Cabarete","url":"https://discovercabarete.com/","email":"discovercabaretesosua@gmail.com","logo":{"@type":"ImageObject","url":"https://discovercabarete.com/assets/img/logo.webp","width":400,"height":326}},{"@type":"WebSite","@id":"https://discovercabarete.com/#website","name":"Discover Cabarete","url":"https://discovercabarete.com/","inLanguage":"en","description":"A visitor’s guide to Cabarete, Dominican Republic: where to eat, where to dance from Tuesday to Friday, things to do, excursions, events and getting around.","publisher":{"@id":"https://discovercabarete.com/#organization"},"about":{"@id":"https://discovercabarete.com/#cabarete"}},{"@type":["City","TouristDestination"],"@id":"https://discovercabarete.com/#cabarete","name":"Cabarete","sameAs":["https://en.wikipedia.org/wiki/Cabarete","https://www.wikidata.org/wiki/Q459919"],"description":"A beach town in Puerto Plata province, on the north coast of the Dominican Republic, world-renowned for kitesurfing.","geo":{"@type":"GeoCoordinates","latitude":19.75111,"longitude":-70.40833},"address":{"@type":"PostalAddress","addressLocality":"Cabarete","addressRegion":"Puerto Plata","addressCountry":"DO"},"containedInPlace":{"@type":"AdministrativeArea","name":"Puerto Plata","containedInPlace":{"@type":"Country","name":"Dominican Republic","identifier":"DO"}},"includesAttraction":[{"@type":"TouristAttraction","name":"Kite Beach","description":"Cabarete is a world-renowned kitesurfing spot. Kite Beach, just west of town, is lined with schools that teach beginners, and watching the kiters in the afternoon wind costs nothing.","url":"https://discovercabarete.com/activities/#kitesurf"},{"@type":"TouristAttraction","name":"Playa Encuentro","description":"Playa Encuentro, a few minutes from town, has reef breaks for surfers of every level and is a good beach to learn. Go in the morning, before the wind picks up.","url":"https://discovercabarete.com/activities/#surf-encuentro"},{"@type":"TouristAttraction","name":"El Choco National Park","description":"On the edge of town, with caves and freshwater pools to swim in, a lagoon and trails. Guides wait at the entrances, the caves charge small entry fees, and sturdy shoes help on the way down.","url":"https://discovercabarete.com/activities/#el-choco"}]}]}</script>
@@ -663,6 +663,38 @@
       </div>
       </div>
     </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container section__head">
+        <h2 class="section__title display" id="contact-title" data-words>Write to us</h2>
+        <p class="section__text">A question about Cabarete, something to correct or a place we should know? Tell us here and we will answer by email.</p>
+      </div>
+      <div class="container">
+        <form class="contact card" action="https://formspree.io/f/xjyrjqko" method="post" data-sending="Sending your message…" data-invalid="It was not sent. Check that your email address is complete and try again." data-busy="Too many messages are arriving right now. Wait a minute and try again." data-failed="It could not be sent. Try again or email us at discovercabaretesosua@gmail.com." data-contact-form data-reveal>
+          <input type="hidden" name="subject" value="Mensaje desde Discover Cabarete (EN)">
+          <input type="hidden" name="_language" value="en">
+          <div class="contact__trap" aria-hidden="true"><label for="contact-trap">Leave this empty</label><input id="contact-trap" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="contact__field">
+            <label class="contact__label" for="contact-name">Your name</label>
+            <input class="contact__input" id="contact-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="contact__field">
+            <label class="contact__label" for="contact-email">Your email</label>
+            <input class="contact__input" id="contact-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="contact__field contact__field--wide">
+            <label class="contact__label" for="contact-message">Message</label>
+            <textarea class="contact__input contact__input--long" id="contact-message" name="message" rows="6" required></textarea>
+          </div>
+          <div class="contact__end">
+            <button class="btn btn--primary" type="submit" data-contact-send>Send message</button>
+            <p class="contact__privacy">We use your data only to answer you. The form is sent through Formspree. <a href="privacy/#data-we-receive">Privacy policy</a></p>
+          </div>
+          <p class="contact__status" role="status" data-contact-status></p>
+        </form>
+        <p class="contact contact--done card" tabindex="-1" data-contact-done hidden>Thank you! Your message has been sent, and we will answer you by email.</p>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer" data-menu-inert>
@@ -687,6 +719,7 @@
           <ul class="footer-links" data-reveal style="--delay: 200ms">
             <li><a class="footer-link" href="./" hreflang="en" lang="en"><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>English</span></a></li>
             <li><a class="footer-link" href="es/" hreflang="es" lang="es"><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>Español</span></a></li>
+            <li><a class="footer-link" href="./#contact"><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>Contact</span></a></li>
             <li><a class="footer-link" href="privacy/"><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>Privacy policy</span></a></li>
             <li hidden><button class="footer-link" type="button" data-consent-open><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>Cookie settings</span></button></li>
           </ul>
@@ -705,6 +738,7 @@
   <script src="assets/js/trail.js?v=c40f3395b3"></script>
   <script src="assets/js/guide-filter.js?v=035c32bcbf"></script>
   <script src="assets/js/tonight.js?v=4d8977cc74"></script>
+  <script src="assets/js/contact.js?v=ecca08ed78"></script>
   <script src="assets/js/menu.js?v=d49cbaa2af"></script>
   <script src="assets/js/scroll-effects.js?v=147efd7d81"></script>
   <script src="assets/js/reveal.js?v=f956ab79bd"></script>
