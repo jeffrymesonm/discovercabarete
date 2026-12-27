@@ -25,6 +25,8 @@ const CLIMATE = { url: 'https://www.climatestotravel.com/climate/dominican-repub
 const POLITUR = { url: 'https://politur.gob.do/', checked: '2026-12-22' };
 /** The regional 911 center, which names Cabarete among the towns it covers. */
 const PRESIDENCY_911 = { url: 'https://presidencia.gob.do/noticias/presidente-abinader-inaugura-centro-de-operaciones-tecnologicas-del-sistema-9-1-1', checked: '2026-12-22' };
+/** The bank with the lowest fee comes from the user; Google Maps shows that its branch is open. */
+const LOWEST_FEE = [{ by: 'user', checked: '2026-12-27' }, { url: 'https://www.google.com/maps/search/?api=1&query=Scotiabank%20Cabarete', checked: '2026-12-27' }];
 
 /** Groups, in page order. Their headings are the tips.group.* strings. */
 export const TIP_GROUPS = ['before', 'money', 'health', 'safety'];
@@ -112,6 +114,16 @@ export const TIPS = [
       es: 'Los cajeros de los bancos dan la mejor tasa de cambio. Elige uno que esté bajo techo y úsalo de día. Cuando pagues con tarjeta, no la pierdas de vista.',
     },
     sources: [GODR_TIPS, UK_SAFETY],
+  },
+  {
+    id: 'atm-fee',
+    group: 'money',
+    title: { en: 'The ATM with the lowest fee', es: 'El cajero que menos cobra' },
+    body: {
+      en: 'With an international card, the ATM at Scotiabank, on the main street, charges the lowest withdrawal fee in Cabarete. Fees can change, so check the amount on the screen before you accept.',
+      es: 'Con una tarjeta internacional, el cajero del Scotiabank, en la calle principal, es el que cobra la comisión más baja por retiro en Cabarete. Las comisiones pueden cambiar, así que mira el monto en la pantalla antes de aceptar.',
+    },
+    sources: LOWEST_FEE,
   },
   {
     id: 'tipping',
