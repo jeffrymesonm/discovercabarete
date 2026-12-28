@@ -87,8 +87,11 @@ function onDays(days, lang) {
 const VENUE_NIGHTS = [...new Set(NIGHTS.map((n) => n.venue))]
   .map((id) => ({ venue: find(VENUES, id), days: NIGHTS.filter((n) => n.venue === id).map((n) => n.day) }));
 
+/** The price of each group size, e.g. "US$30 for 1–2 people"; `key` is "usd" or "optionUsd". */
+const byGroup = (e, key, lang) => e.prices.map((p) => `${formatUsd(p[key])} ${lang === 'en' ? 'for' : 'para'} ${p.group[lang]}`);
+
 /**
- * The prices of an excursion as one sentence.
+ * The prices of an excursion as one sentence, and another with its option if it has one.
  * @param {object} e - Excursion.
  * @param {string} lang - Language code.
  * @returns {string} E.g. "Price per person, by group size: US$30 for 1–2 people, … and US$12 for 15–50 people."
@@ -98,8 +101,9 @@ function priceSentence(e, lang) {
     ? e.boats.map((b) => (lang === 'en'
       ? `${b.name[lang]}, ${formatUsd(b.usd)} with ${b.included} people included and ${formatUsd(b.extraUsd)} for each extra person`
       : `${b.name[lang]}, ${formatUsd(b.usd)} con ${b.included} personas incluidas y ${formatUsd(b.extraUsd)} por cada persona extra`))
-    : e.prices.map((p) => `${formatUsd(p.usd)} ${lang === 'en' ? 'for' : 'para'} ${p.group[lang]}`);
-  return `${e.priceUnit[lang]}: ${e.boats ? items.join('; ') : listPhrase(items, lang)}.`;
+    : byGroup(e, 'usd', lang);
+  const option = e.option ? ` ${e.option.with[lang]}: ${listPhrase(byGroup(e, 'optionUsd', lang), lang)}.` : '';
+  return `${e.priceUnit[lang]}: ${e.boats ? items.join('; ') : listPhrase(items, lang)}.${option}`;
 }
 
 const restaurant = (id) => find(RESTAURANTS, id);
@@ -114,6 +118,15 @@ const kite = activity('kitesurf');
 const surf = activity('surf-encuentro');
 const choco = activity('el-choco');
 const dudu = activity('laguna-dudu-playa-grande');
+
+/** Pages only the answers about what to do cite. */
+const checked = '2026-12-27';
+const CABLE_CAR = [
+  { url: 'https://www.exploras.do/blog/teleferico-puerto-plata-cable-car-closed-isabel-de-torres', checked },
+  { url: 'https://www.diariolibre.com/politica/gobierno/2026/10/03/inician-trabajos-para-modernizar-teleferico-de-puerto-plata/3677880', checked },
+];
+const LAGUNA_SOV = { url: 'https://lagunasov.do/', checked };
+const DOMINICAN_ABROAD = { url: 'https://www.dominicanabroad.com/things-to-do-in-cabarete-travel/', checked };
 const publicRides = TRANSPORT.filter((m) => m.group === 'public');
 const line = (id) => find(LINES, id);
 const bus = (id) => find(BUSES.destinations, id);
@@ -150,6 +163,7 @@ const busesChecked = (lang) => (lang === 'en'
 const EXCURSION_QUESTIONS = {
   'city-tour': { en: 'How much is the Puerto Plata City Tour from Cabarete?', es: '¿Cuánto cuesta el City Tour por Puerto Plata desde Cabarete?' },
   'punta-rusia': { en: 'How much is the Punta Rusia and Cayo Arena excursion from Cabarete?', es: '¿Cuánto cuesta la excursión a Punta Rusia y Cayo Arena desde Cabarete?' },
+  damajagua: { en: 'How much is the Damajagua waterfalls excursion from Cabarete?', es: '¿Cuánto cuesta la excursión a los charcos de Damajagua desde Cabarete?' },
   horseback: { en: 'How much is horseback riding on the beach from Cabarete?', es: '¿Cuánto cuesta la cabalgata por la playa desde Cabarete?' },
   catamaran: { en: 'How much does a private catamaran cost from Cabarete?', es: '¿Cuánto cuesta un catamarán privado desde Cabarete?' },
 };
@@ -241,6 +255,66 @@ export const FAQS = [
     sources: sourcesOf(tip('night'), transport('taxi')),
   },
 
+  {
+    id: 'best-things-to-do',
+    page: 'activities',
+    question: { en: 'What are the best things to do in Cabarete?', es: '¿Qué es lo mejor que se puede hacer en Cabarete?' },
+    answer: {
+      en: 'In town: kitesurfing or watching the kites at Kite Beach, surfing at Playa Encuentro, the caves of El Choco, the beach with its restaurants, and the dance nights from Tuesday to Friday. As day trips: the 27 waterfalls of Damajagua, Cayo Arena, Puerto Plata and the calm bay of Sosúa, 14 km away.',
+      es: 'En el pueblo: hacer kitesurf o ver las cometas en Kite Beach, surfear en Playa Encuentro, las cuevas de El Choco, la playa con sus restaurantes y las noches de baile de martes a viernes. En un día de excursión: los 27 Charcos de Damajagua, Cayo Arena, Puerto Plata y la bahía tranquila de Sosúa, a 14 km.',
+    },
+    sources: sourcesOf(kite, surf, choco, activity('cabarete-beach'), activity('dance'), activity('damajagua'), activity('cayo-arena'), activity('puerto-plata'), activity('sosua')),
+  },
+  {
+    id: 'with-children',
+    page: 'activities',
+    question: { en: 'What is there to do in Cabarete with kids?', es: '¿Qué hacer en Cabarete con niños?' },
+    answer: {
+      en: 'Go to the town beach in the morning, when the water is calmest, or to Playa Sosúa, 14 km away, which is sheltered and shallow. Laguna SOV, a water park on the road between the two towns, opens every day from 10 AM to 6 PM. For the waterfalls of Damajagua they have to be at least 12.',
+      es: 'Ve a la playa del pueblo por la mañana, cuando el agua está más tranquila, o a Playa Sosúa, a 14 km, que es protegida y poco profunda. Laguna SOV, un parque acuático en la carretera entre los dos pueblos, abre todos los días de 10 AM a 6 PM. Para los charcos de Damajagua tienen que haber cumplido 12.',
+    },
+    sources: [...sourcesOf(activity('cabarete-beach'), activity('sosua'), activity('damajagua')), LAGUNA_SOV],
+  },
+  {
+    id: 'when-it-rains',
+    page: 'activities',
+    question: { en: 'What can you do in Cabarete when it rains?', es: '¿Qué hacer en Cabarete cuando llueve?' },
+    answer: {
+      en: 'Take a dance class, join a yoga or pilates class at one of the gyms, or go to Puerto Plata for the Amber Museum and the rum museum, which are under a roof. Leave the waterfalls of Damajagua for another day, because the park can close them when the river is high.',
+      es: 'Toma una clase de baile, apúntate a una de yoga o pilates en un gimnasio, o ve a Puerto Plata a ver el Museo del Ámbar y el del ron, que son bajo techo. Deja los charcos de Damajagua para otro día, porque el parque puede cerrarlos cuando el río crece.',
+    },
+    sources: [...sourcesOf(activity('dance-classes'), activity('puerto-plata'), activity('damajagua')), DOMINICAN_ABROAD],
+  },
+  {
+    id: 'free-things',
+    page: 'activities',
+    question: { en: 'What can you do for free in Cabarete?', es: '¿Qué se puede hacer gratis en Cabarete?' },
+    answer: {
+      en: 'Swim at the town beach, watch the surfers at Playa Encuentro in the morning and the kites at Kite Beach in the afternoon, or spend a Sunday at La Boca, where the river meets the sea. The beaches of Sosúa are free too, and so are Umbrella Street and the Paseo de Doña Blanca in Puerto Plata.',
+      es: 'Bañarte en la playa del pueblo, ver a los surfistas en Playa Encuentro por la mañana y las cometas en Kite Beach por la tarde, o pasar un domingo en La Boca, donde el río llega al mar. También son gratis las playas de Sosúa y, en Puerto Plata, la calle de las Sombrillas y el Paseo de Doña Blanca.',
+    },
+    sources: sourcesOf(activity('cabarete-beach'), surf, kite, activity('la-boca'), activity('sosua'), activity('puerto-plata')),
+  },
+  {
+    id: 'without-kitesurfing',
+    page: 'activities',
+    question: { en: 'Is Cabarete worth visiting if you don’t kitesurf?', es: '¿Vale la pena Cabarete si no haces kitesurf?' },
+    answer: {
+      en: 'Yes. You can learn to surf, swim in caves, eat on the beach, dance from Tuesday to Friday and make day trips to waterfalls, lagoons and other beaches. Swim in the morning, before the wind, and watch the kites from the sand in the afternoon. If all you want is flat water every day, Sosúa suits you better.',
+      es: 'Sí. Puedes aprender surf, nadar en cuevas, comer en la playa, bailar de martes a viernes y hacer excursiones a saltos de agua, lagunas y otras playas. Báñate por la mañana, antes del viento, y mira las cometas desde la arena por la tarde. Si solo quieres agua quieta todos los días, te conviene más Sosúa.',
+    },
+    sources: sourcesOf(surf, choco, activity('cabarete-beach'), activity('dance'), activity('damajagua'), activity('rio-san-juan'), activity('sosua')),
+  },
+  {
+    id: 'cable-car',
+    page: 'activities',
+    question: { en: 'Is the Puerto Plata cable car open?', es: '¿Está abierto el teleférico de Puerto Plata?' },
+    answer: {
+      en: 'No. It has been closed since June 2024. The works to modernize it began on October 3, 2026, and the government expects it back in the first quarter of 2028. Until then you can go up Isabel de Torres on a hike with a guide or in a 4x4.',
+      es: 'No. Está cerrado desde junio de 2024. Las obras para modernizarlo empezaron el 3 de octubre de 2026 y el Gobierno calcula que volverá en el primer trimestre de 2028. Mientras tanto, a la loma Isabel de Torres se sube a pie con un guía o en un 4x4.',
+    },
+    sources: CABLE_CAR,
+  },
   {
     id: 'learn-kitesurfing',
     page: 'activities',

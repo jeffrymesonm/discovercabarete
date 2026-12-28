@@ -29,8 +29,11 @@ import { POSTS } from '../data/blog/index.mjs';
 /** Photos of the pointer trail (drawings where there is none yet). */
 const TRAIL = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `assets/img/trail/${n}.webp`);
 
-/** Photos the kite window cycles through during the opening (plain sailcloth until there are photos). */
+/** Photos the kite window cycles through during the opening. */
 const INTRO = [1, 2, 3, 4, 5].map((n) => `assets/img/intro/${n}.webp`);
+
+/** Handwritten marks longer than this many letters are set smaller, to stay inside their box. */
+const LONG_MARK = 12;
 
 /** Guide filters, in order. */
 const CATEGORIES = ['eat', 'dance', 'activities', 'excursions', 'events'];
@@ -71,7 +74,8 @@ const EVENT_PHOTOS = { 'weekly-dance': 'assets/img/pages/dance.webp', 'master-of
 
 /**
  * Every card of the guide, in category order. A card shows a photo, or, for restaurants and dance
- * places (no licensed photos of them), a handwritten mark: the cuisine or the nights.
+ * places (no licensed photos of them), a handwritten mark: the cuisine or the nights. The day trips
+ * stay on the activities page: the excursions have their own cards here.
  * @param {string} lang - Language code.
  * @returns {Array<{category: string, href: string, title: string, meta: string, photo?: string, mark?: string}>} Cards.
  */
@@ -79,7 +83,7 @@ function guideCards(lang) {
   return [
     ...RESTAURANTS.map((r) => ({ category: 'eat', href: to(lang, 'eat', r.id), title: r.name, meta: ui('eat.listTitle', lang), mark: t(r.cuisine, lang) })),
     ...VENUES.map((v) => ({ category: 'dance', href: to(lang, 'dance', v.id), title: v.name, meta: venueDays(v.id, lang), mark: venueMark(v.id, lang) })),
-    ...ACTIVITIES.filter((a) => a.photo).map((a) => ({
+    ...ACTIVITIES.filter((a) => a.photo && !a.trip).map((a) => ({
       category: 'activities', href: to(lang, 'activities', a.id), title: t(a.name, lang),
       meta: ui('nav.activities', lang), photo: a.photo.src,
     })),
@@ -149,7 +153,7 @@ export function render(lang) {
 
   const cards = guideCards(lang).map((c, i) => `<li class="guide-item" data-category="${c.category}" data-reveal style="--delay: ${(i % 4) * 80}ms">
             <a class="guide-item__card card" href="${c.href}">
-              ${c.photo ? picture({ file: c.photo, lang, prefix, className: 'guide-item__img', decorative: true }) : `<span class="guide-item__mark display" aria-hidden="true">${esc(c.mark)}</span>`}
+              ${c.photo ? picture({ file: c.photo, lang, prefix, className: 'guide-item__img', decorative: true }) : `<span class="guide-item__mark${c.mark.length > LONG_MARK ? ' guide-item__mark--long' : ''} display" aria-hidden="true">${esc(c.mark)}</span>`}
               <span class="guide-item__body">
                 <span class="guide-item__title display">${esc(c.title)}</span>
                 <span class="guide-item__meta">${esc(c.meta)}</span>${c.photo ? photoNote(c.photo, lang, 'span') : ''}
@@ -193,7 +197,7 @@ export function render(lang) {
         <p class="section__text">${esc(ui('home.excursionsText', lang))}</p>
       </div>
       <div class="container">
-        <ul class="highlight-grid">
+        <ul class="highlight-grid highlight-grid--five">
           ${EXCURSIONS.map((e, i) => `<li data-reveal style="--delay: ${i * 80}ms">
             <a class="guide-item__card card" href="${to(lang, 'excursions', e.id)}">
               ${img({ file: e.photo.src, lang, prefix, className: 'guide-item__img', decorative: true })}

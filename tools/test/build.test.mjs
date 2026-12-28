@@ -23,8 +23,8 @@ before(() => {
   ({ files } = build({ root: ROOT, outDir }));
 });
 
-test('writes the 36 pages and the site files', () => {
-  assert.equal(files.filter((f) => f.endsWith('index.html')).length, 36);
+test('writes the 46 pages and the site files', () => {
+  assert.equal(files.filter((f) => f.endsWith('index.html')).length, 46);
   for (const p of SITE_PAGES) for (const l of LANGS) assert.ok(files.includes(pageFile(p.id, l)), pageFile(p.id, l));
   for (const f of ['404.html', 'sitemap.xml', 'robots.txt', 'llms.txt', 'feed.xml', 'es/feed.xml']) assert.ok(files.includes(f), f);
 });
@@ -51,19 +51,29 @@ test('stale generated pages are removed, other files kept', () => {
 /** One excursion's card on the excursions page. */
 const tripCard = (id, lang) => page('excursions', lang).match(new RegExp(`<article class="trip card" id="${id}"[\\s\\S]*?</article>`))[0];
 
-test('excursions: all four can be booked, and the lowest price', () => {
+test('excursions: all five can be booked, and the lowest price', () => {
   for (const lang of LANGS) assert.doesNotMatch(page('excursions', lang), /btn--soon/);
   assert.ok(page('excursions', 'en').includes('from US$17'));
   assert.ok(page('excursions', 'es').includes('desde US$17'));
   assert.ok(page('excursions', 'en').includes('US$1,000'));
 });
 
-test('the other three excursions are booked on their own card of SG Caribbean, in the language of the page', () => {
+test('the other four excursions are booked on their own card of SG Caribbean, in the language of the page', () => {
   const button = (id, lang) => tripCard(id, lang).match(/<div class="trip__actions">(.*?)<\/div>/)[1];
-  for (const [id, anchor] of [['city-tour', 'tour-city'], ['punta-rusia', 'exc1'], ['horseback', 'tour-horse']]) {
+  for (const [id, anchor] of [['city-tour', 'tour-city'], ['punta-rusia', 'exc1'], ['damajagua', 'tour-damajagua'], ['horseback', 'tour-horse']]) {
     assert.equal(button(id, 'en'), `<a class="btn btn--primary" href="https://caribbeansgtransferstours.com/excursions.html#${anchor}" rel="noopener">Book on SG Caribbean</a>`);
     assert.equal(button(id, 'es'), `<a class="btn btn--primary" href="https://caribbeansgtransferstours.com/es/excursions.html#${anchor}" rel="noopener">Reservar en SG Caribbean</a>`);
   }
+});
+
+test('Damajagua says the minimum age and the last tour, and has a price with and without the zipline', () => {
+  for (const [lang, age, last, head, group] of [['en', 'Minimum age: 12', 'The last tour leaves at 3 PM', ['Group', 'Without zipline', 'With zipline'], '1–2 people'], ['es', 'Edad mínima: 12 años', 'El último tour sale a las 3 PM', ['Grupo', 'Sin zipline', 'Con zipline'], '1–2 personas']]) {
+    const trip = tripCard('damajagua', lang);
+    assert.ok(trip.includes(`<li>${age}</li>`) && trip.includes(`<li>${last}</li>`), lang);
+    assert.deepEqual([...trip.matchAll(/<th scope="col">([^<]+)</g)].map((m) => m[1]), head);
+    assert.ok(trip.includes(`<th scope="row">${group}</th><td>US$105</td><td>US$125</td>`), lang);
+  }
+  assert.match(read('llms.txt'), /Damajagua Waterfalls: .*Minimum age: 12\..*With zipline: .*US\$/);
 });
 
 test('the private catamaran is booked on Pop Catamaran Tours, in the language of the page', () => {
@@ -82,9 +92,9 @@ test('the boat with the jacuzzi goes by its name, in both languages', () => {
   for (const lang of ['en', 'es']) assert.doesNotMatch(page('excursions', lang), /Catamaran with jacuzzi/);
 });
 
-test('the home page says the four excursions can be booked', () => {
-  assert.ok(page('home', 'en').includes('All four are open for booking'));
-  assert.ok(page('home', 'es').includes('Ya puedes reservar los cuatro'));
+test('the home page says the five excursions can be booked', () => {
+  assert.ok(page('home', 'en').includes('All five are open for booking'));
+  assert.ok(page('home', 'es').includes('Ya puedes reservar los cinco'));
 });
 
 test('activities: the label only on the four the user will sell', () => {
@@ -150,7 +160,7 @@ test('local scripts and styles carry a content version', () => {
 
 test('llms.txt and robots.txt', () => {
   const llms = read('llms.txt');
-  for (const name of ['Punta Rusia', 'Ojo Club', 'La Casita de Papi', 'Booking is open for the four excursions', 'Book on SG Caribbean: https://caribbeansgtransferstours.com/excursions.html#tour-city', 'Book on Pop Catamaran Tours: https://popcatamarantours.com/catamaran-cabarete/']) assert.ok(llms.includes(name), name);
+  for (const name of ['Punta Rusia', 'Ojo Club', 'La Casita de Papi', 'Booking is open for the five excursions', 'Book on SG Caribbean: https://caribbeansgtransferstours.com/excursions.html#tour-city', 'Book on Pop Catamaran Tours: https://popcatamarantours.com/catamaran-cabarete/']) assert.ok(llms.includes(name), name);
   for (const part of ['Facts last checked: 2026-', 'Puerto Plata province', '## Frequently asked questions', '### Can you drink the tap water in Cabarete?', '## Health and services', 'Centro Médico Bournigal',
     `Page: ${ORIGIN}/eat/`, `${ORIGIN}/es/tips/`, `Contact: ${EMAIL}`]) assert.ok(llms.includes(part), part);
   const robots = read('robots.txt');
@@ -225,11 +235,21 @@ test('a photo of another place says where it was taken', () => {
   assert.match(page('blog', 'es'), /Foto: Cayo Levantado, Samaná/);
 });
 
-test('El Choco shows an icon until there is a photo of El Choco itself', () => {
-  for (const lang of LANGS) {
-    const card = page('activities', lang).match(/<article class="info-card card" id="el-choco"[\s\S]*?<\/article>/)[0];
-    assert.match(card, /class="art"[\s\S]*?<svg/, lang);
-    assert.doesNotMatch(card, /<img\b|photo-note/, lang);
+/** The card of one activity on the activities page. */
+const activityCard = (id, lang) => page('activities', lang).match(new RegExp(`<article class="[^"]*card[^"]*" id="${id}"[\\s\\S]*?</article>`))[0];
+
+test('El Choco shows its own caves, with the author and the license of the photo', () => {
+  for (const [lang, note] of [['en', 'Photo'], ['es', 'Foto']]) {
+    const card = activityCard('el-choco', lang);
+    assert.match(card, /<img\b[^>]*activities\/el-choco\.webp/, lang);
+    assert.match(card, new RegExp(`${note}: <a href="https://commons\\.wikimedia\\.org/[^"]+" rel="noopener">Rafysindema</a>, <a href="https://creativecommons\\.org/licenses/by-sa/4\\.0/"`), lang);
+  }
+});
+
+test('a card without a photo of its place shows an icon', () => {
+  for (const id of ['dance-classes', 'la-boca', 'natura-market']) {
+    assert.match(activityCard(id, 'en'), /class="art"[\s\S]*?<svg/, id);
+    assert.doesNotMatch(activityCard(id, 'en'), /<img\b|photo-note/, id);
   }
 });
 

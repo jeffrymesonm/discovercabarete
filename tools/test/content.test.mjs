@@ -29,9 +29,11 @@ test('activities: dance classes and the four the user will sell are bookable, in
   assert.deepEqual(ACTIVITIES.filter((a) => a.bookable).map((a) => a.id),
     ['dance-classes', 'dominican-cooking', 'neighborhood-tour', 'laguna-dudu-playa-grande', 'whale-watching']);
   assert.deepEqual(ACTIVITIES.filter((a) => !a.bookable).map((a) => a.id),
-    ['kitesurf', 'surf-encuentro', 'el-choco', 'cabarete-beach', 'dance']);
+    ['kitesurf', 'surf-encuentro', 'el-choco', 'cabarete-beach', 'dance', 'paddle-windsurf', 'la-boca', 'natura-market',
+      'damajagua', 'puerto-plata', 'cayo-arena', 'horseback', 'catamaran', 'sosua', 'rio-san-juan']);
   assert.equal(ACTIVITIES.find((a) => a.id === 'dance').page, 'dance');
-  for (const a of ACTIVITIES.filter((x) => x.id !== 'dance')) assert.equal(a.photo.src, `assets/img/activities/${a.id}.webp`);
+  // Sosúa has the photo of the sister guide; an excursion, its own.
+  for (const a of ACTIVITIES.filter((x) => !['dance', 'sosua'].includes(x.id) && !x.excursion)) assert.equal(a.photo.src, `assets/img/activities/${a.id}.webp`);
 });
 
 test('events: weekly dance nights and Master of the Ocean without invented dates', () => {

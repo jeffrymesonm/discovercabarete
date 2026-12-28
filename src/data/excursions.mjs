@@ -1,10 +1,13 @@
 /**
- * excursions.mjs — The four excursions of the guide (City Tour, Punta Rusia, horseback riding and
- * private catamarans), with their prices.
+ * excursions.mjs — The five excursions of the guide (City Tour, Punta Rusia, Damajagua, horseback
+ * riding and private catamarans), with their prices.
  *
- * Source: sgcaribbeantransfertours llms.txt and excursions.html, checked 2026-12-20.
+ * Source: sgcaribbeantransfertours llms.txt and excursions.html, checked 2026-12-20. Damajagua: added
+ * on 2026-12-27 with SG Caribbean's prices of that day; its minimum age and its last tour are the
+ * user's (SG Caribbean's page said 8 years that day). `option` is an extra with its own price for
+ * each group (`optionUsd`): there, the zipline.
  * Each excursion links to the site that books it (the user's decision, 2026-12-22): the private
- * catamaran to popcatamarantours.com, where each boat has its own page, and the other three to
+ * catamaran to popcatamarantours.com, where each boat has its own page, and the other four to
  * their card on caribbeansgtransferstours.com.
  * The per-person prices are US$5 over SG Caribbean's list (the user's decision, 2026-12-26). The
  * catamarans are priced by the boat, so they keep the price of the source.
@@ -17,6 +20,7 @@ const SG = [{ by: 'internal', note: 'sgcaribbeantransfertours llms.txt + excursi
 
 /** The per-person prices: SG Caribbean's list plus the US$5 the user added. */
 const SG_PLUS_5 = [...SG, { by: 'user', checked: '2026-12-26' }];
+const DAMAJAGUA = [{ ...SG[0], checked: '2026-12-27' }, { by: 'user', checked: '2026-12-27' }];
 
 const POP = 'https://popcatamarantours.com';
 const POP_NAME = 'Pop Catamaran Tours';
@@ -104,6 +108,32 @@ export const EXCURSIONS = [
     from: { usd: 90, condition: { en: 'per person, groups of 11+', es: 'por persona, grupos de 11 o más' } },
     booking: onSg('exc1'),
     sources: SG_PLUS_5,
+  },
+  {
+    id: 'damajagua',
+    name: { en: 'Damajagua Waterfalls', es: 'Charcos de Damajagua' },
+    summary: {
+      en: 'Walk up a forested canyon with a guide and come back down the river, sliding and jumping from pool to pool. You can add a zipline.',
+      es: 'Sube con un guía por un cañón de bosque y baja por el río, resbalando y saltando de charco en charco. Puedes añadir el zipline (tirolina).',
+    },
+    facts: [
+      { en: 'Minimum age: 12', es: 'Edad mínima: 12 años' },
+      { en: 'The last tour leaves at 3 PM', es: 'El último tour sale a las 3 PM' },
+      { en: 'Buffet lunch at the falls and water on the way included', es: 'Almuerzo buffet en las cascadas y agua en el camino incluidos' },
+      PICKUP,
+    ],
+    photo: { src: 'assets/img/excursions/damajagua.webp' },
+    priceUnit: PER_PERSON,
+    option: { without: { en: 'Without zipline', es: 'Sin zipline' }, with: { en: 'With zipline', es: 'Con zipline' } },
+    prices: [
+      { group: GROUP['1-2'], usd: 105, optionUsd: 125 },
+      { group: GROUP['3-5'], usd: 80, optionUsd: 105 },
+      { group: GROUP['6-14'], usd: 70, optionUsd: 85 },
+      { group: GROUP['15-50'], usd: 55, optionUsd: 75 },
+    ],
+    from: { usd: 55, condition: { en: 'per person, groups of 15+', es: 'por persona, grupos de 15 o más' } },
+    booking: onSg('tour-damajagua'),
+    sources: DAMAJAGUA,
   },
   {
     id: 'horseback',

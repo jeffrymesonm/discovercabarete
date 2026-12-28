@@ -35,6 +35,7 @@ import { formatUsd } from '../src/components.mjs';
 import { formatTime } from '../src/format.mjs';
 import { fareDates, fareRows } from '../src/route-planner.mjs';
 import { busSummary } from '../src/bus-summary.mjs';
+import { costOf } from '../src/activity-cost.mjs';
 import { renderNotFound } from '../src/pages/not-found.mjs';
 import * as home from '../src/pages/home.mjs';
 import * as eat from '../src/pages/eat.mjs';
@@ -152,8 +153,9 @@ export function adsTxt() {
  * when its facts were checked, the questions visitors ask and the Spanish pages. */
 function llmsTxt() {
   const lang = 'en';
-  const booking = `Booking is open for the four excursions, each on the site linked next to it: ${absoluteUrl(pagePath('excursions', lang))}`;
+  const booking = `Booking is open for the five excursions, each on the site linked next to it: ${absoluteUrl(pagePath('excursions', lang))}`;
   const venue = (id) => VENUES.find((v) => v.id === id);
+  const glance = (a) => (a.glance ? ` Where: ${t(a.glance.where, lang)}. When: ${t(a.glance.when, lang)}. Cost: ${costOf(a, lang)}.` : '');
   const page = (id) => absoluteUrl(pagePath(id, lang));
   const faqLines = (id) => faqsOf(id).flatMap((f) => [`### ${t(f.question, lang)}`, '', t(f.answer, lang), '']);
   const lines = [
@@ -171,13 +173,14 @@ function llmsTxt() {
     ...NIGHTS.map((n) => `- ${DAY_NAMES[lang][n.day]}: ${venue(n.venue).name}. ${t(venue(n.venue).description, lang)}`), '',
     '## Excursions (prices in US dollars)', '', `Page: ${page('excursions')}`, '',
     ...EXCURSIONS.map((e) => {
+      const byGroup = (key) => e.prices.map((p) => `${t(p.group, lang)} ${formatUsd(p[key])}`).join('; ');
       const prices = e.boats
         ? e.boats.map((b) => `${t(b.name, lang)} ${formatUsd(b.usd)} for the whole boat, ${b.included} people included, +${formatUsd(b.extraUsd)} each extra person`).join('; ')
-        : e.prices.map((p) => `${t(p.group, lang)} ${formatUsd(p.usd)}`).join('; ');
+        : `${byGroup('usd')}${e.option ? `. ${t(e.option.with, lang)}: ${byGroup('optionUsd')}` : ''}`;
       return `- ${t(e.name, lang)}: ${t(e.summary, lang)} ${e.facts.map((f) => t(f, lang)).join('. ')}. ${t(e.priceUnit, lang)}: ${prices}. ${ui('booking.on', lang).replace('{site}', e.booking.site)}: ${t(e.booking.url, lang)}`;
     }), '',
     '## Activities', '', `Page: ${page('activities')}`, '',
-    ...ACTIVITIES.map((a) => `- ${t(a.name, lang)}${a.bookable && !a.booking ? ' (bookable soon)' : ''}: ${t(a.body, lang)}${a.booking ? ` ${ui('booking.on', lang).replace('{site}', a.booking.site)}: ${t(a.booking.url, lang)}` : ''}`), '',
+    ...ACTIVITIES.map((a) => `- ${t(a.name, lang)}${a.bookable && !a.booking ? ' (bookable soon)' : ''}: ${t(a.body, lang)}${glance(a)}${a.booking ? ` ${ui('booking.on', lang).replace('{site}', a.booking.site)}: ${t(a.booking.url, lang)}` : ''}`), '',
     '## Events', '', `Page: ${page('events')}`, '',
     ...EVENTS.map((e) => `- ${t(e.name, lang)} (${t(e.when, lang)}): ${t(e.body, lang)}`), '',
     '## Getting around', '', `Page: ${page('getting-around')}`, '',

@@ -23,9 +23,9 @@ test('checkEntries reports missing or duplicate ids and bad sources', () => {
   assert.equal(checkEntries('x', [{ id: 'a', sources: [{ url: 'https://a.b', checked: '20-12-2026' }] }]).length, 1);
 });
 
-test('excursions: the four the user picked, with valid data', () => {
+test('excursions: the five the user picked, with valid data', () => {
   assert.deepEqual(checkEntries('excursions', EXCURSIONS), []);
-  assert.deepEqual(EXCURSIONS.map((e) => e.id), ['city-tour', 'punta-rusia', 'horseback', 'catamaran']);
+  assert.deepEqual(EXCURSIONS.map((e) => e.id), ['city-tour', 'punta-rusia', 'damajagua', 'horseback', 'catamaran']);
 });
 
 test('excursion prices: US$5 per person over SG Caribbean, boats at the price of the source', () => {
@@ -33,6 +33,8 @@ test('excursion prices: US$5 per person over SG Caribbean, boats at the price of
   assert.deepEqual(usd('city-tour'), [35, 25, 20, 17]);
   assert.deepEqual(usd('punta-rusia'), [128.95, 105, 90]);
   assert.deepEqual(usd('horseback'), [90, 75, 70, 65]);
+  assert.deepEqual(usd('damajagua'), [105, 80, 70, 55]);
+  assert.deepEqual(EXCURSIONS.find((e) => e.id === 'damajagua').prices.map((p) => p.optionUsd), [125, 105, 85, 75]);
   assert.deepEqual(EXCURSIONS.find((e) => e.id === 'catamaran').boats.map((b) => [b.name.en, b.usd, b.included, b.extraUsd]), [
     ['The Ocean King IV', 1000, 15, 45],
     ['Fountaine Pajot 43 ft', 1100, 15, 25],

@@ -1,9 +1,10 @@
 /**
  * sources.mjs — The pages the blog posts cite, with the name printed in each post's list of sources.
- * All read 2026-12-22.
+ * Read 2026-12-22, except those of the articles about what to do, read 2026-12-27.
  */
 
 const checked = '2026-12-22';
+const later = '2026-12-27';
 
 export const SRC = {
   acento: { url: 'https://acento.com.do/opinion/la-colonia-esclava-de-zephaniah-kingsley-9195613.html', name: { en: 'Acento: the slave colony of Zephaniah Kingsley (in Spanish)', es: 'Acento: la colonia esclava de Zephaniah Kingsley' }, checked },
@@ -30,4 +31,25 @@ export const SRC = {
   condos: { url: 'https://cabaretecondos.com/blog/cabarete-public-transportation-guide', name: { en: 'Cabarete Condos: public transportation guide', es: 'Cabarete Condos: guía del transporte público (en inglés)' }, checked },
   osm: { url: 'https://www.openstreetmap.org/directions', name: { en: 'OpenStreetMap: road distances and driving times', es: 'OpenStreetMap: distancias por carretera y tiempos de manejo' }, checked },
   user: { by: 'user', checked: '2026-12-20' },
+  exploras27: { url: 'https://www.exploras.do/blog/27-charcos-de-damajagua-waterfalls-guide', name: { en: 'Exploras: guide to the 27 waterfalls of Damajagua, 2026', es: 'Exploras: guía de los 27 Charcos de Damajagua, 2026 (en inglés)' }, checked: later },
+  godr27: { url: 'https://www.godominicanrepublic.com/things-to-do/27-charcos-de-damajagua', name: { en: 'Go Dominican Republic: 27 Charcos de Damajagua', es: 'Go Dominican Republic: 27 Charcos de Damajagua (en inglés)' }, checked: later },
+  saltos: { url: 'https://saltosdeladamajagua.com/', name: { en: 'Saltos de la Damajagua: routes, ages and hours', es: 'Saltos de la Damajagua: rutas, edades y horarios' }, checked: later },
+  explorasPuertoPlata: { url: 'https://www.exploras.do/things-to-do/puerto-plata', name: { en: 'Exploras: things to do in Puerto Plata, 2026', es: 'Exploras: qué hacer en Puerto Plata, 2026 (en inglés)' }, checked: later },
+  explorasCableCar: { url: 'https://www.exploras.do/blog/teleferico-puerto-plata-cable-car-closed-isabel-de-torres', name: { en: 'Exploras: the Puerto Plata cable car, closed since 2024', es: 'Exploras: el teleférico de Puerto Plata, cerrado desde 2024 (en inglés)' }, checked: later },
+  diarioLibre: { url: 'https://www.diariolibre.com/politica/gobierno/2026/10/03/inician-trabajos-para-modernizar-teleferico-de-puerto-plata/3677880', name: { en: 'Diario Libre: works begin on the Puerto Plata cable car, October 2026 (in Spanish)', es: 'Diario Libre: inician los trabajos del teleférico de Puerto Plata, octubre de 2026' }, checked: later },
+  amberMuseum: { url: 'https://www.ambermuseum.com/', name: { en: 'Amber Museum: opening hours', es: 'Museo del Ámbar: horario (en inglés)' }, checked: later },
+  wikivoyagePuertoPlata: { url: 'https://en.wikivoyage.org/wiki/Puerto_Plata', name: { en: 'Wikivoyage: Puerto Plata', es: 'Wikivoyage: Puerto Plata (en inglés)' }, checked: later },
+  lagunaSov: { url: 'https://lagunasov.do/', name: { en: 'Laguna SOV: water park and hours', es: 'Laguna SOV: parque acuático y horario (en inglés)' }, checked: later },
+  oceanWorld: { url: 'https://www.godominicanrepublic.com/things-to-do/ocean-world-adventure-park', name: { en: 'Go Dominican Republic: Ocean World', es: 'Go Dominican Republic: Ocean World (en inglés)' }, checked: later },
+  caleton: { url: 'https://lagunagrigri.com/attractions/playa-caleton/', name: { en: 'Laguna Gri-Gri: Playa Caletón', es: 'Laguna Gri-Gri: Playa Caletón (en inglés)' }, checked: later },
+  godrGriGri: { url: 'https://www.godominicanrepublic.com/things-to-do/laguna-gri-gri', name: { en: 'Go Dominican Republic: Laguna Gri-Gri', es: 'Go Dominican Republic: Laguna Gri-Gri (en inglés)' }, checked: later },
+  godrGrande: { url: 'https://www.godominicanrepublic.com/things-to-do/playa-grande', name: { en: 'Go Dominican Republic: Playa Grande', es: 'Go Dominican Republic: Playa Grande (en inglés)' }, checked: later },
+  godrCabareteBeach: { url: 'https://www.godominicanrepublic.com/things-to-do/playa-cabarete', name: { en: 'Go Dominican Republic: Playa Cabarete', es: 'Go Dominican Republic: Playa Cabarete (en inglés)' }, checked: later },
+  cabareteDrBeach: { url: 'https://cabaretedr.com/cabarete/beach/', name: { en: 'CabareteDR: the beaches of Cabarete', es: 'CabareteDR: las playas de Cabarete (en inglés)' }, checked: later },
+  drrBeaches: { url: 'https://drrevealed.com/blog/beaches/best-beaches-near-cabarete-ultimate-2026-guide-to-dominican-coast', name: { en: 'DR Revealed: beaches near Cabarete, 2026', es: 'DR Revealed: playas cerca de Cabarete, 2026 (en inglés)' }, checked: later },
+  dominicanAbroad: { url: 'https://www.dominicanabroad.com/things-to-do-in-cabarete-travel/', name: { en: 'Dominican Abroad: things to do in Cabarete', es: 'Dominican Abroad: qué hacer en Cabarete (en inglés)' }, checked: later },
+  explorasSosua: { url: 'https://www.exploras.do/blog/sosua-beach-guide', name: { en: 'Exploras: Sosúa Beach guide, 2026', es: 'Exploras: guía de las playas de Sosúa, 2026 (en inglés)' }, checked: later },
+  monkeyJungle: { url: 'https://monkeysindominicanrepublic.com/guides/sosua-dominican-republic-guide/', name: { en: 'Monkeys in Dominican Republic: Monkey Jungle, near Sosúa', es: 'Monkeys in Dominican Republic: Monkey Jungle, cerca de Sosúa (en inglés)' }, checked: later },
+  cabareteKids: { url: 'https://cabarete.com/cabaretes-top-activities-for-kids/', name: { en: 'Cabarete.com: activities for children', es: 'Cabarete.com: actividades para niños (en inglés)' }, checked: later },
+  naturaMarket: { url: 'https://naturacabana.com/natura-market-cabarete/', name: { en: 'Natura Cabana: the monthly market', es: 'Natura Cabana: el mercado mensual (en inglés)' }, checked: later },
 };

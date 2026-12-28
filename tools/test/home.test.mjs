@@ -75,10 +75,10 @@ test('the opening lands on the same photo the hero shows', () => {
   }
 });
 
-test('until there are photos of Cabarete for it, the kite of the opening changes its sailcloth', () => {
+test('the kite of the opening shows five photos of Cabarete, one at a time', () => {
   const slides = page('home', 'en').match(/data-preloader-slides>[\s\S]*?<\/div>/)[0];
-  assert.equal((slides.match(/<span class="art[ "]/g) || []).length, 5);
-  assert.equal((slides.match(/class="art is-active"/g) || []).length, 1);
+  assert.deepEqual([...slides.matchAll(/src="([^"?]+)/g)].map(([, src]) => src), [1, 2, 3, 4, 5].map((n) => `assets/img/intro/${n}.webp`));
+  assert.equal((slides.match(/<img class="is-active"/g) || []).length, 1);
   const script = fs.readFileSync(new URL('../../assets/js/preloader.js', import.meta.url), 'utf8');
   assert.match(script, /querySelector\('\[data-preloader-slides\]'\)/);
 });
@@ -119,4 +119,25 @@ test('card links are named by their title, not by the photo description', () => 
 
 test('guide cards do not repeat the booking label', () => {
   assert.doesNotMatch(page('home', 'en'), /guide-item__meta">Booking opens soon</);
+});
+
+test('the five excursions fill their rows: no card is left alone in half a row', () => {
+  const css = fs.readFileSync(new URL('../../assets/css/styles.css', import.meta.url), 'utf8');
+  for (const l of LANGS) {
+    const grid = page('home', l).match(/<ul class="highlight-grid highlight-grid--five">[\s\S]*?<\/ul>/)?.[0] ?? '';
+    assert.equal((grid.match(/<li\b/g) || []).length, 5, l);
+  }
+  // Phones: two by two, and the last one across. Tablets: three and two. Wide screens: the five in a row.
+  assert.match(css, /\.highlight-grid--five > :last-child \{\s*grid-column: span 2;/);
+  assert.match(css, /\.highlight-grid--five \{\s*grid-template-columns: repeat\(6, minmax\(0, 1fr\)\);/);
+  assert.match(css, /\.highlight-grid--five \{\s*grid-template-columns: repeat\(5, minmax\(0, 1fr\)\);/);
+});
+
+test('a kind of food with a long name gets smaller letters, so it fits its tile', () => {
+  for (const l of LANGS) {
+    const marks = [...page('home', l).matchAll(/<span class="(guide-item__mark[^"]*)"[^>]*>([^<]+)</g)];
+    assert.ok(marks.some(([, , text]) => text.length > 12), l);
+    for (const [, cls, text] of marks) assert.equal(cls.includes('guide-item__mark--long'), text.length > 12, `${l}: ${text}`);
+  }
+  assert.match(fs.readFileSync(new URL('../../assets/css/styles.css', import.meta.url), 'utf8'), /\.guide-item__mark--long \{[^}]*text-align: center;/);
 });
