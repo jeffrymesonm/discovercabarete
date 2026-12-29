@@ -6,7 +6,9 @@
 import { esc, attr } from '../../tools/lib/html.mjs';
 import { checkedOn } from '../../tools/lib/freshness.mjs';
 import { organizationNode, blogNode, blogPostingNode } from '../../tools/lib/schema.mjs';
+import { imageSize } from '../../tools/lib/image-size.mjs';
 import { pageHero, heroPhoto, dateLine, nextLinks, faqSection, postCards, photoNote, img } from '../components.mjs';
+import { media } from '../data/media.mjs';
 import { pageTrail, relativeHref, rootPrefix } from '../site.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { pageName } from '../i18n/page-name.mjs';
@@ -87,8 +89,17 @@ function blockHtml(block, from) {
           </div>`;
   }
   if (block.photo) {
-    return `<figure class="post-photo card">
+    return `<figure class="post-photo${block.tall ? ' post-photo--tall' : ''} card">
             ${img({ file: block.photo, lang, prefix: rootPrefix(pageId, lang) })}${photoNote(block.photo, lang, 'figcaption')}
+          </figure>`;
+  }
+  if (block.video) {
+    // Nothing is downloaded until the visitor plays it; until then, its poster holds the place.
+    const prefix = rootPrefix(pageId, lang);
+    const { width, height } = imageSize(block.poster);
+    return `<figure class="post-photo post-photo--tall card">
+            <video src="${attr(prefix + block.video)}" poster="${attr(prefix + block.poster)}" width="${width}" height="${height}" controls playsinline preload="none" aria-label="${attr(t(media(block.video).shows, lang))}"></video>
+            <figcaption class="photo-note">${esc(ui('blog.silentVideo', lang))}</figcaption>
           </figure>`;
   }
   throw new Error(`${pageId}: unknown block ${Object.keys(block)}`);

@@ -8,6 +8,7 @@ import { submission } from '../indexnow.mjs';
 import { checkEntries } from '../lib/data-check.mjs';
 import { ROOT } from '../lib/image-size.mjs';
 import { POSTS, postPageId } from '../../src/data/blog/index.mjs';
+import { ACTIVITIES } from '../../src/data/activities.mjs';
 import { hasPhoto } from '../../src/data/media.mjs';
 import { neededPhoto } from '../../src/data/photos-needed.mjs';
 import { rich, plain } from '../../src/rich-text.mjs';
@@ -62,9 +63,9 @@ test('every post cites at least two public sources, by name', () => {
   }
 });
 
-test('no fares and no phone numbers: the fares wait for the user', () => {
-  const texts = POSTS.map(({ sources, ...post }) => post);
-  assert.doesNotMatch(JSON.stringify(texts), /US\$|RD\$|DOP|€|\$\s?\d|\d+ (pesos|dollars|dólares)|\b(809|829|849)\b|\+1/);
+test('no fares and no phone numbers: the only price is the one the user gave, of the Italian cooking class', () => {
+  const texts = POSTS.map(({ sources, ...post }) => (post.id === 'italian-cooking' ? JSON.stringify(post).replaceAll('RD$2,500', '') : JSON.stringify(post)));
+  assert.doesNotMatch(texts.join('\n'), /US\$|RD\$|DOP|€|\$\s?\d|\d+ (pesos|dollars|dólares)|\b(809|829|849)\b|\+1/);
 });
 
 test('tables: every row has a cell for each heading', () => {
@@ -78,6 +79,35 @@ test('photos are listed with what they show or as still to take, and pages exist
     for (const file of [post.photo, ...post.sections.flatMap((s) => s.body).map((b) => b.photo).filter(Boolean)]) assert.ok(hasPhoto(file) || neededPhoto(file), file);
     for (const id of [...post.pages, ...post.next.map((n) => n.page)]) assert.ok(PAGES.some((p) => p.id === id), `${post.id}: ${id}`);
     assert.ok(post.pages.length > 0, `${post.id}: no page of the guide links to it`);
+  }
+});
+
+test('the Italian cooking class: price, group, dates and who teaches it, the same in the article and on its card', () => {
+  const post = POSTS.find((p) => p.id === 'italian-cooking');
+  const card = ACTIVITIES.find((a) => a.id === 'italian-cooking');
+  assert.equal(card.post, post.id);
+  for (const lang of LANGS) {
+    const html = unescape(page(postPageId(post.id), lang));
+    for (const fact of [/RD\$2,500/, /Elsa/, /Puglia/, lang === 'en' ? /12 to 30 people/ : /12 a 30 personas/, /href="https:\/\/www\.instagram\.com\/casapaduracabarete\/"/]) assert.match(html, fact, lang);
+    assert.match(card.body[lang], lang === 'en' ? /12 to 30 people/ : /12 a 30 personas/);
+  }
+});
+
+test('the four photos of Casa Padura and its video are in the article', () => {
+  for (const lang of LANGS) {
+    const html = page(postPageId('italian-cooking'), lang);
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    for (const file of ['blog/italian-cooking', 'activities/italian-cooking', 'blog/italian-cooking-kitchen', 'blog/italian-cooking-pool']) assert.ok(main.includes(`assets/img/${file}.webp"`), `${lang}: ${file}`);
+    const video = main.match(/<video\b[^>]*>/)?.[0];
+    assert.ok(video, lang);
+    assert.match(video, /src="[^"]*assets\/video\/casa-padura-table\.mp4"/);
+    assert.match(video, /poster="[^"]*assets\/img\/blog\/italian-cooking-table\.webp"/);
+    // It waits for the visitor: nothing is downloaded or played before that.
+    assert.match(video, / controls /);
+    assert.match(video, /preload="none"/);
+    assert.doesNotMatch(video, /autoplay/);
+    assert.match(video, /aria-label="[^"]+"/);
+    assert.match(video, /width="464" height="832"/);
   }
 });
 

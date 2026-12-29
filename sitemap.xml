@@ -45,14 +45,14 @@
   </url>
   <url>
     <loc>https://discovercabarete.com/activities/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://discovercabarete.com/activities/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://discovercabarete.com/es/activities/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://discovercabarete.com/activities/"/>
   </url>
   <url>
     <loc>https://discovercabarete.com/es/activities/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://discovercabarete.com/activities/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://discovercabarete.com/es/activities/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://discovercabarete.com/activities/"/>
@@ -129,14 +129,14 @@
   </url>
   <url>
     <loc>https://discovercabarete.com/blog/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://discovercabarete.com/blog/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://discovercabarete.com/es/blog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://discovercabarete.com/blog/"/>
   </url>
   <url>
     <loc>https://discovercabarete.com/es/blog/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://discovercabarete.com/blog/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://discovercabarete.com/es/blog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://discovercabarete.com/blog/"/>
@@ -182,6 +182,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://discovercabarete.com/blog/27-waterfalls-damajagua-from-cabarete/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://discovercabarete.com/es/blog/27-charcos-damajagua-desde-cabarete/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://discovercabarete.com/blog/27-waterfalls-damajagua-from-cabarete/"/>
+  </url>
+  <url>
+    <loc>https://discovercabarete.com/blog/italian-cooking-class-cabarete/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://discovercabarete.com/blog/italian-cooking-class-cabarete/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://discovercabarete.com/es/blog/clase-de-cocina-italiana-cabarete/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://discovercabarete.com/blog/italian-cooking-class-cabarete/"/>
+  </url>
+  <url>
+    <loc>https://discovercabarete.com/es/blog/clase-de-cocina-italiana-cabarete/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://discovercabarete.com/blog/italian-cooking-class-cabarete/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://discovercabarete.com/es/blog/clase-de-cocina-italiana-cabarete/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://discovercabarete.com/blog/italian-cooking-class-cabarete/"/>
   </url>
   <url>
     <loc>https://discovercabarete.com/blog/cabarete-with-kids/</loc>

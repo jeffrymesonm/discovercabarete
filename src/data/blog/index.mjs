@@ -8,14 +8,14 @@
  * - `answer`: the short answer at the top, two to four sentences that stand on their own: what
  *   search engines and AI assistants quote;
  * - `sections`: each with an `id` (its anchor), a `heading` and a `body` of blocks: {p}, {list},
- *   {steps}, {table: {caption, head, rows}} or {photo}. Texts take **bold** and links (see
- *   rich-text.mjs);
+ *   {steps}, {table: {caption, head, rows}}, {photo} (with `tall` when it is upright) or {video,
+ *   poster}, an upright video without sound. Texts take **bold** and links (see rich-text.mjs);
  * - `faqs`: questions with a plain answer, printed at the end and in the FAQPage JSON-LD;
  * - `pages`: pages of the guide that link to the post; `next`: the page buttons that close it;
  * - `sources`: where its facts come from, each with the name printed at the end of the post.
  *
- * Nothing is invented: a fact no source gives is left out, and fares wait for the user, as in the
- * rest of the guide. No post imports the site map or the interface strings, which read this file.
+ * Nothing is invented: a fact no source gives is left out, and prices wait for the user, as in the
+ * rest of the guide (so far, only that of the Italian cooking class). No post imports the site map or the interface strings, which read this file.
  */
 import { post as history } from './history.mjs';
 import { post as kitesurfing } from './kitesurfing.mjs';
@@ -28,9 +28,10 @@ import { post as withKids } from './with-kids.mjs';
 import { post as rainyDays } from './rainy-days.mjs';
 import { post as threeDays } from './three-days.mjs';
 import { post as damajagua } from './damajagua.mjs';
+import { post as italianCooking } from './italian-cooking.mjs';
 
 /** Every post, in the order the blog page shows them. */
-export const POSTS = [threeDays, beaches, damajagua, withKids, rainyDays, history, samana, transport, kitesurfing, elChoco, merengueBachata];
+export const POSTS = [threeDays, beaches, damajagua, italianCooking, withKids, rainyDays, history, samana, transport, kitesurfing, elChoco, merengueBachata];
 
 /**
  * Page id of a post.

@@ -37,9 +37,9 @@ test('restaurants: the user’s own picks stay out of the top 5 of the guides', 
   }
 });
 
-test('activities: dance classes and the four the user will sell are bookable, in order', () => {
+test('activities: dance classes, the Italian cooking class and the four the user will sell are bookable, in order', () => {
   assert.deepEqual(ACTIVITIES.filter((a) => a.bookable).map((a) => a.id),
-    ['dance-classes', 'dominican-cooking', 'neighborhood-tour', 'laguna-dudu-playa-grande', 'whale-watching']);
+    ['dance-classes', 'italian-cooking', 'dominican-cooking', 'neighborhood-tour', 'laguna-dudu-playa-grande', 'whale-watching']);
   assert.deepEqual(ACTIVITIES.filter((a) => !a.bookable).map((a) => a.id),
     ['kitesurf', 'surf-encuentro', 'el-choco', 'cabarete-beach', 'dance', 'paddle-windsurf', 'la-boca', 'natura-market',
       'damajagua', 'puerto-plata', 'cayo-arena', 'horseback', 'catamaran', 'sosua', 'rio-san-juan']);
@@ -104,15 +104,19 @@ test('tips: the seasons are those of the north coast, where winter is the rainy 
   assert.doesNotMatch(JSON.stringify(TIPS), /December to April is the driest/);
 });
 
-test('activities: only the dance classes take bookings today, on the teacher’s site in each language', () => {
-  assert.deepEqual(ACTIVITIES.filter((a) => a.booking).map((a) => a.id), ['dance-classes']);
+test('activities: the dance classes and the Italian cooking class take bookings today, each where its teacher does', () => {
+  assert.deepEqual(ACTIVITIES.filter((a) => a.booking).map((a) => a.id), ['dance-classes', 'italian-cooking']);
+  const instagram = 'https://www.instagram.com/casapaduracabarete/';
+  assert.deepEqual(ACTIVITIES.find((a) => a.id === 'italian-cooking').booking, { site: 'Instagram', url: { en: instagram, es: instagram } });
   const { booking, body } = ACTIVITIES.find((a) => a.id === 'dance-classes');
   assert.deepEqual(booking, { site: 'Salsa Bachata Cabarete', url: { en: 'https://salsabachatacabarete.com/index-en.html', es: 'https://salsabachatacabarete.com/' } });
   for (const lang of ['en', 'es']) assert.match(body[lang], /Cabarete/);
 });
 
-test('no prices in activities, transport or tips', () => {
-  assert.doesNotMatch(JSON.stringify({ ACTIVITIES, TRANSPORT, TIPS }), /US\$|RD\$|DOP|€|\$\s?\d/);
+test('no prices in activities, transport or tips, except the one the user gave: the Italian cooking class', () => {
+  const others = ACTIVITIES.filter((a) => a.id !== 'italian-cooking');
+  assert.doesNotMatch(JSON.stringify({ others, TRANSPORT, TIPS }), /US\$|RD\$|DOP|€|\$\s?\d/);
+  assert.deepEqual(ACTIVITIES.find((a) => a.id === 'italian-cooking').glance.cost, { en: 'RD$2,500 per person', es: 'RD$2,500 por persona' });
 });
 
 test('no phone numbers in the guide data, except 911 in the emergency tip', () => {

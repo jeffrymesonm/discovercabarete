@@ -1,7 +1,8 @@
 /**
- * media.mjs — Every photo of the site: what it shows (its alt text, in both languages) and its credit.
+ * media.mjs — Every photo and video of the site: what it shows (its alt text, in both languages) and its credit.
  *
- * Owner: photos from the operator's own sites (tours, boats, whales, Playa Sosúa from the air).
+ * Owner: photos from the operator's own sites (tours, boats, whales, Playa Sosúa from the air), and
+ * those of Casa Padura, which the house gave the user for the guide (December 2026).
  * The rest come from Wikimedia Commons and Flickr, December 2026, and were taken in the place they are shown for
  * (`taken`); what has no such photo yet shows a drawing (src/data/photos-needed.mjs). The photo of
  * the hero is filed there as Cabarete, without coordinates, so its alt text says "north coast".
@@ -17,6 +18,7 @@ import { neededPhoto } from './photos-needed.mjs';
 const HOME_PHOTO = 'assets/img/hero-poster.webp';
 
 const owner = { license: 'Owner' };
+const casaPadura = { ...owner, author: 'Casa Padura' };
 const cc0 = (url, author = null) => ({ license: 'CC0', url, author });
 const pd = (url, author = null) => ({ license: 'Public domain', url, author });
 /** A Creative Commons license that asks for the credit, e.g. cc('BY-SA', '3.0', url, author). */
@@ -117,6 +119,11 @@ export const MEDIA = [
   { file: 'assets/img/blog/samana.webp', credit: SRC.cayoLevantado, place: PLACE.cayoLevantado, shows: { en: 'Tall palm trees and lounge chairs on the white sand of Cayo Levantado', es: 'Palmeras altas y tumbonas sobre la arena blanca de Cayo Levantado' } },
   { file: 'assets/img/blog/with-kids.webp', credit: SRC.beachDay, shows: { en: 'Cabarete beach with a parasol and loungers, people at the water’s edge and kites in the distance', es: 'La playa de Cabarete con una sombrilla y tumbonas, gente en la orilla y cometas a lo lejos' } },
   { file: 'assets/img/blog/el-choco.webp', credit: SRC.chocoLagoon, shows: { en: 'A guide poling a blue rowboat with visitors in life jackets across the Cabarete lagoon', es: 'Un guía empujando con una vara un bote azul, con visitantes en chaleco, por la laguna de Cabarete' } },
+  { file: 'assets/img/blog/italian-cooking.webp', credit: casaPadura, shows: { en: 'Three smiling women of the Casa Padura team, in aprons, behind the table of the class and in front of the garden', es: 'Tres mujeres del equipo de Casa Padura, sonrientes y con delantal, detrás de la mesa de la clase y delante del jardín' } },
+  { file: 'assets/img/blog/italian-cooking-kitchen.webp', credit: casaPadura, shows: { en: 'The room of the class: a wooden table with a bench, the open kitchen behind it and ivy on the wall', es: 'La sala de la clase: una mesa de madera con un banco, la cocina abierta al fondo y enredaderas en la pared' } },
+  { file: 'assets/img/blog/italian-cooking-pool.webp', credit: casaPadura, shows: { en: 'The pool of Casa Padura between palm trees and the white house, with ivy up to the roof', es: 'La piscina de Casa Padura entre palmeras y la casa blanca, con enredaderas hasta el techo' } },
+  { file: 'assets/img/blog/italian-cooking-table.webp', credit: casaPadura, shows: { en: 'A board with eggs, grapes and raw vegetables on the kitchen counter of Casa Padura', es: 'Una tabla con huevos, uvas y verduras crudas sobre la encimera de Casa Padura' } },
+  { file: 'assets/video/casa-padura-table.mp4', credit: casaPadura, shows: { en: 'The kitchen counter of Casa Padura at Christmas, served with focaccia, eggs, salads and sauces', es: 'La encimera de Casa Padura en Navidad, servida con focaccia, huevos, ensaladas y salsas' } },
 
   // Activities
   { file: 'assets/img/activities/cabarete-beach.webp', credit: SRC.northCoastBeach, shows: SHOWS.northCoastBeach },
@@ -126,12 +133,13 @@ export const MEDIA = [
   { file: 'assets/img/activities/paddle-windsurf.webp', credit: SRC.windsurfBoards, shows: { en: 'Windsurf boards on the sand of Cabarete, with bathers in the sea and kites overhead', es: 'Tablas de windsurf sobre la arena de Cabarete, con bañistas en el mar y cometas en el aire' } },
   { file: 'assets/img/activities/neighborhood-tour.webp', credit: SRC.chickenStand, shows: { en: 'A wooden stand that sells charcoal chicken on a Cabarete street, lit up at night', es: 'Un puesto de madera que vende pollo al carbón en una calle de Cabarete, iluminado de noche' } },
   { file: 'assets/img/activities/dominican-cooking.webp', credit: SRC.sancocho, place: { en: 'Punta Cana', es: 'Punta Cana' }, shows: { en: 'A bowl of sancocho, the Dominican stew, with corn and a side of white rice', es: 'Un plato de sancocho dominicano con mazorca y arroz blanco al lado' } },
+  { file: 'assets/img/activities/italian-cooking.webp', credit: casaPadura, shows: { en: 'The long tables of Casa Padura seen from above, set for the class with boards, bowls and aprons', es: 'Las mesas largas de Casa Padura vistas desde arriba, preparadas para la clase con tablas, boles y delantales' } },
   { file: 'assets/img/activities/laguna-dudu-playa-grande.webp', credit: SRC.dudu, shows: { en: 'Laguna Dudú: still, dark water below a rock wall covered in trees', es: 'La Laguna Dudú: agua oscura y quieta al pie de una pared de roca cubierta de árboles' } },
   { file: 'assets/img/activities/rio-san-juan.webp', credit: SRC.caleton, shows: { en: 'Playa Caletón, in Río San Juan: golden sand, turquoise water and a green cliff', es: 'Playa Caletón, en Río San Juan: arena dorada, agua turquesa y un acantilado verde' } },
 ];
 
 /**
- * Looks up a photo.
+ * Looks up a photo or a video.
  * @param {string} file - Path from the site root, e.g. "assets/img/hero-poster.webp".
  * @returns {{file: string, credit: object, shows: {en: string, es: string}}} The entry.
  * @throws {Error} When the file is not listed, so no photo ships without an alt text.

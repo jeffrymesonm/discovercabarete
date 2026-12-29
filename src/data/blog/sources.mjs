@@ -1,10 +1,12 @@
 /**
  * sources.mjs — The pages the blog posts cite, with the name printed in each post's list of sources.
- * Read 2026-12-22, except those of the articles about what to do, read 2026-12-27.
+ * Read 2026-12-22, except those of the articles about what to do, read 2026-12-27, and those of the
+ * Italian cooking class, 2026-12-29.
  */
 
 const checked = '2026-12-22';
 const later = '2026-12-27';
+const latest = '2026-12-29';
 
 export const SRC = {
   acento: { url: 'https://acento.com.do/opinion/la-colonia-esclava-de-zephaniah-kingsley-9195613.html', name: { en: 'Acento: the slave colony of Zephaniah Kingsley (in Spanish)', es: 'Acento: la colonia esclava de Zephaniah Kingsley' }, checked },
@@ -52,4 +54,7 @@ export const SRC = {
   monkeyJungle: { url: 'https://monkeysindominicanrepublic.com/guides/sosua-dominican-republic-guide/', name: { en: 'Monkeys in Dominican Republic: Monkey Jungle, near Sosúa', es: 'Monkeys in Dominican Republic: Monkey Jungle, cerca de Sosúa (en inglés)' }, checked: later },
   cabareteKids: { url: 'https://cabarete.com/cabaretes-top-activities-for-kids/', name: { en: 'Cabarete.com: activities for children', es: 'Cabarete.com: actividades para niños (en inglés)' }, checked: later },
   naturaMarket: { url: 'https://naturacabana.com/natura-market-cabarete/', name: { en: 'Natura Cabana: the monthly market', es: 'Natura Cabana: el mercado mensual (en inglés)' }, checked: later },
+  casaPadura: { url: 'https://www.instagram.com/casapaduracabarete/', name: { en: 'Instagram: Casa Padura', es: 'Instagram: Casa Padura' }, checked: latest },
+  casaPaduraDecember: { url: 'https://www.instagram.com/p/DhgnaIPh2pf/', name: { en: 'Instagram: Paolina Wehbe at the pasta class, December 2026 (in Spanish)', es: 'Instagram: Paolina Wehbe en la clase de pasta, diciembre de 2026' }, checked: latest },
+  casaPaduraNovember: { url: 'https://www.instagram.com/p/DfSkGvUAagn/', name: { en: 'Instagram: Lola Lasry at the pasta class, November 2026 (in Spanish)', es: 'Instagram: Lola Lasry en la clase de pasta, noviembre de 2026' }, checked: latest },
 };

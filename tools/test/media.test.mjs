@@ -24,7 +24,8 @@ test('every media entry exists and every image or video file is listed', () => {
 
 test('every photo the data uses has a MEDIA entry, or is on the list of photos still to take', () => {
   const used = [...EXCURSIONS.flatMap((e) => [e.photo.src, ...(e.boats || []).map((b) => b.photo.src)]),
-    ...ACTIVITIES.filter((a) => a.photo).map((a) => a.photo.src), ...POSTS.map((p) => p.photo)];
+    ...ACTIVITIES.filter((a) => a.photo).map((a) => a.photo.src), ...POSTS.map((p) => p.photo),
+    ...POSTS.flatMap((p) => p.sections.flatMap((s) => s.body)).filter((b) => b.video).flatMap((b) => [b.video, b.poster])];
   for (const f of used) assert.ok(hasPhoto(f) || neededPhoto(f), f);
 });
 

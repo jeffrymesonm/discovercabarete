@@ -23,8 +23,8 @@ before(() => {
   ({ files } = build({ root: ROOT, outDir }));
 });
 
-test('writes the 46 pages and the site files', () => {
-  assert.equal(files.filter((f) => f.endsWith('index.html')).length, 46);
+test('writes the 48 pages and the site files', () => {
+  assert.equal(files.filter((f) => f.endsWith('index.html')).length, 48);
   for (const p of SITE_PAGES) for (const l of LANGS) assert.ok(files.includes(pageFile(p.id, l)), pageFile(p.id, l));
   for (const f of ['404.html', 'sitemap.xml', 'robots.txt', 'llms.txt', 'feed.xml', 'es/feed.xml']) assert.ok(files.includes(f), f);
 });
@@ -101,6 +101,14 @@ test('activities: the label only on the four the user will sell', () => {
   assert.equal(count(page('activities', 'en'), 'btn--soon'), 4);
   assert.match(page('activities', 'en'), /id="dance-classes"[\s\S]*?<a class="btn btn--primary" href="https:\/\/salsabachatacabarete\.com\/index-en\.html" rel="noopener">Book on Salsa Bachata Cabarete<\/a>/);
   assert.match(page('activities', 'es'), /id="dance-classes"[\s\S]*?<a class="btn btn--primary" href="https:\/\/salsabachatacabarete\.com\/" rel="noopener">Reservar en Salsa Bachata Cabarete<\/a>/);
+});
+
+test('the Italian cooking class is booked on Instagram, and its card leads to the article', () => {
+  const card = (lang) => page('activities', lang).match(/<article class="info-card card" id="italian-cooking"[\s\S]*?<\/article>/)[0];
+  assert.match(card('en'), /<a class="btn btn--primary" href="https:\/\/www\.instagram\.com\/casapaduracabarete\/" rel="noopener">Book on Instagram<\/a>/);
+  assert.match(card('es'), /<a class="btn btn--primary" href="https:\/\/www\.instagram\.com\/casapaduracabarete\/" rel="noopener">Reservar en Instagram<\/a>/);
+  assert.match(card('en'), /href="\.\.\/blog\/italian-cooking-class-cabarete\/"/);
+  assert.match(card('es'), /href="\.\.\/blog\/clase-de-cocina-italiana-cabarete\/"/);
 });
 
 test('dance: Tuesday to Friday in order', () => {

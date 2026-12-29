@@ -2897,6 +2897,21 @@ button.footer-link {
   border-radius: calc(var(--radius) - 0.5rem);
 }
 
+/* An upright photo or video keeps its shape, and is no wider than a phone. */
+.post-photo--tall {
+  max-width: 22rem;
+}
+
+.post-photo--tall img {
+  aspect-ratio: 3 / 4;
+}
+
+.post-photo video {
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius) - 0.5rem);
+}
+
 .post-photo .photo-note {
   padding: 0 0.75rem 0.25rem;
 }

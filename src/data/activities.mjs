@@ -3,8 +3,9 @@
  *
  * "bookable" are the four the user will sell (2026-12-20), which carry "Booking opens soon", and the
  * dance classes, the option the user chose (2026-12-23): they have a "booking", the teacher's own
- * site, which also has the prices. The others are general information, with no prices or named
- * schools: those in town and, with "trip", the day trips.
+ * site, which also has the prices. So does the Italian cooking class (2026-12-29), booked on the
+ * Instagram of Casa Padura; its price is the only one written here, because the user gave it. The
+ * others are general information, with no prices or named schools: those in town and, with "trip", the day trips.
  *
  * - "glance": where it is, when to go and what it costs, for the list at the top of the page and in
  *   its JSON-LD. Distances and driving times: OpenStreetMap, from the center of Cabarete.
@@ -298,6 +299,29 @@ export const ACTIVITIES = [
     },
     photo: { src: 'assets/img/activities/dance-classes.webp' },
     sources: [{ by: 'user', checked: '2026-12-23' }, { url: 'https://salsabachatacabarete.com/', checked: '2026-12-23' }],
+  },
+  {
+    id: 'italian-cooking',
+    bookable: true,
+    booking: { site: 'Instagram', url: { en: 'https://www.instagram.com/casapaduracabarete/', es: 'https://www.instagram.com/casapaduracabarete/' } },
+    post: 'italian-cooking',
+    name: { en: 'Italian cooking at Casa Padura', es: 'Cocina italiana en Casa Padura' },
+    body: {
+      en: 'Make fresh pasta from scratch with Elsa, an Italian from Puglia who has lived in Cabarete for more than 20 years, and then sit down to eat with the group. The class is in her house, open to a garden and a pool, and includes the ingredients, the meal, a glass of wine and dessert. Groups of 12 to 30 people.',
+      es: 'Haz pasta fresca desde cero con Elsa, una italiana de Puglia que lleva más de 20 años en Cabarete, y después siéntate a comer con el grupo. La clase es en su casa, abierta al jardín y a la piscina, e incluye los ingredientes, la comida, una copa de vino y el postre. Grupos de 12 a 30 personas.',
+    },
+    glance: {
+      where: { en: 'Casa Padura, or Playa Encuentro', es: 'Casa Padura, o Playa Encuentro' },
+      when: { en: 'About 2 hours, on the dates announced on Instagram', es: 'Unas 2 horas, en las fechas que se anuncian en Instagram' },
+      cost: { en: 'RD$2,500 per person', es: 'RD$2,500 por persona' },
+    },
+    photo: { src: 'assets/img/activities/italian-cooking.webp' },
+    sources: [
+      { by: 'user', checked: '2026-12-29' },
+      { url: 'https://www.instagram.com/casapaduracabarete/', checked: '2026-12-29' },
+      { url: 'https://www.instagram.com/p/DhgnaIPh2pf/', checked: '2026-12-29' },
+      { url: 'https://www.instagram.com/p/DfSkGvUAagn/', checked: '2026-12-29' },
+    ],
   },
   {
     id: 'dominican-cooking',
