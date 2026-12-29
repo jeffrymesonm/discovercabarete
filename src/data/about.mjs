@@ -15,7 +15,7 @@ const credit = ({ credit: { url, author, license, licenseUrl }, shows }) => {
 export const ABOUT = {
   id: 'about',
   /** The day the text last changed, YYYY-MM-DD. */
-  updated: '2026-12-27',
+  updated: '2026-12-29',
   sources: [{ by: 'user', checked: '2026-12-27' }, { by: 'internal', checked: '2026-12-27' }],
   sections: [
     {
@@ -37,8 +37,8 @@ export const ABOUT = {
             es: 'Las páginas de la guía dicen arriba qué día se revisaron sus datos por última vez.' },
           { en: 'The [blog](page:blog) articles list their sources at the end.',
             es: 'Los artículos del [blog](page:blog) llevan sus fuentes al final.' },
-          { en: 'The [five restaurants](page:eat) come from Restaurant Guru and local food guides.',
-            es: 'Los [cinco restaurantes](page:eat) salen de Restaurant Guru y de guías gastronómicas locales.' },
+          { en: 'The [top 5 restaurants](page:eat) come from Restaurant Guru and local food guides.',
+            es: 'Los [5 restaurantes destacados](page:eat) salen de Restaurant Guru y de guías gastronómicas locales.' },
           { en: 'Some facts we add ourselves, because we live here, such as [the ATM with the lowest fee](page:tips#atm-fee) for cards from abroad.',
             es: 'Algunos datos los ponemos nosotros, porque vivimos aquí, como [el cajero que menos cobra](page:tips#atm-fee) a las tarjetas de otros países.' },
         ],

@@ -7,7 +7,7 @@ import { SITE_PAGES, PAGES, LEGAL_PAGES, LANGS, ORIGIN } from '../../src/site.mj
 import { ui } from '../../src/i18n/ui.mjs';
 import { faqsOf } from '../../src/data/faq.mjs';
 import { EXCURSIONS } from '../../src/data/excursions.mjs';
-import { RESTAURANTS } from '../../src/data/restaurants.mjs';
+import { ALL_RESTAURANTS } from '../../src/data/restaurants.mjs';
 import { EVENTS } from '../../src/data/events.mjs';
 
 test('canonical and reciprocal hreflang alternates', () => {
@@ -94,7 +94,7 @@ test('the publisher has its logo, large enough for Google (112 px)', () => {
 
 test('restaurants are listed with their cuisine and point at their card', () => {
   const list = restaurantListNode('en');
-  assert.equal(list.itemListElement.length, RESTAURANTS.length);
+  assert.equal(list.itemListElement.length, ALL_RESTAURANTS.length);
   assert.equal(list.itemListElement[0].item['@type'], 'Restaurant');
   assert.equal(list.itemListElement[0].item.url, `${ORIGIN}/eat/#la-casita-de-papi`);
   assert.equal(list.itemListElement[0].item.address.addressRegion, 'Puerto Plata');

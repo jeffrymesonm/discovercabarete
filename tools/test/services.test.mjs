@@ -4,7 +4,7 @@ import { checkEntries } from '../lib/data-check.mjs';
 import { serviceListNode, restaurantListNode, venueListNode } from '../lib/schema.mjs';
 import { mapUrl } from '../../src/maps.mjs';
 import { SERVICES, SERVICE_GROUPS } from '../../src/data/services.mjs';
-import { RESTAURANTS } from '../../src/data/restaurants.mjs';
+import { RESTAURANTS, ALL_RESTAURANTS } from '../../src/data/restaurants.mjs';
 import { VENUES } from '../../src/data/dance.mjs';
 import { LANGS } from '../../src/site.mjs';
 import { ui } from '../../src/i18n/ui.mjs';
@@ -28,20 +28,31 @@ test('mapUrl searches Google Maps for the place, with every character encoded', 
 });
 
 test('every restaurant and dance venue has its map, named after the place for screen readers', () => {
-  for (const [entries, page] of [[RESTAURANTS, eat], [VENUES, dance]]) {
+  for (const [entries, page] of [[ALL_RESTAURANTS, eat], [VENUES, dance]]) {
     for (const lang of LANGS) {
       const { main } = page.render(lang);
       for (const e of entries) {
         const html = card(main, e.id);
         assert.ok(html.includes(`href="${attr(mapUrl(e.map))}"`), `${e.id}/${lang}`);
-        assert.ok(html.includes(`${esc(ui('map.place', lang))}<span class="sr-only">: ${esc(e.name)}</span>`), `${e.id}/${lang}`);
+        assert.ok(html.includes(`${esc(ui(`map.${e.mapKind || 'place'}`, lang))}<span class="sr-only">: ${esc(e.name)}</span>`), `${e.id}/${lang}`);
       }
     }
   }
 });
 
+test('Tony Yaroa is not on Google Maps: its button shows the place across the street, and the card says so', () => {
+  const tony = ALL_RESTAURANTS.find((r) => r.id === 'tony-yaroa');
+  for (const lang of LANGS) {
+    assert.match(tony.why[lang], /Centro Ferretero Linares/);
+    assert.ok(card(eat.render(lang).main, tony.id).includes(`>${esc(ui('map.spot', lang))}<`), lang);
+  }
+});
+
 test('no two places share a map search', () => {
-  const queries = [...RESTAURANTS, ...VENUES, ...SERVICES.filter((s) => s.map).map((s) => ({ map: s.map.query }))].map((e) => e.map);
+  // Ojo Club is a place to eat and a dance venue: one place, one search.
+  const places = [...ALL_RESTAURANTS, ...VENUES, ...SERVICES.filter((s) => s.map).map((s) => ({ id: s.id, map: s.map.query }))];
+  const queries = [...new Map(places.map((e) => [e.id, e.map])).values()];
+  assert.equal(queries.length, places.length - 1);
   assert.equal(new Set(queries).size, queries.length);
 });
 

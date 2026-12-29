@@ -25,7 +25,7 @@ export const post = {
         { list: [
           { en: '**A dance class.** [Private classes](page:activities#dance-classes) of bachata, salsa or merengue. What you learn you can use the same night, if it is one of the [dance nights](page:dance), from Tuesday to Friday.', es: '**Una clase de baile.** [Clases privadas](page:activities#dance-classes) de bachata, salsa o merengue. Lo que aprendas te sirve esa misma noche, si es [noche de baile](page:dance), de martes a viernes.' },
           { en: '**Yoga, pilates or the gym.** Several places in Cabarete give group classes, and the [gyms](page:services) sell day passes.', es: '**Yoga, pilates o gimnasio.** En Cabarete hay varios sitios con clases en grupo, y los [gimnasios](page:services) venden pases por día.' },
-          { en: '**A long breakfast or lunch.** Coffee and waffles on the main street, or pizza by the sea. Here are [five places](page:eat).', es: '**Desayunar o almorzar sin prisa.** Café y waffles en la calle principal, o pizza junto al mar. Aquí tienes [cinco sitios](page:eat).' },
+          { en: '**A long breakfast or lunch.** Coffee and waffles on the main street, or pizza by the sea. Here is [where to eat](page:eat).', es: '**Desayunar o almorzar sin prisa.** Café y waffles en la calle principal, o pizza junto al mar. Aquí tienes [dónde comer](page:eat).' },
           { en: '**The story of the town.** Read how Cabarete went from a port for mahogany to the [capital of the wind](post:history).', es: '**La historia del pueblo.** Lee cómo pasó Cabarete de puerto de caoba a [capital del viento](post:history).' },
         ] },
       ],

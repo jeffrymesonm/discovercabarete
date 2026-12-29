@@ -51,7 +51,7 @@ import * as about from '../src/pages/about.mjs';
 import * as privacy from '../src/pages/privacy.mjs';
 import { EXCURSIONS } from '../src/data/excursions.mjs';
 import { VENUES, NIGHTS, DAY_NAMES } from '../src/data/dance.mjs';
-import { RANKING, RESTAURANTS } from '../src/data/restaurants.mjs';
+import { RANKING, RESTAURANTS, OTHER_PLACES, ALL_RESTAURANTS } from '../src/data/restaurants.mjs';
 import { ACTIVITIES } from '../src/data/activities.mjs';
 import { EVENTS } from '../src/data/events.mjs';
 import { TRANSPORT } from '../src/data/transport.mjs';
@@ -112,7 +112,7 @@ function withBanner(text) {
  */
 function validate() {
   const problems = [
-    ...checkEntries('excursions', EXCURSIONS), ...checkEntries('venues', VENUES), ...checkEntries('restaurants', RESTAURANTS),
+    ...checkEntries('excursions', EXCURSIONS), ...checkEntries('venues', VENUES), ...checkEntries('restaurants', ALL_RESTAURANTS),
     ...checkEntries('activities', ACTIVITIES), ...checkEntries('events', EVENTS), ...checkEntries('transport', TRANSPORT),
     ...checkEntries('routes', LINES), ...checkEntries('buses', [BUSES]),
     ...checkEntries('services', SERVICES), ...checkEntries('tips', TIPS), ...(USEFUL_SITES.length ? checkEntries('useful-sites', USEFUL_SITES) : []),
@@ -157,6 +157,7 @@ function llmsTxt() {
   const venue = (id) => VENUES.find((v) => v.id === id);
   const glance = (a) => (a.glance ? ` Where: ${t(a.glance.where, lang)}. When: ${t(a.glance.when, lang)}. Cost: ${costOf(a, lang)}.` : '');
   const page = (id) => absoluteUrl(pagePath(id, lang));
+  const placeToEat = (r) => `- ${r.name} (${t(r.cuisine, lang)}): ${t(r.why, lang)}`;
   const faqLines = (id) => faqsOf(id).flatMap((f) => [`### ${t(f.question, lang)}`, '', t(f.answer, lang), '']);
   const lines = [
     `# ${BRAND}`, '',
@@ -168,7 +169,8 @@ function llmsTxt() {
     '## Pages', '',
     ...PAGES.map((p) => `- [${ui(`nav.${p.id}`, lang)}](${page(p.id)}): ${ui(`page.${p.id}.description`, lang)}`), '',
     '## Where to eat (top 5)', '', `Page: ${page('eat')}`, '',
-    ...RESTAURANTS.map((r) => `- ${r.name} (${t(r.cuisine, lang)}): ${t(r.why, lang)}`), '', `${t(RANKING.label, lang)}.`, '',
+    ...RESTAURANTS.map(placeToEat), '', `${t(RANKING.label, lang)}.`, '',
+    ...OTHER_PLACES.flatMap(({ id, places }) => [`### ${ui(`eat.${id}Title`, lang)}`, '', ...places.map(placeToEat), '']),
     '## Dance nights', '', `Page: ${page('dance')}`, '',
     ...NIGHTS.map((n) => `- ${DAY_NAMES[lang][n.day]}: ${venue(n.venue).name}. ${t(venue(n.venue).description, lang)}`), '',
     '## Excursions (prices in US dollars)', '', `Page: ${page('excursions')}`, '',

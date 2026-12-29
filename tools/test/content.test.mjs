@@ -1,14 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { checkEntries } from '../lib/data-check.mjs';
-import { RANKING, RESTAURANTS } from '../../src/data/restaurants.mjs';
+import { RANKING, RESTAURANTS, OTHER_PLACES, ALL_RESTAURANTS } from '../../src/data/restaurants.mjs';
 import { ACTIVITIES } from '../../src/data/activities.mjs';
 import { EVENTS } from '../../src/data/events.mjs';
 import { TRANSPORT, TRANSPORT_NOTE } from '../../src/data/transport.mjs';
 import { TIPS, TIP_GROUPS, USEFUL_SITES } from '../../src/data/tips.mjs';
 import { VENUES } from '../../src/data/dance.mjs';
 
-const COLLECTIONS = { RESTAURANTS, ACTIVITIES, EVENTS, TRANSPORT, TIPS };
+const COLLECTIONS = { ALL_RESTAURANTS, ACTIVITIES, EVENTS, TRANSPORT, TIPS };
 
 test('every researched entry has sources and both languages', () => {
   for (const [name, entries] of Object.entries(COLLECTIONS)) assert.deepEqual(checkEntries(name, entries), [], name);
@@ -23,6 +23,18 @@ test('restaurants: a top 5 with an honest ranking line', () => {
   assert.deepEqual(RANKING.label, labels[RANKING.kind]);
   assert.match(RANKING.url, /^https:\/\//);
   if (RANKING.kind !== 'tripadvisor') assert.doesNotMatch(JSON.stringify(RANKING), /Tripadvisor/);
+});
+
+test('restaurants: the user’s own picks stay out of the top 5 of the guides', () => {
+  assert.deepEqual(OTHER_PLACES.map((g) => [g.id, g.places.map((r) => r.id)]), [
+    ['local', ['tony-yaroa']], ['more', ['ojo-club', 'mojito-bar']],
+  ]);
+  const others = OTHER_PLACES.flatMap((g) => g.places);
+  assert.deepEqual(ALL_RESTAURANTS, [...RESTAURANTS, ...others]);
+  for (const r of others) {
+    assert.ok(r.sources.some((s) => s.by === 'user'), r.id);
+    assert.ok(r.sources.some((s) => s.url), r.id);
+  }
 });
 
 test('activities: dance classes and the four the user will sell are bookable, in order', () => {
