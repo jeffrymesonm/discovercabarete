@@ -88,7 +88,7 @@ test('the Italian cooking class: price, group, dates and who teaches it, the sam
   assert.equal(card.post, post.id);
   for (const lang of LANGS) {
     const html = unescape(page(postPageId(post.id), lang));
-    for (const fact of [/RD\$2,500/, /Elsa/, /Puglia/, lang === 'en' ? /12 to 30 people/ : /12 a 30 personas/, /href="https:\/\/www\.instagram\.com\/casapaduracabarete\/"/]) assert.match(html, fact, lang);
+    for (const fact of [/RD\$2,500/, /Elsa/, /Puglia/, lang === 'en' ? /12 to 30 people/ : /12 a 30 personas/, /href="https:\/\/www\.instagram\.com\/casapaduracabarete\/"/, /href="https:\/\/wa\.me\/18099134772"/]) assert.match(html, fact, lang);
     assert.match(card.body[lang], lang === 'en' ? /12 to 30 people/ : /12 a 30 personas/);
   }
 });

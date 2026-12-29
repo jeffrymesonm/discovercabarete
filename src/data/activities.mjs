@@ -3,8 +3,8 @@
  *
  * "bookable" are the four the user will sell (2026-12-20), which carry "Booking opens soon", and the
  * dance classes, the option the user chose (2026-12-23): they have a "booking", the teacher's own
- * site, which also has the prices. So does the Italian cooking class (2026-12-29), booked on the
- * Instagram of Casa Padura; its price is the only one written here, because the user gave it. The
+ * site, which also has the prices. So does the Italian cooking class (2026-12-29), booked on Elsa's
+ * WhatsApp, the only one the guide gives (COOKING_WHATSAPP, in site.mjs); its price is the only one written here, because the user gave it. The
  * others are general information, with no prices or named schools: those in town and, with "trip", the day trips.
  *
  * - "glance": where it is, when to go and what it costs, for the list at the top of the page and in
@@ -303,7 +303,7 @@ export const ACTIVITIES = [
   {
     id: 'italian-cooking',
     bookable: true,
-    booking: { site: 'Instagram', url: { en: 'https://www.instagram.com/casapaduracabarete/', es: 'https://www.instagram.com/casapaduracabarete/' } },
+    booking: { site: 'WhatsApp', url: { en: 'https://wa.me/18099134772', es: 'https://wa.me/18099134772' } },
     post: 'italian-cooking',
     name: { en: 'Italian cooking at Casa Padura', es: 'Cocina italiana en Casa Padura' },
     body: {

@@ -106,8 +106,8 @@ test('tips: the seasons are those of the north coast, where winter is the rainy 
 
 test('activities: the dance classes and the Italian cooking class take bookings today, each where its teacher does', () => {
   assert.deepEqual(ACTIVITIES.filter((a) => a.booking).map((a) => a.id), ['dance-classes', 'italian-cooking']);
-  const instagram = 'https://www.instagram.com/casapaduracabarete/';
-  assert.deepEqual(ACTIVITIES.find((a) => a.id === 'italian-cooking').booking, { site: 'Instagram', url: { en: instagram, es: instagram } });
+  const whatsapp = 'https://wa.me/18099134772';
+  assert.deepEqual(ACTIVITIES.find((a) => a.id === 'italian-cooking').booking, { site: 'WhatsApp', url: { en: whatsapp, es: whatsapp } });
   const { booking, body } = ACTIVITIES.find((a) => a.id === 'dance-classes');
   assert.deepEqual(booking, { site: 'Salsa Bachata Cabarete', url: { en: 'https://salsabachatacabarete.com/index-en.html', es: 'https://salsabachatacabarete.com/' } });
   for (const lang of ['en', 'es']) assert.match(body[lang], /Cabarete/);

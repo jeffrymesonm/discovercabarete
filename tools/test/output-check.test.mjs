@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { checkOutput } from '../lib/output-check.mjs';
-import { EMAIL, ADSENSE_SCRIPT } from '../../src/site.mjs';
+import { EMAIL, ADSENSE_SCRIPT, COOKING_WHATSAPP } from '../../src/site.mjs';
 
 const ok = '<!doctype html>\n<!-- GENERATED -->\n<meta charset="utf-8"><h1>A</h1>';
 const all = () => true;
@@ -25,6 +25,13 @@ test('no contact links other than the site’s email, no template names', () => 
   }
   assert.deepEqual(checkOutput('a.html', ok + `<a href="mailto:${EMAIL}">x</a>`, all), []);
   assert.deepEqual(checkOutput('a.html', ok + '<p>Ultra Infinity Hotel: on the beach</p>', all), []);
+});
+
+test('the one WhatsApp allowed is that of the Italian cooking class', () => {
+  assert.deepEqual(checkOutput('a.html', ok + `<a href="${COOKING_WHATSAPP}">x</a>`, all), []);
+  for (const bad of [`${COOKING_WHATSAPP}0`, `${COOKING_WHATSAPP}?text=x`, 'https://wa.me/18095550000']) {
+    assert.equal(checkOutput('a.html', ok + `<a href="${bad}">x</a>`, all).length, 1, bad);
+  }
 });
 
 test('nothing loaded from another server', () => {

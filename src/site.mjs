@@ -29,8 +29,14 @@ export const BRAND = 'Discover Cabarete';
 /** The logo, from the site root: in the bar of every page and in the publisher's structured data. */
 export const LOGO = 'assets/img/logo.webp';
 
-/** Email address of the guide: with the contact form, the only contact the site gives. */
+/** Email address of the guide: with the contact form, the only contact of its own the site gives. */
 export const EMAIL = 'discovercabaretesosua@gmail.com';
+
+/**
+ * WhatsApp of Elsa, who gives the Italian cooking class of Casa Padura: the only one the site may link
+ * to, by decision of the owner (2026-12-29). The build stops at any other.
+ */
+export const COOKING_WHATSAPP = 'https://wa.me/18099134772';
 
 /**
  * Where the contact form of the home page sends the messages: the user's form at Formspree, which

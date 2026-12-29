@@ -84,8 +84,8 @@ export const post = {
           { en: '**Dates:** there are no fixed ones, because they depend on when the house is free.', es: '**Fechas:** no hay fijas, porque dependen de cuándo está libre la casa.' },
         ] },
         { p: {
-          en: 'To book, write to [Casa Padura on Instagram](https://www.instagram.com/casapaduracabarete/), where Elsa announces the next classes.',
-          es: 'Para reservar, escribe a [Casa Padura en Instagram](https://www.instagram.com/casapaduracabarete/), donde Elsa anuncia las próximas clases.',
+          en: 'To book, write to [Elsa on WhatsApp](https://wa.me/18099134772). She announces the next classes on [Casa Padura’s Instagram](https://www.instagram.com/casapaduracabarete/).',
+          es: 'Para reservar, escribe a [Elsa por WhatsApp](https://wa.me/18099134772). Las próximas clases las anuncia en el [Instagram de Casa Padura](https://www.instagram.com/casapaduracabarete/).',
         } },
       ],
     },

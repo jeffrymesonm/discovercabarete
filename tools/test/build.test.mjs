@@ -103,10 +103,10 @@ test('activities: the label only on the four the user will sell', () => {
   assert.match(page('activities', 'es'), /id="dance-classes"[\s\S]*?<a class="btn btn--primary" href="https:\/\/salsabachatacabarete\.com\/" rel="noopener">Reservar en Salsa Bachata Cabarete<\/a>/);
 });
 
-test('the Italian cooking class is booked on Instagram, and its card leads to the article', () => {
+test('the Italian cooking class is booked on Elsa’s WhatsApp, and its card leads to the article', () => {
   const card = (lang) => page('activities', lang).match(/<article class="info-card card" id="italian-cooking"[\s\S]*?<\/article>/)[0];
-  assert.match(card('en'), /<a class="btn btn--primary" href="https:\/\/www\.instagram\.com\/casapaduracabarete\/" rel="noopener">Book on Instagram<\/a>/);
-  assert.match(card('es'), /<a class="btn btn--primary" href="https:\/\/www\.instagram\.com\/casapaduracabarete\/" rel="noopener">Reservar en Instagram<\/a>/);
+  assert.match(card('en'), /<a class="btn btn--primary" href="https:\/\/wa\.me\/18099134772" rel="noopener">Book on WhatsApp<\/a>/);
+  assert.match(card('es'), /<a class="btn btn--primary" href="https:\/\/wa\.me\/18099134772" rel="noopener">Reservar en WhatsApp<\/a>/);
   assert.match(card('en'), /href="\.\.\/blog\/italian-cooking-class-cabarete\/"/);
   assert.match(card('es'), /href="\.\.\/blog\/clase-de-cocina-italiana-cabarete\/"/);
 });
