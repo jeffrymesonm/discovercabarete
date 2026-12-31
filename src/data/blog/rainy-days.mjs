@@ -51,6 +51,10 @@ export const post = {
           en: 'To go without a car, take the [guagua to Puerto Plata](page:getting-around): it goes straight through. Some old guides still recommend the cable car. Don’t go for it: it has been closed since June 2024.',
           es: 'Si no tienes carro, toma la [guagua a Puerto Plata](page:getting-around), que va directa. Algunas guías viejas todavía recomiendan el teleférico. No vayas por él: está cerrado desde junio de 2024.',
         } },
+        { p: {
+          en: 'Would you rather see the city with a guide? The [City Tour](page:excursions#city-tour) picks you up at your hotel, but it ends on the sand of Playa Dorada, so keep it for a dry day.',
+          es: '¿Prefieres ver la ciudad con guía? El [City Tour](page:excursions#city-tour) te recoge en el hotel, pero termina en la arena de Playa Dorada, así que déjalo para un día sin lluvia.',
+        } },
       ],
     },
     {

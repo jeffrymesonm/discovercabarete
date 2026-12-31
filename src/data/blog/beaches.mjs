@@ -58,6 +58,10 @@ export const post = {
           en: 'Farther on, in Cabrera, **Playa Diamante** is almost a pool: the sea comes in through a narrow opening and the water stays shallow a long way out. It goes well with [Laguna Dudú](page:activities#laguna-dudu-playa-grande), which is close to it.',
           es: 'Más allá, en Cabrera, **Playa Diamante** es casi una piscina: el mar entra por una abertura estrecha y el agua sigue baja por un buen trecho. Combina bien con la [Laguna Dudú](page:activities#laguna-dudu-playa-grande), que está cerca.',
         } },
+        { p: {
+          en: 'There is also a beach that you can only reach by boat: [Cayo Arena](page:excursions#punta-rusia), a sandbar in the middle of the sea off Punta Rusia. The excursion takes the whole day and picks you up at your hotel.',
+          es: 'Y hay una playa a la que solo se llega en barco: [Cayo Arena](page:excursions#punta-rusia), un banco de arena en medio del mar frente a Punta Rusia. La excursión ocupa el día entero y te recoge en el hotel.',
+        } },
       ],
     },
     {

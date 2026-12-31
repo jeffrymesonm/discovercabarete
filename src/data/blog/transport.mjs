@@ -34,6 +34,10 @@ export const post = {
             ['Samaná', { en: 'A guagua, twice a day', es: 'Guagua, dos veces al día' }, { en: '[Times and stop](post:samana)', es: '[Horas y parada](post:samana)' }],
           ],
         } },
+        { p: {
+          en: 'For a day out you may not need any of these: four of the guide’s [excursions](page:excursions) pick you up at your hotel and take you back.',
+          es: 'Para un paseo de un día quizá no necesites ninguno: cuatro de las [excursiones](page:excursions) de la guía te recogen en el hotel y te llevan de vuelta.',
+        } },
       ],
     },
     {
