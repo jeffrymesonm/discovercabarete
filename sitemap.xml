@@ -45,14 +45,14 @@
   </url>
   <url>
     <loc>https://discovercabarete.com/activities/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://discovercabarete.com/activities/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://discovercabarete.com/es/activities/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://discovercabarete.com/activities/"/>
   </url>
   <url>
     <loc>https://discovercabarete.com/es/activities/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://discovercabarete.com/activities/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://discovercabarete.com/es/activities/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://discovercabarete.com/activities/"/>
@@ -210,6 +210,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://discovercabarete.com/blog/kitesurfing-in-cabarete/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://discovercabarete.com/es/blog/kitesurf-en-cabarete/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://discovercabarete.com/blog/kitesurfing-in-cabarete/"/>
+  </url>
+  <url>
+    <loc>https://discovercabarete.com/blog/horseback-riding-cabarete/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://discovercabarete.com/blog/horseback-riding-cabarete/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://discovercabarete.com/es/blog/paseos-a-caballo-cabarete/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://discovercabarete.com/blog/horseback-riding-cabarete/"/>
+  </url>
+  <url>
+    <loc>https://discovercabarete.com/es/blog/paseos-a-caballo-cabarete/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://discovercabarete.com/blog/horseback-riding-cabarete/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://discovercabarete.com/es/blog/paseos-a-caballo-cabarete/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://discovercabarete.com/blog/horseback-riding-cabarete/"/>
   </url>
   <url>
     <loc>https://discovercabarete.com/blog/italian-cooking-class-cabarete/</loc>

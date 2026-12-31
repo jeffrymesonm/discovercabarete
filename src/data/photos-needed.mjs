@@ -17,6 +17,8 @@ export const PHOTOS_NEEDED = [
   { file: 'assets/img/activities/dance-classes.webp', icon: 'dancers', size: CARD, need: 'Una clase de salsa o bachata de Salsa Bachata Cabarete', where: 'Actividades y portada' },
   { file: 'assets/img/activities/la-boca.webp', icon: 'palm', size: CARD, need: 'La desembocadura del río Yásica en La Boca', where: 'Actividades y portada' },
   { file: 'assets/img/activities/natura-market.webp', icon: 'house', size: CARD, need: 'Los puestos del Natura Market en la playa de Natura Cabana', where: 'Actividades y portada' },
+  { file: 'assets/img/activities/horse-ranch.webp', icon: 'horseshoe', size: CARD, need: 'Un paseo de Rancho El Contento por la playa o el río (con permiso del rancho)', where: 'Actividades y portada' },
+  { file: 'assets/img/blog/horse-ranch.webp', icon: 'horseshoe', size: WIDE, need: 'Los caballos o el grupo de Rancho El Contento (con permiso del rancho)', where: 'Artículo de Rancho El Contento' },
   { file: 'assets/img/blog/merengue-bachata.webp', icon: 'bongos', size: WIDE, need: 'Músicos o parejas bailando merengue o bachata en Cabarete', where: 'Artículo de merengue y bachata' },
   { file: 'assets/img/blog/public-transport.webp', icon: 'guagua', size: WIDE, need: 'Una guagua recogiendo gente en Cabarete', where: 'Artículo de transporte público' },
 ];

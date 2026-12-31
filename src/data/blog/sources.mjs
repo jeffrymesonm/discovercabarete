@@ -1,7 +1,8 @@
 /**
  * sources.mjs — The pages the blog posts cite, with the name printed in each post's list of sources.
  * Read 2026-12-22, except those of the articles about what to do, read 2026-12-27, and those of the
- * Italian cooking class, 2026-12-29, and those of the surfing and kitesurfing guides, 2026-12-30.
+ * Italian cooking class, 2026-12-29, and those of the surfing and kitesurfing guides and of
+ * the horse ranch, 2026-12-30.
  */
 
 const checked = '2026-12-22';
@@ -71,5 +72,10 @@ export const SRC = {
   unplugBozo: { url: 'https://www.unplug-kitesurf.com/spots/bozo-beach-dominican-republic', name: { en: 'Unplug Kitesurf: Bozo Beach', es: 'Unplug Kitesurf: Bozo Beach (en inglés)' }, checked: water },
   kiteLevels: { url: 'https://www.kitegeneration.com/kitesurfing-levels-ability', name: { en: 'KiteGeneration, a school in Italy: the levels of a course', es: 'KiteGeneration, una escuela de Italia: los niveles de un curso (en inglés)' }, checked: water },
   godrCabarete: { url: 'https://www.godominicanrepublic.com/destinations/cabarete', name: { en: 'Go Dominican Republic: Cabarete', es: 'Go Dominican Republic: Cabarete (en inglés)' }, checked: water },
+  ranchPrices: { url: 'https://www.ranchoelcontento.com/preise-und-weitere-infos/', name: { en: 'Rancho El Contento: prices, levels and conditions (in German)', es: 'Rancho El Contento: precios, niveles y condiciones (en alemán)' }, checked: water },
+  ranchHalfDay: { url: 'https://www.ranchoelcontento.com/halbtages-touren/', name: { en: 'Rancho El Contento: half-day rides (in German)', es: 'Rancho El Contento: rutas de medio día (en alemán)' }, checked: water },
+  ranchFullDay: { url: 'https://www.ranchoelcontento.com/ganztages-touren/', name: { en: 'Rancho El Contento: full-day rides (in German)', es: 'Rancho El Contento: rutas de día completo (en alemán)' }, checked: water },
+  ranchAbout: { url: 'https://www.ranchoelcontento.com/ueber-uns/', name: { en: 'Rancho El Contento: the ranch and its horses (in German)', es: 'Rancho El Contento: el rancho y sus caballos (en alemán)' }, checked: water },
+  ranchContact: { url: 'https://www.ranchoelcontento.com/kontakt/', name: { en: 'Rancho El Contento: contact (in German)', es: 'Rancho El Contento: contacto (en alemán)' }, checked: water },
   casaPaduraNovember: { url: 'https://www.instagram.com/p/DfSkGvUAagn/', name: { en: 'Instagram: Lola Lasry at the pasta class, November 2026 (in Spanish)', es: 'Instagram: Lola Lasry en la clase de pasta, noviembre de 2026' }, checked: latest },
 };

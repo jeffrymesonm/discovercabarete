@@ -98,7 +98,7 @@ export const UI = {
     'dance.venuesTitle': 'The places',
     'dance.and': 'and',
     'activities.bookTitle': 'Book an activity',
-    'activities.bookText': 'The dance classes and the Italian cooking class can be booked now, with the people who teach them. The other four open here soon.',
+    'activities.bookText': 'The dance classes, the Italian cooking class and the horse rides of Rancho El Contento can be booked now, with the people who run them. The other four open here soon.',
     'activities.glanceTitle': 'The list at a glance',
     'activities.glanceCaption': 'Distances and driving times from the center of Cabarete',
     'activities.glanceWhat': 'What to do',
@@ -220,8 +220,8 @@ export const UI = {
     'page.dance.h1': 'Where to dance in Cabarete',
     'page.dance.lead': 'There is a dance night from Tuesday to Friday: Ojo Club on Tuesday, Novus Beach on Wednesday and Thursday, and Ultra Infinity Hotel on Friday.',
 
-    'page.activities.title': 'Things to do in Cabarete: 19 ideas | Discover Cabarete',
-    'page.activities.description': 'What to do in Cabarete: 19 things in town and around, with the distance, the best time and the cost. Kitesurfing, surf, caves, beaches, dancing and day trips.',
+    'page.activities.title': 'Things to do in Cabarete: 20 ideas | Discover Cabarete',
+    'page.activities.description': 'What to do in Cabarete: 20 things in town and around, with the distance, the best time and the cost. Kitesurfing, surf, caves, beaches, dancing and day trips.',
     'page.activities.h1': 'Things to do in Cabarete',
     'page.activities.lead': 'The best things to do in Cabarete are kitesurfing at Kite Beach, surfing at Playa Encuentro in the morning, swimming in the caves of El Choco, dinner on the beach and dancing from Tuesday to Friday. If you have a free day, go to the 27 waterfalls of Damajagua, to Cayo Arena or to the lagoon of Río San Juan.',
 
@@ -353,7 +353,7 @@ export const UI = {
     'dance.venuesTitle': 'Los lugares',
     'dance.and': 'y',
     'activities.bookTitle': 'Reserva una actividad',
-    'activities.bookText': 'Las clases de baile y la de cocina italiana ya se pueden reservar, con quienes las dan. Las otras cuatro abren aquí muy pronto.',
+    'activities.bookText': 'Las clases de baile, la de cocina italiana y los paseos de Rancho El Contento ya se pueden reservar, con quienes los organizan. Las otras cuatro abren aquí muy pronto.',
     'activities.glanceTitle': 'La lista de un vistazo',
     'activities.glanceCaption': 'Distancias y tiempos en carro desde el centro de Cabarete',
     'activities.glanceWhat': 'Qué hacer',
@@ -475,8 +475,8 @@ export const UI = {
     'page.dance.h1': 'Dónde bailar en Cabarete',
     'page.dance.lead': 'Hay noche de baile de martes a viernes: Ojo Club el martes, Novus Beach el miércoles y el jueves, y Ultra Infinity Hotel el viernes.',
 
-    'page.activities.title': 'Qué hacer en Cabarete: 19 ideas | Discover Cabarete',
-    'page.activities.description': 'Qué hacer en Cabarete: 19 planes en el pueblo y cerca, con la distancia, la mejor hora y el costo. Kitesurf, surf, cuevas, playas, baile y excursiones.',
+    'page.activities.title': 'Qué hacer en Cabarete: 20 ideas | Discover Cabarete',
+    'page.activities.description': 'Qué hacer en Cabarete: 20 planes en el pueblo y cerca, con la distancia, la mejor hora y el costo. Kitesurf, surf, cuevas, playas, baile y excursiones.',
     'page.activities.h1': 'Qué hacer en Cabarete',
     'page.activities.lead': 'Lo mejor que se puede hacer en Cabarete es kitesurf en Kite Beach, surf en Playa Encuentro por la mañana, nadar en las cuevas de El Choco, cenar en la playa y bailar de martes a viernes. Si tienes un día libre, ve a los 27 Charcos de Damajagua, a Cayo Arena o a la laguna de Río San Juan.',
 

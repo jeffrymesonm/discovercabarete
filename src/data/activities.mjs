@@ -4,8 +4,9 @@
  * "bookable" are the four the user will sell (2026-12-20), which carry "Booking opens soon", and the
  * dance classes, the option the user chose (2026-12-23): they have a "booking", the teacher's own
  * site, which also has the prices. So does the Italian cooking class (2026-12-29), booked on Elsa's
- * WhatsApp, the only one the guide gives (COOKING_WHATSAPP, in site.mjs); its price is the only one written here, because the user gave it. The
- * others are general information, with no prices or named schools: those in town and, with "trip", the day trips.
+ * WhatsApp, the only one the guide gives (COOKING_WHATSAPP, in site.mjs); its price is written here because the user gave it. And the rides of
+ * Rancho El Contento (2026-12-30), booked with the ranch, with the lowest price of its own list, because the
+ * user asked for the ranch's information. The others are general information, with no prices or named schools: those in town and, with "trip", the day trips.
  *
  * - "glance": where it is, when to go and what it costs, for the list at the top of the page and in
  *   its JSON-LD. Distances and driving times: OpenStreetMap, from the center of Cabarete.
@@ -322,6 +323,28 @@ export const ACTIVITIES = [
       { url: 'https://www.instagram.com/casapaduracabarete/', checked: '2026-12-29' },
       { url: 'https://www.instagram.com/p/DhgnaIPh2pf/', checked: '2026-12-29' },
       { url: 'https://www.instagram.com/p/DfSkGvUAagn/', checked: '2026-12-29' },
+    ],
+  },
+  {
+    id: 'horse-ranch',
+    bookable: true,
+    booking: { site: 'Rancho El Contento', url: { en: 'https://www.ranchoelcontento.com/kontakt/', es: 'https://www.ranchoelcontento.com/kontakt/' } },
+    post: 'horse-ranch',
+    name: { en: 'Horseback riding with Rancho El Contento', es: 'Paseos a caballo con Rancho El Contento' },
+    body: {
+      en: 'A small ranch with 29 horses that live loose on the pasture. Choose between the beach, the villages, the river and the mountains, from an hour to a full day, with rides for beginners and for families with children. Write at least one day before: they answer in English, Spanish and German.',
+      es: 'Un rancho pequeño con 29 caballos que viven sueltos en el pasto. Elige entre la playa, los pueblos, el río y las montañas, desde una hora hasta el día entero, con rutas para principiantes y para familias con niños. Escribe al menos un día antes: responden en español, inglés y alemán.',
+    },
+    glance: {
+      where: { en: 'Veragua, about 15 minutes from Cabarete', es: 'Veragua, a unos 15 minutos de Cabarete' },
+      when: { en: '1 to 7 hours; book the day before', es: 'De 1 a 7 horas; reserva el día antes' },
+      cost: { en: 'from US$50 per person, without transport', es: 'desde US$50 por persona, sin transporte' },
+    },
+    photo: { src: 'assets/img/activities/horse-ranch.webp' },
+    sources: [
+      { by: 'user', checked: '2026-12-30' },
+      { url: 'https://www.ranchoelcontento.com/preise-und-weitere-infos/', checked: '2026-12-30' },
+      { url: 'https://www.ranchoelcontento.com/ueber-uns/', checked: '2026-12-30' },
     ],
   },
   {

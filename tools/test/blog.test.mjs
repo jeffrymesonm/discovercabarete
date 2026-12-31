@@ -63,8 +63,13 @@ test('every post cites at least two public sources, by name', () => {
   }
 });
 
-test('no fares and no phone numbers: the only price is the one the user gave, of the Italian cooking class', () => {
-  const texts = POSTS.map(({ sources, ...post }) => (post.id === 'italian-cooking' ? JSON.stringify(post).replaceAll('RD$2,500', '') : JSON.stringify(post)));
+/** The prices of the horse ranch, from its own list: the seven rides and the transport. */
+const RANCH_RIDES = [50, 50, 65, 69, 110, 115, 169];
+const RANCH_TRANSPORT = [10, 15, 20];
+
+test('no fares and no phone numbers: the only prices are those the user asked for, of the Italian cooking class and the horse ranch', () => {
+  const allowed = { 'italian-cooking': /RD\$2,500/g, 'horse-ranch': new RegExp(`US\\$(${[...RANCH_RIDES, ...RANCH_TRANSPORT].join('|')})\\b`, 'g') };
+  const texts = POSTS.map(({ sources, ...post }) => (allowed[post.id] ? JSON.stringify(post).replace(allowed[post.id], '') : JSON.stringify(post)));
   assert.doesNotMatch(texts.join('\n'), /US\$|RD\$|DOP|€|\$\s?\d|\d+ (pesos|dollars|dólares)|\b(809|829|849)\b|\+1/);
 });
 
@@ -109,6 +114,17 @@ test('surfing and kitesurfing: a guide each, reached from its card and from the 
   }
 });
 
+test('the horse ranch: its seven rides with their prices, the weight limit and how to book, and the guide’s own ride apart', () => {
+  const post = POSTS.find((p) => p.id === 'horse-ranch');
+  const { table } = post.sections.flatMap((s) => s.body).find((b) => b.table);
+  assert.deepEqual(table.rows.map((row) => row[2]), RANCH_RIDES.map((usd) => `US$${usd}`));
+  for (const lang of LANGS) {
+    const html = unescape(page(postPageId(post.id), lang));
+    for (const text of ['105 kg', 'Veragua', `US$${Math.min(...RANCH_RIDES)}`, `US$${Math.max(...RANCH_RIDES)}`, 'href="https://www.ranchoelcontento.com/kontakt/"', `href="${relativeHref(postPageId(post.id), lang, 'excursions', lang)}#horseback"`]) assert.ok(html.includes(text), `${lang}: ${text}`);
+    for (const usd of [Math.min(...RANCH_RIDES), Math.max(...RANCH_RIDES)]) assert.ok(post.answer[lang].includes(`US$${usd}`), lang);
+  }
+});
+
 test('the four photos of Casa Padura and its video are in the article', () => {
   for (const lang of LANGS) {
     const html = page(postPageId('italian-cooking'), lang);
@@ -132,6 +148,7 @@ test('rich text: bold, links by id, and unknown targets stop the build', () => {
   assert.equal(rich('**A & B** y [C](page:tips#motorbikes)', from), `<strong>A &amp; B</strong> y <a href="${relativeHref(from.pageId, 'es', 'tips', 'es')}#motorbikes">C</a>`);
   assert.match(rich('[D](post:transport)', from), /<a href="\.\.\/[a-z-]+\/">D<\/a>/);
   assert.match(rich('[E](https://example.org/)', from), /rel="noopener">E</);
+  assert.match(rich('[E](https://example.org/?a=1&b=2)', from), /href="https:\/\/example\.org\/\?a=1&amp;b=2"/);
   assert.throws(() => rich('[F](page:nope)', from), /Unknown page/);
   assert.throws(() => rich('[G](http://example.org/)', from), /unknown link target/);
   assert.equal(plain('**A** y [C](page:tips)'), 'A y C');

@@ -37,9 +37,9 @@ test('restaurants: the user’s own picks stay out of the top 5 of the guides', 
   }
 });
 
-test('activities: dance classes, the Italian cooking class and the four the user will sell are bookable, in order', () => {
+test('activities: dance classes, the Italian cooking class, the horse ranch and the four the user will sell are bookable, in order', () => {
   assert.deepEqual(ACTIVITIES.filter((a) => a.bookable).map((a) => a.id),
-    ['dance-classes', 'italian-cooking', 'dominican-cooking', 'neighborhood-tour', 'laguna-dudu-playa-grande', 'whale-watching']);
+    ['dance-classes', 'italian-cooking', 'horse-ranch', 'dominican-cooking', 'neighborhood-tour', 'laguna-dudu-playa-grande', 'whale-watching']);
   assert.deepEqual(ACTIVITIES.filter((a) => !a.bookable).map((a) => a.id),
     ['kitesurf', 'surf-encuentro', 'el-choco', 'cabarete-beach', 'dance', 'paddle-windsurf', 'la-boca', 'natura-market',
       'damajagua', 'puerto-plata', 'cayo-arena', 'horseback', 'catamaran', 'sosua', 'rio-san-juan']);
@@ -104,8 +104,10 @@ test('tips: the seasons are those of the north coast, where winter is the rainy 
   assert.doesNotMatch(JSON.stringify(TIPS), /December to April is the driest/);
 });
 
-test('activities: the dance classes and the Italian cooking class take bookings today, each where its teacher does', () => {
-  assert.deepEqual(ACTIVITIES.filter((a) => a.booking).map((a) => a.id), ['dance-classes', 'italian-cooking']);
+test('activities: the dance classes, the Italian cooking class and the horse ranch take bookings today, each in its own place', () => {
+  assert.deepEqual(ACTIVITIES.filter((a) => a.booking).map((a) => a.id), ['dance-classes', 'italian-cooking', 'horse-ranch']);
+  const contact = 'https://www.ranchoelcontento.com/kontakt/';
+  assert.deepEqual(ACTIVITIES.find((a) => a.id === 'horse-ranch').booking, { site: 'Rancho El Contento', url: { en: contact, es: contact } });
   const whatsapp = 'https://wa.me/18099134772';
   assert.deepEqual(ACTIVITIES.find((a) => a.id === 'italian-cooking').booking, { site: 'WhatsApp', url: { en: whatsapp, es: whatsapp } });
   const { booking, body } = ACTIVITIES.find((a) => a.id === 'dance-classes');
@@ -113,10 +115,11 @@ test('activities: the dance classes and the Italian cooking class take bookings 
   for (const lang of ['en', 'es']) assert.match(body[lang], /Cabarete/);
 });
 
-test('no prices in activities, transport or tips, except the one the user gave: the Italian cooking class', () => {
-  const others = ACTIVITIES.filter((a) => a.id !== 'italian-cooking');
+test('no prices in activities, transport or tips, except those the user asked for: the Italian cooking class and the horse ranch', () => {
+  const others = ACTIVITIES.filter((a) => !['italian-cooking', 'horse-ranch'].includes(a.id));
   assert.doesNotMatch(JSON.stringify({ others, TRANSPORT, TIPS }), /US\$|RD\$|DOP|€|\$\s?\d/);
   assert.deepEqual(ACTIVITIES.find((a) => a.id === 'italian-cooking').glance.cost, { en: 'RD$2,500 per person', es: 'RD$2,500 por persona' });
+  assert.deepEqual(ACTIVITIES.find((a) => a.id === 'horse-ranch').glance.cost, { en: 'from US$50 per person, without transport', es: 'desde US$50 por persona, sin transporte' });
 });
 
 test('no phone numbers in the guide data, except 911 in the emergency tip', () => {

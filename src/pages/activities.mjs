@@ -2,7 +2,7 @@
  * activities.mjs — /activities/: what to do in and around the town. First a table with everything at
  * a glance (where, when, what it costs), which is also the ItemList of the JSON-LD; then the things
  * to do in town, the day trips (no prices of others, no named schools) and, last, what can be booked:
- * the dance classes and the Italian cooking class (with the button to where their teachers take
+ * the dance classes, the Italian cooking class and the horse ranch (with the button to where each takes
  * bookings) and the four activities the user will sell (with the booking label).
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
