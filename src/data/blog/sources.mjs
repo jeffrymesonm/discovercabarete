@@ -1,12 +1,13 @@
 /**
  * sources.mjs — The pages the blog posts cite, with the name printed in each post's list of sources.
  * Read 2026-12-22, except those of the articles about what to do, read 2026-12-27, and those of the
- * Italian cooking class, 2026-12-29.
+ * Italian cooking class, 2026-12-29, and those of the surfing and kitesurfing guides, 2026-12-30.
  */
 
 const checked = '2026-12-22';
 const later = '2026-12-27';
 const latest = '2026-12-29';
+const water = '2026-12-30';
 
 export const SRC = {
   acento: { url: 'https://acento.com.do/opinion/la-colonia-esclava-de-zephaniah-kingsley-9195613.html', name: { en: 'Acento: the slave colony of Zephaniah Kingsley (in Spanish)', es: 'Acento: la colonia esclava de Zephaniah Kingsley' }, checked },
@@ -56,5 +57,19 @@ export const SRC = {
   naturaMarket: { url: 'https://naturacabana.com/natura-market-cabarete/', name: { en: 'Natura Cabana: the monthly market', es: 'Natura Cabana: el mercado mensual (en inglés)' }, checked: later },
   casaPadura: { url: 'https://www.instagram.com/casapaduracabarete/', name: { en: 'Instagram: Casa Padura', es: 'Instagram: Casa Padura' }, checked: latest },
   casaPaduraDecember: { url: 'https://www.instagram.com/p/DhgnaIPh2pf/', name: { en: 'Instagram: Paolina Wehbe at the pasta class, December 2026 (in Spanish)', es: 'Instagram: Paolina Wehbe en la clase de pasta, diciembre de 2026' }, checked: latest },
+  surfAtlasEncuentro: { url: 'https://thesurfatlas.com/surfing-in-the-caribbean/encuentro-beach/', name: { en: 'The Surf Atlas: Encuentro Beach, 2026', es: 'The Surf Atlas: Playa Encuentro, 2026 (en inglés)' }, checked: water },
+  surfAtlasCabarete: { url: 'https://thesurfatlas.com/surfing-in-the-caribbean/cabarete-surfing/', name: { en: 'The Surf Atlas: surfing in Cabarete, 2026', es: 'The Surf Atlas: surf en Cabarete, 2026 (en inglés)' }, checked: water },
+  wikipediaEncuentro: { url: 'https://en.wikipedia.org/wiki/Encuentro_Beach', name: { en: 'Wikipedia: Encuentro Beach', es: 'Wikipedia: Playa Encuentro (en inglés)' }, checked: water },
+  encuentroLodge: { url: 'https://elencuentrosurflodge.com/surf', name: { en: 'El Encuentro Surf Lodge: waves, wind and water', es: 'El Encuentro Surf Lodge: olas, viento y agua (en inglés)' }, checked: water },
+  surfForecast: { url: 'https://surf-forecast.com/breaks/Encuentro', name: { en: 'Surf-Forecast: Encuentro', es: 'Surf-Forecast: Encuentro (en inglés)' }, checked: water },
+  civitatisSurf: { url: 'https://www.civitatis.com/en/cabarete/surf-class', name: { en: 'Civitatis: a surf class at Playa Encuentro', es: 'Civitatis: una clase de surf en Playa Encuentro (en inglés)' }, checked: water },
+  airbnbSurf: { url: 'https://www.airbnb.com/experiences/421915', name: { en: 'Airbnb: a private surf lesson at Playa Encuentro', es: 'Airbnb: una clase privada de surf en Playa Encuentro (en inglés)' }, checked: water },
+  ikoCabarete: { url: 'https://www.ikointl.com/es/destinos/kitesurfing-dominican-republic/spots/cabarete', name: { en: 'IKO, International Kiteboarding Organization: the spots of Cabarete', es: 'IKO, la organización internacional de kitesurf: las playas de Cabarete (en inglés)' }, checked: water },
+  ikoCourse: { url: 'https://www.ikointl.com/node/2009', name: { en: 'IKO: courses of a school in Cabarete', es: 'IKO: los cursos de una escuela de Cabarete (en inglés)' }, checked: water },
+  mackite: { url: 'https://www.mackiteboarding.com/news/kiteboarding-travel-guide-cabarete-dominican-republic-destinations-ep-02/', name: { en: 'MACkiteboarding: travel guide to Cabarete, 2018', es: 'MACkiteboarding: guía de viaje de Cabarete, 2018 (en inglés)' }, checked: water },
+  hours57: { url: 'https://57hours.com/review/kitesurfing-in-cabarete/', name: { en: '57hours: kitesurfing in Cabarete', es: '57hours: kitesurf en Cabarete (en inglés)' }, checked: water },
+  unplugBozo: { url: 'https://www.unplug-kitesurf.com/spots/bozo-beach-dominican-republic', name: { en: 'Unplug Kitesurf: Bozo Beach', es: 'Unplug Kitesurf: Bozo Beach (en inglés)' }, checked: water },
+  kiteLevels: { url: 'https://www.kitegeneration.com/kitesurfing-levels-ability', name: { en: 'KiteGeneration, a school in Italy: the levels of a course', es: 'KiteGeneration, una escuela de Italia: los niveles de un curso (en inglés)' }, checked: water },
+  godrCabarete: { url: 'https://www.godominicanrepublic.com/destinations/cabarete', name: { en: 'Go Dominican Republic: Cabarete', es: 'Go Dominican Republic: Cabarete (en inglés)' }, checked: water },
   casaPaduraNovember: { url: 'https://www.instagram.com/p/DfSkGvUAagn/', name: { en: 'Instagram: Lola Lasry at the pasta class, November 2026 (in Spanish)', es: 'Instagram: Lola Lasry en la clase de pasta, noviembre de 2026' }, checked: latest },
 };

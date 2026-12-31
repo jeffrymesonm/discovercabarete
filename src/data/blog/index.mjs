@@ -3,7 +3,8 @@
  *
  * A post is one file of this folder with one object:
  * - `id`; `slug`, the last part of its address, in each language; `published`, YYYY-MM-DD;
- * - `photo`: header photo, listed in media.mjs;
+ * - `photo`: header photo, listed in media.mjs; `photoTop` when what matters is near its top edge, so
+ *   the wide frame of a computer does not cut it;
  * - `title` (search results, up to 60 characters), `description` (100 to 160), `h1` and `topic`;
  * - `answer`: the short answer at the top, two to four sentences that stand on their own: what
  *   search engines and AI assistants quote;
@@ -29,9 +30,11 @@ import { post as rainyDays } from './rainy-days.mjs';
 import { post as threeDays } from './three-days.mjs';
 import { post as damajagua } from './damajagua.mjs';
 import { post as italianCooking } from './italian-cooking.mjs';
+import { post as surfing } from './surfing.mjs';
+import { post as kitesurfGuide } from './kitesurf-guide.mjs';
 
 /** Every post, in the order the blog page shows them. */
-export const POSTS = [threeDays, beaches, damajagua, italianCooking, withKids, rainyDays, history, samana, transport, kitesurfing, elChoco, merengueBachata];
+export const POSTS = [threeDays, beaches, damajagua, surfing, kitesurfGuide, italianCooking, withKids, rainyDays, history, samana, transport, kitesurfing, elChoco, merengueBachata];
 
 /**
  * Page id of a post.

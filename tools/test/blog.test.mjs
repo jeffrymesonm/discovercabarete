@@ -93,6 +93,22 @@ test('the Italian cooking class: price, group, dates and who teaches it, the sam
   }
 });
 
+test('surfing and kitesurfing: a guide each, reached from its card and from the other one, with no school named', () => {
+  for (const [id, card, other] of [['surfing', 'surf-encuentro', 'kitesurf-guide'], ['kitesurf-guide', 'kitesurf', 'surfing']]) {
+    const post = POSTS.find((p) => p.id === id);
+    assert.ok(post, id);
+    assert.equal(ACTIVITIES.find((a) => a.id === card).post, id);
+    for (const lang of LANGS) {
+      const html = page(postPageId(id), lang);
+      const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+      assert.ok(main.includes(`href="${relativeHref(postPageId(id), lang, postPageId(other), lang)}"`), `${id}/${lang}`);
+      assert.match(post.title[lang], /Cabarete/);
+    }
+    const { sources, ...texts } = post;
+    assert.doesNotMatch(JSON.stringify(texts), /Laurel|LEK|Kite Club|Dare2|Swell Surf|Wave Soul|Cabarete Surf Company/);
+  }
+});
+
 test('the four photos of Casa Padura and its video are in the article', () => {
   for (const lang of LANGS) {
     const html = page(postPageId('italian-cooking'), lang);

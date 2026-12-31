@@ -23,8 +23,8 @@ before(() => {
   ({ files } = build({ root: ROOT, outDir }));
 });
 
-test('writes the 48 pages and the site files', () => {
-  assert.equal(files.filter((f) => f.endsWith('index.html')).length, 48);
+test('writes the 52 pages and the site files', () => {
+  assert.equal(files.filter((f) => f.endsWith('index.html')).length, 52);
   for (const p of SITE_PAGES) for (const l of LANGS) assert.ok(files.includes(pageFile(p.id, l)), pageFile(p.id, l));
   for (const f of ['404.html', 'sitemap.xml', 'robots.txt', 'llms.txt', 'feed.xml', 'es/feed.xml']) assert.ok(files.includes(f), f);
 });

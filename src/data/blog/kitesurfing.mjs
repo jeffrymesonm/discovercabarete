@@ -71,7 +71,7 @@ export const post = {
             ['La Boca', { en: 'The mouth of the Yásica river, with flat water among mangroves', es: 'La desembocadura del río Yásica, con agua plana entre manglares' }, { en: 'Experienced kiters, paddleboarding in the morning', es: 'Kitesurfistas con experiencia, paddle por la mañana' }],
             [{ en: 'Cabarete Bay', es: 'Bahía de Cabarete' }, { en: 'The town beach, wide, with restaurants on the sand', es: 'La playa del pueblo, amplia, con restaurantes en la arena' }, { en: 'Windsurfing, swimming', es: 'Windsurf, bañarse' }],
             ['Bozo Beach', { en: 'The western end of the bay', es: 'El extremo oeste de la bahía' }, { en: 'Kitesurfing', es: 'Kitesurf' }],
-            ['Kite Beach', { en: 'Flat water inside the reef, waves outside', es: 'Agua plana dentro del arrecife, olas fuera' }, { en: 'Learning to kite', es: 'Aprender kitesurf' }],
+            ['Kite Beach', { en: 'Small chop inside the reef, waves outside', es: 'Olitas dentro del arrecife, olas fuera' }, { en: 'Learning to kite', es: 'Aprender kitesurf' }],
             ['Playa Encuentro', { en: 'Waves over a reef', es: 'Olas sobre un arrecife' }, { en: 'Surfing, in the morning', es: 'Surf, por la mañana' }],
           ],
         } },
@@ -81,6 +81,10 @@ export const post = {
       id: 'first-lesson',
       heading: { en: 'If you want to try', es: 'Si quieres probar' },
       body: [
+        { p: {
+          en: 'The beaches, the wind by season and how a course goes are in [our guide to kitesurfing in Cabarete](post:kitesurf-guide). In short:',
+          es: 'Las playas, el viento por temporada y cómo es un curso están en [la guía de kitesurf en Cabarete](post:kitesurf-guide). En resumen:',
+        } },
         { list: [
           { en: '**Take lessons from a certified instructor.** A kite pulls hard, and most accidents can be avoided by knowing what you are doing.', es: '**Toma clases con un instructor certificado.** La cometa tira fuerte, y la mayoría de los accidentes se evitan sabiendo lo que haces.' },
           { en: '**Leave several days.** You learn to fly the kite on the sand before you get on the board, and not every day has the same wind.', es: '**Reserva varios días.** Primero se aprende a volar la cometa en la arena y luego se pasa a la tabla, y no todos los días hay el mismo viento.' },
@@ -110,5 +114,5 @@ export const post = {
   ],
   pages: ['activities', 'events'],
   next: [{ page: 'activities', key: 'link.activities' }, { page: 'tips', key: 'link.tips' }],
-  sources: [SRC.dr1, SRC.cabareteDr, SRC.time, SRC.godrWind, SRC.surfMagazin, SRC.wikivoyageCabarete],
+  sources: [SRC.dr1, SRC.cabareteDr, SRC.time, SRC.godrWind, SRC.surfMagazin, SRC.wikivoyageCabarete, SRC.ikoCabarete],
 };

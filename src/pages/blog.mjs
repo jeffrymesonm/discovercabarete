@@ -187,7 +187,7 @@ export function renderPost(post, lang) {
           </div>
           <p class="page-hero__checked">${dateLine('blog.published', post.published, lang)} · ${dateLine('page.checked', checkedOn(pageId), lang)} · ${esc(ui('blog.minutes', lang).replace('{n}', minutes))}</p>
         </div>
-        ${heroPhoto(post.photo, pageId, lang)}
+        ${heroPhoto(post.photo, pageId, lang, { top: post.photoTop })}
       </header>
 
       ${articleBody(post.sections, { pageId, lang })}

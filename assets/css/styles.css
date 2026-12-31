@@ -1769,6 +1769,11 @@ button.footer-link {
   object-fit: cover;
 }
 
+/* A photo whose subject is near its top edge: the wide frame of a computer would cut it. */
+.page-hero__frame--top img {
+  object-position: 50% 15%;
+}
+
 /* The same frame, lower, for a drawing, with the sea running along its foot. */
 .page-hero__frame--art {
   aspect-ratio: 16 / 9;

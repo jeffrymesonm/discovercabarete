@@ -124,10 +124,11 @@ export function checkedLine(pageId, lang) {
  * @param {string} file - Photo path from the site root.
  * @param {string} pageId - Page id.
  * @param {string} lang - Language code.
+ * @param {{top?: boolean}} [options] - top: keep the top of the photo when the frame cuts it.
  * @returns {string} A <figure>.
  */
-export function heroPhoto(file, pageId, lang) {
-  const frame = neededPhoto(file) ? 'class="page-hero__frame page-hero__frame--art"' : 'class="page-hero__frame" data-zoom';
+export function heroPhoto(file, pageId, lang, { top = false } = {}) {
+  const frame = neededPhoto(file) ? 'class="page-hero__frame page-hero__frame--art"' : `class="page-hero__frame${top ? ' page-hero__frame--top' : ''}" data-zoom`;
   return `<figure class="page-hero__media card" data-reveal>
         <div ${frame}>
           ${picture({ file, lang, prefix: rootPrefix(pageId, lang), loading: 'eager' })}
