@@ -3,6 +3,9 @@
  *
  * Owner: photos from the operator's own sites (tours, boats, whales, Playa Sosúa from the air), and
  * those of Casa Padura, which the house gave the user for the guide (December 2026).
+ * Rancho El Contento: photos from the ranch's own site, shown to send people to it (the user's decision,
+ * 2026-12-30). They belong to the ranch and have no free license, so the pages name it under them. If it
+ * asks to take them down, put drawings in their place (src/data/photos-needed.mjs).
  * The rest come from Wikimedia Commons and Flickr, December 2026, and were taken in the place they are shown for
  * (`taken`); what has no such photo yet shows a drawing (src/data/photos-needed.mjs). The photo of
  * the hero is filed there as Cabarete, without coordinates, so its alt text says "north coast".
@@ -21,6 +24,9 @@ const owner = { license: 'Owner' };
 const casaPadura = { ...owner, author: 'Casa Padura' };
 const cc0 = (url, author = null) => ({ license: 'CC0', url, author });
 const pd = (url, author = null) => ({ license: 'Public domain', url, author });
+const RANCH = { en: 'Rancho El Contento', es: 'Rancho El Contento' };
+/** A photo of the ranch, by its file name on the ranch's site. */
+const ranch = (file) => ({ license: 'Rancho El Contento', author: 'Rancho El Contento', url: `https://www.ranchoelcontento.com/wp-content/uploads/2020/10/${file}`, taken: 'Rancho El Contento' });
 /** A Creative Commons license that asks for the credit, e.g. cc('BY-SA', '3.0', url, author). */
 const cc = (kind, version, url, author) => ({ license: `CC ${kind} ${version}`, licenseUrl: `https://creativecommons.org/licenses/${kind.toLowerCase()}/${version}/`, url, author });
 
@@ -124,6 +130,7 @@ export const MEDIA = [
   { file: 'assets/img/blog/italian-cooking-pool.webp', credit: casaPadura, shows: { en: 'The pool of Casa Padura between palm trees and the white house, with ivy up to the roof', es: 'La piscina de Casa Padura entre palmeras y la casa blanca, con enredaderas hasta el techo' } },
   { file: 'assets/img/blog/italian-cooking-table.webp', credit: casaPadura, shows: { en: 'A board with eggs, grapes and raw vegetables on the kitchen counter of Casa Padura', es: 'Una tabla con huevos, uvas y verduras crudas sobre la encimera de Casa Padura' } },
   { file: 'assets/video/casa-padura-table.mp4', credit: casaPadura, shows: { en: 'The kitchen counter of Casa Padura at Christmas, served with focaccia, eggs, salads and sauces', es: 'La encimera de Casa Padura en Navidad, servida con focaccia, huevos, ensaladas y salsas' } },
+  { file: 'assets/img/blog/horse-ranch.webp', credit: ranch('DSCN7787.jpg'), place: RANCH, shows: { en: 'Riders on horseback crossing a shallow river at the foot of green hills', es: 'Un grupo a caballo cruza un río poco profundo al pie de unas lomas verdes' } },
 
   // Activities
   { file: 'assets/img/activities/cabarete-beach.webp', credit: SRC.northCoastBeach, shows: SHOWS.northCoastBeach },
@@ -134,6 +141,7 @@ export const MEDIA = [
   { file: 'assets/img/activities/neighborhood-tour.webp', credit: SRC.chickenStand, shows: { en: 'A wooden stand that sells charcoal chicken on a Cabarete street, lit up at night', es: 'Un puesto de madera que vende pollo al carbón en una calle de Cabarete, iluminado de noche' } },
   { file: 'assets/img/activities/dominican-cooking.webp', credit: SRC.sancocho, place: { en: 'Punta Cana', es: 'Punta Cana' }, shows: { en: 'A bowl of sancocho, the Dominican stew, with corn and a side of white rice', es: 'Un plato de sancocho dominicano con mazorca y arroz blanco al lado' } },
   { file: 'assets/img/activities/italian-cooking.webp', credit: casaPadura, shows: { en: 'The long tables of Casa Padura seen from above, set for the class with boards, bowls and aprons', es: 'Las mesas largas de Casa Padura vistas desde arriba, preparadas para la clase con tablas, boles y delantales' } },
+  { file: 'assets/img/activities/horse-ranch.webp', credit: ranch('91de680b-cbd3-4675-938b-95fb146f48f8.jpg'), place: RANCH, shows: { en: 'Three riders seen from behind, one after the other, on a stony river bank between green trees', es: 'Tres jinetes de espaldas, uno detrás de otro, por la orilla de piedras de un río entre árboles verdes' } },
   { file: 'assets/img/activities/laguna-dudu-playa-grande.webp', credit: SRC.dudu, shows: { en: 'Laguna Dudú: still, dark water below a rock wall covered in trees', es: 'La Laguna Dudú: agua oscura y quieta al pie de una pared de roca cubierta de árboles' } },
   { file: 'assets/img/activities/rio-san-juan.webp', credit: SRC.caleton, shows: { en: 'Playa Caletón, in Río San Juan: golden sand, turquoise water and a green cliff', es: 'Playa Caletón, en Río San Juan: arena dorada, agua turquesa y un acantilado verde' } },
 ];
