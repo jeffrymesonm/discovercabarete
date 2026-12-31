@@ -3,8 +3,8 @@
  * page is checked for the rules of the spec, and one problem stops the whole build.
  *
  * - exactly one <h1>; <meta charset> within the first 1024 bytes;
- * - no contact links other than the site's own email address and the WhatsApp of the Italian cooking
- *   class (COOKING_WHATSAPP), no template names;
+ * - no contact links other than the site's own email address, the WhatsApp of the excursions
+ *   (BOOKING_WHATSAPP) and that of the Italian cooking class (COOKING_WHATSAPP), no template names;
  * - nothing loaded from another server (scripts, styles, fonts, images, video, frames), except
  *   AdSense's tag with the site's own publisher ID (ADSENSE_SCRIPT);
  * - no form that sends what the visitor writes anywhere but to the site's own (CONTACT_FORM);
@@ -13,11 +13,12 @@
  *   valid JSON (a broken one is dropped whole by search engines).
  */
 import path from 'node:path';
-import { EMAIL, ADSENSE_SCRIPT, CONTACT_FORM, COOKING_WHATSAPP } from '../../src/site.mjs';
+import { EMAIL, ADSENSE_SCRIPT, BOOKING_WHATSAPP, CONTACT_FORM, COOKING_WHATSAPP } from '../../src/site.mjs';
 
 const FORBIDDEN = [
   [/\btel:/i, 'a tel: link'],
-  [new RegExp(`wa\\.me(?!${COOKING_WHATSAPP.split('wa.me')[1]}")`, 'i'), 'a WhatsApp link other than the cooking class’s'],
+  // The one of the excursions may carry the message already begun.
+  [new RegExp(`wa\\.me(?!${BOOKING_WHATSAPP.url.split('wa.me')[1]}["?]|${COOKING_WHATSAPP.split('wa.me')[1]}")`, 'i'), 'a WhatsApp link other than those of the excursions and the cooking class'],
   [new RegExp(`mailto:(?!${EMAIL.replace(/\./g, '\\.')}")`, 'i'), 'a mailto: link to another address'],
   [/Casa Canela/i, 'a template name'],
   [/V[ée]rtice/i, 'a template name'],

@@ -6,11 +6,11 @@
  * on 2026-12-27 with SG Caribbean's prices of that day; its minimum age and its last tour are the
  * user's (SG Caribbean's page said 8 years that day). `option` is an extra with its own price for
  * each group (`optionUsd`): there, the zipline.
- * Each excursion links to the site that books it (the user's decision, 2026-12-22): the private
- * catamaran to popcatamarantours.com, where each boat has its own page, and the other four to
- * their card on caribbeansgtransferstours.com.
- * The per-person prices are US$5 over SG Caribbean's list (the user's decision, 2026-12-26). The
- * catamarans are priced by the boat, so they keep the price of the source.
+ * The private catamaran has a `booking`, the site that takes it: popcatamarantours.com, where each
+ * boat has its own page. The other four have none, because they are booked with the guide itself, by
+ * form, WhatsApp or email (the user's decision, 2026-12-31; until then, on SG Caribbean's site).
+ * The per-person prices are US$10 over SG Caribbean's list: the user added US$5 on 2026-12-26 and
+ * another US$5 on 2026-12-31. The catamarans are priced by the boat, so they keep the price of the source.
  * Only catamarans are listed (the user asked for "los catamaranes", not the yachts), and nothing
  * about the boats beyond this table. No deposits or payment methods: those belong to booking.
  * Photo alt texts live in media.mjs, next to the file they describe.
@@ -18,26 +18,12 @@
 
 const SG = [{ by: 'internal', note: 'sgcaribbeantransfertours llms.txt + excursions.html', checked: '2026-12-20' }];
 
-/** The per-person prices: SG Caribbean's list plus the US$5 the user added. */
-const SG_PLUS_5 = [...SG, { by: 'user', checked: '2026-12-26' }];
-const DAMAJAGUA = [{ ...SG[0], checked: '2026-12-27' }, { by: 'user', checked: '2026-12-27' }];
+/** The per-person prices: SG Caribbean's list plus the US$10 the user added. */
+const SG_PLUS_10 = [...SG, { by: 'user', checked: '2026-12-31' }];
+const DAMAJAGUA = [{ ...SG[0], checked: '2026-12-27' }, { by: 'user', checked: '2026-12-31' }];
 
 const POP = 'https://popcatamarantours.com';
 const POP_NAME = 'Pop Catamaran Tours';
-const SG_NAME = 'SG Caribbean';
-
-/**
- * Where SG Caribbean books an excursion: its card on that site's excursions page.
- * @param {string} anchor - The card's id there.
- * @returns {{site: string, url: {en: string, es: string}}}
- */
-const onSg = (anchor) => ({
-  site: SG_NAME,
-  url: {
-    en: `https://caribbeansgtransferstours.com/excursions.html#${anchor}`,
-    es: `https://caribbeansgtransferstours.com/es/excursions.html#${anchor}`,
-  },
-});
 
 /** A name that is the same in both languages. */
 const same = (name) => ({ en: name, es: name });
@@ -76,14 +62,13 @@ export const EXCURSIONS = [
     photo: { src: 'assets/img/excursions/city-tour.webp' },
     priceUnit: PER_PERSON,
     prices: [
-      { group: GROUP['1-2'], usd: 35 },
-      { group: GROUP['3-5'], usd: 25 },
-      { group: GROUP['6-14'], usd: 20 },
-      { group: GROUP['15-50'], usd: 17 },
+      { group: GROUP['1-2'], usd: 40 },
+      { group: GROUP['3-5'], usd: 30 },
+      { group: GROUP['6-14'], usd: 25 },
+      { group: GROUP['15-50'], usd: 22 },
     ],
-    from: { usd: 17, condition: { en: 'per person, groups of 15+', es: 'por persona, grupos de 15 o más' } },
-    booking: onSg('tour-city'),
-    sources: SG_PLUS_5,
+    from: { usd: 22, condition: { en: 'per person, groups of 15+', es: 'por persona, grupos de 15 o más' } },
+    sources: SG_PLUS_10,
   },
   {
     id: 'punta-rusia',
@@ -101,13 +86,12 @@ export const EXCURSIONS = [
     photo: { src: 'assets/img/excursions/punta-rusia.webp' },
     priceUnit: PER_PERSON,
     prices: [
-      { group: GROUP['4'], usd: 128.95 },
-      { group: GROUP['5-10'], usd: 105 },
-      { group: GROUP['11-50'], usd: 90 },
+      { group: GROUP['4'], usd: 133.95 },
+      { group: GROUP['5-10'], usd: 110 },
+      { group: GROUP['11-50'], usd: 95 },
     ],
-    from: { usd: 90, condition: { en: 'per person, groups of 11+', es: 'por persona, grupos de 11 o más' } },
-    booking: onSg('exc1'),
-    sources: SG_PLUS_5,
+    from: { usd: 95, condition: { en: 'per person, groups of 11+', es: 'por persona, grupos de 11 o más' } },
+    sources: SG_PLUS_10,
   },
   {
     id: 'damajagua',
@@ -126,13 +110,12 @@ export const EXCURSIONS = [
     priceUnit: PER_PERSON,
     option: { without: { en: 'Without zipline', es: 'Sin zipline' }, with: { en: 'With zipline', es: 'Con zipline' } },
     prices: [
-      { group: GROUP['1-2'], usd: 105, optionUsd: 125 },
-      { group: GROUP['3-5'], usd: 80, optionUsd: 105 },
-      { group: GROUP['6-14'], usd: 70, optionUsd: 85 },
-      { group: GROUP['15-50'], usd: 55, optionUsd: 75 },
+      { group: GROUP['1-2'], usd: 110, optionUsd: 130 },
+      { group: GROUP['3-5'], usd: 85, optionUsd: 110 },
+      { group: GROUP['6-14'], usd: 75, optionUsd: 90 },
+      { group: GROUP['15-50'], usd: 60, optionUsd: 80 },
     ],
-    from: { usd: 55, condition: { en: 'per person, groups of 15+', es: 'por persona, grupos de 15 o más' } },
-    booking: onSg('tour-damajagua'),
+    from: { usd: 60, condition: { en: 'per person, groups of 15+', es: 'por persona, grupos de 15 o más' } },
     sources: DAMAJAGUA,
   },
   {
@@ -150,14 +133,13 @@ export const EXCURSIONS = [
     photo: { src: 'assets/img/excursions/horseback.webp' },
     priceUnit: PER_PERSON,
     prices: [
-      { group: GROUP['1-2'], usd: 90 },
-      { group: GROUP['3-5'], usd: 75 },
-      { group: GROUP['6-14'], usd: 70 },
-      { group: GROUP['15-50'], usd: 65 },
+      { group: GROUP['1-2'], usd: 95 },
+      { group: GROUP['3-5'], usd: 80 },
+      { group: GROUP['6-14'], usd: 75 },
+      { group: GROUP['15-50'], usd: 70 },
     ],
-    from: { usd: 65, condition: { en: 'per person, groups of 15+', es: 'por persona, grupos de 15 o más' } },
-    booking: onSg('tour-horse'),
-    sources: SG_PLUS_5,
+    from: { usd: 70, condition: { en: 'per person, groups of 15+', es: 'por persona, grupos de 15 o más' } },
+    sources: SG_PLUS_10,
   },
   {
     id: 'catamaran',

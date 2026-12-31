@@ -4,7 +4,7 @@
  * "bookable" are the four the user will sell (2026-12-20), which carry "Booking opens soon", and the
  * dance classes, the option the user chose (2026-12-23): they have a "booking", the teacher's own
  * site, which also has the prices. So does the Italian cooking class (2026-12-29), booked on Elsa's
- * WhatsApp, the only one the guide gives (COOKING_WHATSAPP, in site.mjs); its price is written here because the user gave it. And the rides of
+ * WhatsApp (COOKING_WHATSAPP, in site.mjs); its price is written here because the user gave it. And the rides of
  * Rancho El Contento (2026-12-30), booked with the ranch, with the lowest price of its own list, because the
  * user asked for the ranch's information. The others are general information, with no prices or named schools: those in town and, with "trip", the day trips.
  *
