@@ -15,7 +15,7 @@ const credit = ({ credit: { url, author, license, licenseUrl }, shows }) => {
 export const ABOUT = {
   id: 'about',
   /** The day the text last changed, YYYY-MM-DD. */
-  updated: '2026-12-31',
+  updated: '2027-01-01',
   sources: [{ by: 'user', checked: '2026-12-27' }, { by: 'internal', checked: '2026-12-27' }],
   sections: [
     {
@@ -89,8 +89,8 @@ export const ABOUT = {
       heading: { en: 'Write to us', es: 'Escríbenos' },
       body: [{
         p: {
-          en: `Did you find something that has changed, or a place that should be here? Use the [contact form](page:home#contact) or write to **${EMAIL}**. If there is a mistake, we will correct it.`,
-          es: `¿Viste algo que ha cambiado o un lugar que debería estar aquí? Usa el [formulario de contacto](page:home#contact) o escribe a **${EMAIL}**. Si hay un error, lo corregimos.`,
+          en: `Did you find something that has changed, or a place that should be here? Write to **${EMAIL}**. If there is a mistake, we will correct it.`,
+          es: `¿Viste algo que ha cambiado o un lugar que debería estar aquí? Escribe a **${EMAIL}**. Si hay un error, lo corregimos.`,
         },
       }],
     },

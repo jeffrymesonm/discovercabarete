@@ -7,15 +7,14 @@
  * 3. the guide: every entry of the other pages, filterable by category (guide-filter.js);
  * 4. this week's dance nights; 5. the excursions with their lowest price; 6. getting around,
  *    tips and the sister guide of Sosúa; 7. three posts of the blog; 8. the questions visitors ask
- *    about Cabarete;
- *    9. the contact form (contact.js).
+ *    about Cabarete.
  * Before all that, on the first view of the session, the opening: a kitesurfer whose kite is a window
  * of photos that lands on the hero frame (intro-gate.js decides, preloader.js plays it).
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
 import { kitesurferSvg } from '../../tools/lib/kitesurfer.mjs';
 import { organizationNode, websiteNode, placeNode } from '../../tools/lib/schema.mjs';
-import { img, picture, formatUsd, dayList, photoNote, faqSection, postCards, contactSection } from '../components.mjs';
+import { img, picture, formatUsd, dayList, photoNote, faqSection, postCards } from '../components.mjs';
 import { SISTER, relativeHref, rootPrefix } from '../site.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
@@ -284,13 +283,11 @@ export function render(lang) {
     ${articles}
 
     ${faqSection('home', lang)}
-
-    ${contactSection(lang)}
   </main>`;
   return {
     title: ui('page.home.title', lang), description: ui('page.home.description', lang), main,
     jsonLd: [organizationNode(), websiteNode(lang), placeNode(lang, { full: true })],
-    scripts: ['intro', 'preloader', 'trail', 'guide-filter', 'tonight', 'contact'],
+    scripts: ['intro', 'preloader', 'trail', 'guide-filter', 'tonight'],
     styles: ['preloader', 'kite'],
     head: `<script src="${prefix}assets/js/intro-gate.js"></script>\n  `,
     bodyStart: preloader,
