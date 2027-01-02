@@ -141,6 +141,11 @@ svg {
   max-width: 100%;
 }
 
+/* Only chooses the file: the <img> inside is laid out as if it were alone. */
+picture {
+  display: contents;
+}
+
 button {
   font: inherit;
   color: inherit;

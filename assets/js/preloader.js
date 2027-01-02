@@ -18,6 +18,9 @@
  *                      <html> gets .is-loaded and "site:loaded" fires → the hero copy appears
  *             +900 ms  the real hero takes over: window.siteReleasePage() (intro-gate.js)
  *
+ * On a phone everything runs at PACE, in about two seconds: there the connection is slower and the
+ * visitor came for the page. The CSS transitions follow it (--pace).
+ *
  * While the opening runs, the page under it is inert (no Tab stops behind the screen). When
  * intro-gate.js decided not to play it (no .is-preloading on <html>), this file only marks the
  * page as loaded.
@@ -31,22 +34,24 @@
   var rider = preloader ? preloader.querySelector('[data-preloader-rider]') : null;
   var heroCopy = preloader ? preloader.querySelector('[data-preloader-hero]') : null;
   var slidesBox = preloader ? preloader.querySelector('[data-preloader-slides]') : null;
-  var slides = slidesBox ? Array.prototype.slice.call(slidesBox.children) : []; // photos, or sailcloth (.art)
+  var slides = slidesBox ? Array.prototype.slice.call(slidesBox.querySelectorAll('img, .art')) : []; // photos, or sailcloth (.art)
   var bar = preloader ? preloader.querySelector('[data-preloader-bar]') : null;
   var counter = preloader ? preloader.querySelector('[data-preloader-count]') : null;
   var heroMedia = document.querySelector('[data-hero-media]');
   var heroImage = heroMedia ? heroMedia.querySelector('img') : null;
 
+  /** Speed of the opening: 1 is the full one; a phone plays it in less than half the time. */
+  var PACE = window.matchMedia('(max-width: 480px)').matches ? 0.4 : 1;
   var TIMING = {
-    firstSlideWait: 600,   // fade in even if the first photo is still loading
-    countStart: 400,
-    countDuration: 1900,
-    countTick: 140,
-    slideEvery: 450,
-    beforeExpand: 250,
-    expand: 550,
-    flatten: 450,
-    place: 900
+    firstSlideWait: 600 * PACE,   // fade in even if the first photo is still loading
+    countStart: 400 * PACE,
+    countDuration: 1900 * PACE,
+    countTick: 140 * PACE,
+    slideEvery: PACE < 1 ? 350 : 450, // never more than three photos a second: faster would flicker
+    beforeExpand: 250 * PACE,
+    expand: 550 * PACE,
+    flatten: 450 * PACE,
+    place: 900 * PACE
   };
   /** The opening is over by this time after the page started loading (performance.now()). */
   var LIMIT = 6500;
@@ -118,6 +123,7 @@
     return;
   }
 
+  preloader.style.setProperty('--pace', String(PACE));
   var timing = plan(window.performance.now());
   if (timing.skip) {
     releaseNow();
