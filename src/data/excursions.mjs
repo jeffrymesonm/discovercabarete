@@ -20,7 +20,8 @@ const SG = [{ by: 'internal', note: 'sgcaribbeantransfertours llms.txt + excursi
 
 /** The per-person prices: SG Caribbean's list plus the US$10 the user added. */
 const SG_PLUS_10 = [...SG, { by: 'user', checked: '2026-12-31' }];
-const DAMAJAGUA = [{ ...SG[0], checked: '2026-12-27' }, { by: 'user', checked: '2026-12-31' }];
+/** The last one is the drought: only the route of 7 falls is open (see blog/damajagua.mjs). */
+const DAMAJAGUA = [{ ...SG[0], checked: '2026-12-27' }, { by: 'user', checked: '2026-12-31' }, { by: 'user', checked: '2027-01-01' }];
 
 const POP = 'https://popcatamarantours.com';
 const POP_NAME = 'Pop Catamaran Tours';
@@ -101,6 +102,7 @@ export const EXCURSIONS = [
       es: 'Sube con un guía por un cañón de bosque y baja por el río, resbalando y saltando de charco en charco. Puedes añadir el zipline (tirolina).',
     },
     facts: [
+      { en: '7 waterfalls at the moment, because of the drought', es: 'De momento se hacen 7 saltos, por la sequía' },
       { en: 'Minimum age: 12', es: 'Edad mínima: 12 años' },
       { en: 'The last tour leaves at 3 PM', es: 'El último tour sale a las 3 PM' },
       { en: 'Buffet lunch at the falls and water on the way included', es: 'Almuerzo buffet en las cascadas y agua en el camino incluidos' },

@@ -88,8 +88,8 @@ export const EXCURSION_PAGES = [
     },
     know: [
       {
-        en: '**Say which route you want.** Many tours only do 7 waterfalls, from 2 to 3 hours in the canyon. The other two, of 12 and 27, are for people in good shape.',
-        es: '**Di qué ruta quieres.** Muchas excursiones hacen solo 7 saltos, de 2 a 3 horas en el cañón. Las otras dos, de 12 y de 27, son para gente en buena forma.',
+        en: '**The long routes are stopped.** With the drought you can’t do 12 or 27 waterfalls, only 7, which are from 2 to 3 hours in the river. If you were coming for the whole canyon, write first to find out if it is running again.',
+        es: '**Las rutas largas están paradas.** Con la sequía no se pueden hacer 12 ni 27 saltos, solo 7, que son de 2 a 3 horas en el río. Si venías por el cañón completo, escribe primero para saber si ya volvió a funcionar.',
       },
       {
         en: '**Jumping is up to you.** The highest jumps are 7 or 8 meters, and at each one there is another way down. You do need to feel comfortable in deep water.',

@@ -1,4 +1,7 @@
-/** damajagua.mjs — The 27 waterfalls of Damajagua from Cabarete: routes, ages, what to wear and when not to go. */
+/** damajagua.mjs — The 27 waterfalls of Damajagua from Cabarete: routes, ages, what to wear and when not to go.
+ * Since January 2027 the drought leaves only the route of 7 waterfalls running (the user, 2027-01-01). When
+ * the others are back, this has to change here and in the texts of activities, excursions and own-pages.
+ */
 import { SRC } from './sources.mjs';
 
 export const post = {
@@ -9,13 +12,13 @@ export const post = {
   topic: { en: 'Day trips', es: 'Excursiones' },
   title: { en: '27 waterfalls of Damajagua from Cabarete: how to visit', es: '27 Charcos de Damajagua desde Cabarete: cómo ir' },
   description: {
-    en: 'How to visit the 27 waterfalls of Damajagua from Cabarete: the distance, the routes of 7, 12 and 27, the minimum age, what to wear and why rain can close them.',
-    es: 'Cómo visitar los 27 Charcos de Damajagua desde Cabarete: la distancia, las rutas de 7, 12 y 27, la edad mínima, qué ponerse y por qué la lluvia los cierra.',
+    en: 'How to visit the 27 waterfalls of Damajagua from Cabarete: the distance, why only 7 can be done now, the minimum age, what to wear and when rain closes them.',
+    es: 'Cómo visitar los 27 Charcos de Damajagua desde Cabarete: la distancia, por qué ahora solo se hacen 7, la edad mínima, qué ponerse y cuándo los cierra la lluvia.',
   },
   h1: { en: 'The 27 waterfalls of Damajagua, from Cabarete', es: 'Los 27 Charcos de Damajagua, desde Cabarete' },
   answer: {
-    en: 'Damajagua is 70 km from Cabarete, about 1 hour 20 minutes by car. You climb a canyon with a guide and come back down the river, sliding and jumping from pool to pool. Choose the route of 7 waterfalls for a first visit, or 12 or 27 if you are fit. The minimum age is 12 and the last tour leaves at 3 PM. Wear closed shoes, and don’t go after heavy rain, because the park can close.',
-    es: 'Damajagua está a 70 km de Cabarete, 1 hora y 20 minutos en carro. Subes un cañón con un guía y bajas por el río, resbalando y saltando de charco en charco. Elige la ruta de 7 saltos si es tu primera vez, o la de 12 o la de 27 si estás en forma. La edad mínima es de 12 años y el último tour sale a las 3 PM. Ve con zapatos cerrados y no después de lluvias fuertes, porque el parque puede cerrar.',
+    en: 'Damajagua is 70 km from Cabarete, about 1 hour 20 minutes by car. You climb a canyon with a guide and come back down the river, sliding and jumping from pool to pool. At the moment you can only do 7 of the 27 waterfalls, because of the drought. The minimum age is 12 and the last tour leaves at 3 PM. Wear closed shoes, and don’t go after heavy rain, because the park can close.',
+    es: 'Damajagua está a 70 km de Cabarete, 1 hora y 20 minutos en carro. Subes un cañón con un guía y bajas por el río, resbalando y saltando de charco en charco. En este momento solo se pueden hacer 7 de los 27 saltos, por la sequía. La edad mínima es de 12 años y el último tour sale a las 3 PM. Ve con zapatos cerrados y no después de lluvias fuertes, porque el parque puede cerrar.',
   },
   sections: [
     {
@@ -34,14 +37,18 @@ export const post = {
     },
     {
       id: 'routes',
-      heading: { en: '7, 12 or 27 waterfalls', es: '7, 12 o 27 saltos' },
+      heading: { en: 'For now, only 7 waterfalls', es: 'Por ahora, solo 7 saltos' },
       body: [
+        { p: {
+          en: '**The drought has left a single route running in January 2027, the one of 7 waterfalls.** Those of 12 and 27 are stopped. The table shows the three, so you know what each one is when they are back.',
+          es: '**La sequía ha dejado una sola ruta funcionando en enero de 2027, la de 7 saltos.** Las de 12 y 27 están paradas. En la tabla están las tres, para que sepas cómo es cada una cuando vuelvan.',
+        } },
         { p: {
           en: 'All the routes work the same way: first you walk up through the forest, then you turn around and come down through the water. What changes is how high you go.',
           es: 'Todas las rutas funcionan igual: primero subes a pie por el bosque y luego das la vuelta y bajas por el agua. Lo que cambia es hasta dónde subes.',
         } },
         { table: {
-          caption: { en: 'The three routes', es: 'Las tres rutas' },
+          caption: { en: 'The three routes, when they are all running', es: 'Las tres rutas, cuando funcionan todas' },
           head: [{ en: 'Route', es: 'Ruta' }, { en: 'Time', es: 'Tiempo' }, { en: 'For whom', es: 'Para quién' }],
           rows: [
             [{ en: '7 waterfalls', es: '7 saltos' }, { en: '2 to 3 hours', es: 'De 2 a 3 horas' }, { en: 'A first visit', es: 'Una primera visita' }],
@@ -74,7 +81,7 @@ export const post = {
       heading: { en: 'How to get there from Cabarete', es: 'Cómo llegar desde Cabarete' },
       body: [
         { list: [
-          { en: '**With a tour.** The simplest way. [The guide’s excursion](page:excursions/damajagua) includes the pickup at your hotel, the way back and a buffet lunch, and you can add a zipline. When you book, ask the time and the route: many tours do only 7 waterfalls.', es: '**Con una excursión.** Lo más sencillo. [La de esta guía](page:excursions/damajagua) incluye la recogida en tu hotel, el regreso y un almuerzo buffet, y puedes añadir el zipline. Al reservar, pregunta la hora y la ruta: muchas excursiones solo suben a 7 saltos.' },
+          { en: '**With a tour.** The simplest way. [The guide’s excursion](page:excursions/damajagua) includes the pickup at your hotel, the way back and a buffet lunch, and you can add a zipline. When you book, ask what time it leaves.', es: '**Con una excursión.** Lo más sencillo. [La de esta guía](page:excursions/damajagua) incluye la recogida en tu hotel, el regreso y un almuerzo buffet, y puedes añadir el zipline. Al reservar, pregunta a qué hora sale.' },
           { en: '**By car.** Take the road through Sosúa and Puerto Plata and then the one to Santiago; the park is signposted before Imbert, at Llanos de Pérez. There is parking. At the visitor center you pay and they give you a guide. The last tour leaves at 3 PM, so be there well before.', es: '**En carro.** Toma la carretera por Sosúa y Puerto Plata y luego la de Santiago; el parque está señalizado antes de Imbert, en Llanos de Pérez. Hay parqueo. En el centro de visitantes pagas y te asignan un guía. El último tour sale a las 3 PM, así que llega con tiempo.' },
           { en: '**By taxi.** Agree beforehand on the fare and on whether the driver waits for you. [How taxis work here](page:getting-around).', es: '**En taxi.** Acuerda antes el precio y si el chofer te espera. [Cómo funcionan los taxis aquí](page:getting-around).' },
         ] },
@@ -112,8 +119,8 @@ export const post = {
       id: 'damajagua-distance',
       question: { en: 'How far are the 27 waterfalls from Cabarete?', es: '¿A qué distancia de Cabarete están los 27 Charcos?' },
       answer: {
-        en: 'About 70 km by road, 1 hour 20 minutes by car without stops. With the 2 to 4 hours in the river, count on most of the day.',
-        es: 'A unos 70 km por carretera, 1 hora y 20 minutos en carro sin paradas. Con las 2 a 4 horas en el río, cuenta con casi todo el día.',
+        en: 'About 70 km by road, 1 hour 20 minutes by car without stops. With the 2 or 3 hours in the river, count on most of the day.',
+        es: 'A unos 70 km por carretera, 1 hora y 20 minutos en carro sin paradas. Con las 2 o 3 horas en el río, cuenta con casi todo el día.',
       },
     },
     {
@@ -143,5 +150,5 @@ export const post = {
   ],
   pages: ['activities', 'excursions'],
   next: [{ page: 'excursions', key: 'link.excursions' }, { page: 'activities', key: 'link.activities' }],
-  sources: [SRC.exploras27, SRC.godr27, SRC.saltos, SRC.osm],
+  sources: [SRC.exploras27, SRC.godr27, SRC.saltos, SRC.osm, { by: 'user', checked: '2027-01-01' }],
 };
