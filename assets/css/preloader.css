@@ -36,7 +36,7 @@ html.is-preloading:not(.preloader-done) {
   position: absolute;
   inset: 0;
   background: var(--color-accent);
-  transition: opacity calc(0.8s * var(--pace, 1)) var(--ease-in-out);
+  transition: opacity 0.8s var(--ease-in-out);
 }
 
 .preloader.is-placing .preloader__bg {
@@ -57,7 +57,7 @@ html.is-preloading:not(.preloader-done) {
   color: var(--color-bg);
   opacity: 0;
   transform: translate(-50%, -50%);
-  transition: opacity calc(0.5s * var(--pace, 1)) var(--ease-out);
+  transition: opacity 0.5s var(--ease-out);
 }
 
 .preloader.is-ready .preloader__rider {
@@ -66,7 +66,7 @@ html.is-preloading:not(.preloader-done) {
 
 .preloader.is-flattening .preloader__rider {
   opacity: 0;
-  transition-duration: calc(0.25s * var(--pace, 1));
+  transition-duration: 0.25s;
 }
 
 .preloader__lines {
@@ -100,8 +100,8 @@ html.is-preloading:not(.preloader-done) {
   clip-path: var(--kite-shape);
   /* No transform transition while counting: a re-layout (fonts, resize) must not drift. */
   transition:
-    opacity calc(0.5s * var(--pace, 1)) var(--ease-out),
-    clip-path calc(0.6s * var(--pace, 1)) var(--ease-in-out);
+    opacity 0.5s var(--ease-out),
+    clip-path 0.6s var(--ease-in-out);
   will-change: transform;
 }
 
@@ -116,9 +116,9 @@ html.is-preloading:not(.preloader-done) {
 .preloader.is-placing .preloader__window {
   transform: translate(0px, 0px) scale(1);
   transition:
-    opacity calc(0.5s * var(--pace, 1)) var(--ease-out),
-    clip-path calc(0.6s * var(--pace, 1)) var(--ease-in-out),
-    transform calc(0.9s * var(--pace, 1)) var(--ease-in-out);
+    opacity 0.5s var(--ease-out),
+    clip-path 0.6s var(--ease-in-out),
+    transform 0.9s var(--ease-in-out);
 }
 
 .preloader__window img,
@@ -133,7 +133,7 @@ html.is-preloading:not(.preloader-done) {
 .preloader__slides {
   position: absolute;
   inset: 0;
-  transition: opacity calc(0.45s * var(--pace, 1)) ease;
+  transition: opacity 0.45s ease;
 }
 
 .preloader__slides img,
@@ -183,7 +183,7 @@ html.is-preloading:not(.preloader-done) {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity calc(0.35s * var(--pace, 1)) ease;
+  transition: opacity 0.35s ease;
 }
 
 .preloader.is-ready .preloader__meta {
@@ -203,7 +203,7 @@ html.is-preloading:not(.preloader-done) {
   background: var(--color-bg);
   transform: scaleX(var(--progress, 0));
   transform-origin: left center;
-  transition: transform calc(0.3s * var(--pace, 1)) var(--ease-out);
+  transition: transform 0.3s var(--ease-out);
 }
 
 /* Rolling counter: each digit is a strip of 0–9 that slides to the current value. */
@@ -241,7 +241,7 @@ html.is-preloading:not(.preloader-done) {
 .count__strip {
   display: flex;
   flex-direction: column;
-  transition: transform calc(0.45s * var(--pace, 1)) var(--ease-out);
+  transition: transform 0.45s var(--ease-out);
 }
 
 .count__strip span {
