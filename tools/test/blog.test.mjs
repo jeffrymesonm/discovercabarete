@@ -9,6 +9,7 @@ import { checkEntries } from '../lib/data-check.mjs';
 import { ROOT } from '../lib/image-size.mjs';
 import { POSTS, postPageId } from '../../src/data/blog/index.mjs';
 import { ACTIVITIES } from '../../src/data/activities.mjs';
+import { ownPageOf } from '../../src/data/own-pages/index.mjs';
 import { hasPhoto } from '../../src/data/media.mjs';
 import { neededPhoto } from '../../src/data/photos-needed.mjs';
 import { rich, plain } from '../../src/rich-text.mjs';
@@ -90,7 +91,7 @@ test('photos are listed with what they show or as still to take, and pages exist
 test('the Italian cooking class: price, group, dates and who teaches it, the same in the article and on its card', () => {
   const post = POSTS.find((p) => p.id === 'italian-cooking');
   const card = ACTIVITIES.find((a) => a.id === 'italian-cooking');
-  assert.equal(card.post, post.id);
+  assert.ok(ownPageOf('activities/italian-cooking').posts.includes(post.id));
   for (const lang of LANGS) {
     const html = unescape(page(postPageId(post.id), lang));
     for (const fact of [/RD\$2,500/, /Elsa/, /Puglia/, lang === 'en' ? /12 to 30 people/ : /12 a 30 personas/, /href="https:\/\/www\.instagram\.com\/casapaduracabarete\/"/, /href="https:\/\/wa\.me\/18099134772"/]) assert.match(html, fact, lang);
@@ -98,11 +99,11 @@ test('the Italian cooking class: price, group, dates and who teaches it, the sam
   }
 });
 
-test('surfing and kitesurfing: a guide each, reached from its card and from the other one, with no school named', () => {
+test('surfing and kitesurfing: a guide each, reached from the page of the sport and from the other one, with no school named', () => {
   for (const [id, card, other] of [['surfing', 'surf-encuentro', 'kitesurf-guide'], ['kitesurf-guide', 'kitesurf', 'surfing']]) {
     const post = POSTS.find((p) => p.id === id);
     assert.ok(post, id);
-    assert.equal(ACTIVITIES.find((a) => a.id === card).post, id);
+    assert.equal(ownPageOf(`activities/${card}`).posts[0], id);
     for (const lang of LANGS) {
       const html = page(postPageId(id), lang);
       const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
@@ -120,7 +121,7 @@ test('the horse ranch: its seven rides with their prices, the weight limit and h
   assert.deepEqual(table.rows.map((row) => row[2]), RANCH_RIDES.map((usd) => `US$${usd}`));
   for (const lang of LANGS) {
     const html = unescape(page(postPageId(post.id), lang));
-    for (const text of ['105 kg', 'Veragua', `US$${Math.min(...RANCH_RIDES)}`, `US$${Math.max(...RANCH_RIDES)}`, 'href="https://www.ranchoelcontento.com/kontakt/"', `href="${relativeHref(postPageId(post.id), lang, 'excursions', lang)}#horseback"`]) assert.ok(html.includes(text), `${lang}: ${text}`);
+    for (const text of ['105 kg', 'Veragua', `US$${Math.min(...RANCH_RIDES)}`, `US$${Math.max(...RANCH_RIDES)}`, 'href="https://www.ranchoelcontento.com/kontakt/"', `href="${relativeHref(postPageId(post.id), lang, 'excursions/horseback', lang)}"`]) assert.ok(html.includes(text), `${lang}: ${text}`);
     for (const usd of [Math.min(...RANCH_RIDES), Math.max(...RANCH_RIDES)]) assert.ok(post.answer[lang].includes(`US$${usd}`), lang);
   }
 });
@@ -213,7 +214,7 @@ test('every link to a part of a page finds it', () => {
   for (const p of SITE_PAGES) for (const lang of LANGS) {
     const file = pageFile(p.id, lang);
     for (const [, href, anchor] of read(file).matchAll(/<a\b[^>]*href="([^"#:]*)#([^"]+)"/g)) {
-      const target = href ? path.posix.join(path.posix.dirname(file), href, 'index.html') : file;
+      const target = href ? path.posix.join(path.posix.dirname(file), href.split('?')[0], 'index.html') : file;
       assert.ok(idsOf(target).has(anchor), `${file}: ${href}#${anchor}`);
     }
   }

@@ -89,7 +89,7 @@ export const post = {
           { en: '**Take lessons from a certified instructor.** A kite pulls hard, and most accidents can be avoided by knowing what you are doing.', es: '**Toma clases con un instructor certificado.** La cometa tira fuerte, y la mayoría de los accidentes se evitan sabiendo lo que haces.' },
           { en: '**Leave several days.** You learn to fly the kite on the sand before you get on the board, and not every day has the same wind.', es: '**Reserva varios días.** Primero se aprende a volar la cometa en la arena y luego se pasa a la tabla, y no todos los días hay el mismo viento.' },
           { en: '**Book ahead from December to April,** the busiest months for the schools.', es: '**Reserva con tiempo de diciembre a abril,** cuando las escuelas tienen más gente.' },
-          { en: '**Just want to watch?** Sit on [Kite Beach](page:activities#kitesurf) in the afternoon. It costs nothing.', es: '**¿Solo quieres mirar?** Siéntate en [Kite Beach](page:activities#kitesurf) por la tarde. No cuesta nada.' },
+          { en: '**Just want to watch?** Sit on [Kite Beach](page:activities/kitesurf) in the afternoon. It costs nothing.', es: '**¿Solo quieres mirar?** Siéntate en [Kite Beach](page:activities/kitesurf) por la tarde. No cuesta nada.' },
         ] },
       ],
     },

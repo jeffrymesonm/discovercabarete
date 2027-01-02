@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { build } from '../build.mjs';
-import { LANGS, pageFile } from '../../src/site.mjs';
+import { LANGS, pageFile, relativeHref } from '../../src/site.mjs';
 import { ROOT } from '../lib/image-size.mjs';
 
 let outDir;
@@ -84,14 +84,12 @@ test('the kite of the opening shows five photos of Cabarete, one at a time', () 
 });
 
 test('the floating cards of the hero are links, each to its own page', () => {
-  const targets = { left: 'activities/#kitesurf', right: 'dance/' };
   for (const l of LANGS) {
+    const targets = { left: relativeHref('home', l, 'activities/kitesurf', l), right: relativeHref('home', l, 'dance', l) };
     for (const [side, target] of Object.entries(targets)) {
       const [, attrs, href] = page('home', l).match(new RegExp(`<div class="float-card float-card--${side}"([^>]*)>\\s*<a class="float-card__inner card" href="([^"]+)"`)) ?? [];
       assert.equal(href, target, `${l} ${side}`);
       assert.doesNotMatch(attrs, /aria-hidden/, `${l} ${side}: a link is never hidden from screen readers`);
-      const [pageId, anchor] = target.split('/#');
-      if (anchor) assert.ok(page(pageId, l).includes(`id="${anchor}"`), `${l} ${target}`);
     }
   }
 });

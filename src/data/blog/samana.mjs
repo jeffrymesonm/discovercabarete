@@ -60,8 +60,8 @@ export const post = {
           es: 'Es seguir siempre la carretera de la costa: Río San Juan (50 km), Nagua (94 km), Sánchez (unos 132 km) y Samaná (unos 166 km). Sin paradas son unas 3 horas y 40 minutos. A Las Terrenas se llega un poco antes, en unas 3 horas y 20 minutos.',
         } },
         { p: {
-          en: 'Leave early and arrive in daylight. [Playa Grande and Laguna Dudú](page:activities#laguna-dudu-playa-grande) are both on the way, before Nagua, and either one makes a good stop for a swim.',
-          es: 'Sal temprano y llega de día. [Playa Grande y la laguna Dudú](page:activities#laguna-dudu-playa-grande) quedan de camino, antes de Nagua, y cualquiera de las dos es buena parada para darse un baño.',
+          en: 'Leave early and arrive in daylight. [Playa Grande and Laguna Dudú](page:activities/laguna-dudu-playa-grande) are both on the way, before Nagua, and either one makes a good stop for a swim.',
+          es: 'Sal temprano y llega de día. [Playa Grande y la laguna Dudú](page:activities/laguna-dudu-playa-grande) quedan de camino, antes de Nagua, y cualquiera de las dos es buena parada para darse un baño.',
         } },
       ],
     },
@@ -70,8 +70,8 @@ export const post = {
       heading: { en: 'When to go and for how long', es: 'Cuándo ir y por cuántos días' },
       body: [
         { p: {
-          en: 'From January to March, for the [humpback whales](page:activities#whale-watching) in Samaná Bay. The rest of the year, for the beaches: Las Terrenas, Playa Rincón, the island of Cayo Levantado. There is also the El Limón waterfall, in the hills between Samaná and Las Terrenas.',
-          es: 'De enero a marzo, por las [ballenas jorobadas](page:activities#whale-watching) de la bahía de Samaná. El resto del año, por las playas: Las Terrenas, Playa Rincón, el islote de Cayo Levantado. Y está la cascada de El Limón, en las lomas entre Samaná y Las Terrenas.',
+          en: 'From January to March, for the [humpback whales](page:activities/whale-watching) in Samaná Bay. The rest of the year, for the beaches: Las Terrenas, Playa Rincón, the island of Cayo Levantado. There is also the El Limón waterfall, in the hills between Samaná and Las Terrenas.',
+          es: 'De enero a marzo, por las [ballenas jorobadas](page:activities/whale-watching) de la bahía de Samaná. El resto del año, por las playas: Las Terrenas, Playa Rincón, el islote de Cayo Levantado. Y está la cascada de El Limón, en las lomas entre Samaná y Las Terrenas.',
         } },
         { p: {
           en: 'Stay two nights if you can. Going and coming back on the same day means seven hours or more on the road.',

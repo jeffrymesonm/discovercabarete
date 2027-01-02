@@ -12,7 +12,6 @@
  *   its JSON-LD. Distances and driving times: OpenStreetMap, from the center of Cabarete.
  * - "excursion": it is one of the guide's excursions, by id. Its photo and its price come from
  *   there, so no price is written here.
- * - "post": the article that tells more, by id.
  * Photo alt texts live in media.mjs, next to the file they describe.
  */
 
@@ -42,7 +41,6 @@ export const ACTIVITIES = [
       when: { en: 'In the afternoon, with the wind', es: 'Por la tarde, con el viento' },
       cost: { en: 'Free to watch; lessons are paid', es: 'Mirar es gratis; las clases se pagan' },
     },
-    post: 'kitesurf-guide',
     photo: { src: 'assets/img/activities/kitesurf.webp' },
     sources: [GODR_CABARETE, HOSTELWORLD, DOMINICAN_ABROAD],
   },
@@ -59,7 +57,6 @@ export const ACTIVITIES = [
       when: { en: 'Early morning, before the wind', es: 'Temprano, antes del viento' },
       cost: { en: 'The beach is free; lessons are paid', es: 'La playa es gratis; las clases se pagan' },
     },
-    post: 'surfing',
     photo: { src: 'assets/img/activities/surf-encuentro.webp' },
     sources: [GODR_CABARETE, HOSTELWORLD, DOMINICAN_ABROAD],
   },
@@ -76,7 +73,6 @@ export const ACTIVITIES = [
       when: { en: 'About an hour and a half in the caves', es: 'Cerca de hora y media en las cuevas' },
       cost: { en: 'Small entry fee, with a guide', es: 'Entrada pequeña, con guía' },
     },
-    post: 'el-choco',
     photo: { src: 'assets/img/activities/el-choco.webp' },
     sources: [GODR_CABARETE, HOSTELWORLD, DOMINICAN_ABROAD],
   },
@@ -166,11 +162,10 @@ export const ACTIVITIES = [
     bookable: false,
     trip: true,
     excursion: 'damajagua',
-    post: 'damajagua',
     name: { en: 'The 27 waterfalls of Damajagua', es: 'Los 27 Charcos de Damajagua' },
     body: {
-      en: 'You walk up a forested canyon with a guide and come back down through the river, sliding and jumping from pool to pool. There are routes of 7, 12 and 27 waterfalls. Helmet, life jacket and guide are compulsory; the jumps are not. The minimum age is 12.',
-      es: 'Subes a pie por un cañón de bosque con un guía y bajas por el río, resbalando y saltando de charco en charco. Hay rutas de 7, 12 y 27 saltos. El casco, el chaleco y el guía son obligatorios; los saltos, no. La edad mínima es de 12 años.',
+      en: 'The river has cut a staircase of 27 falls and pools in the limestone, in the hills near Imbert. There are routes of 7, 12 and 27 waterfalls. Helmet, life jacket and guide are compulsory; the jumps are not. The minimum age is 12.',
+      es: 'El río ha tallado en la piedra caliza una escalera de 27 saltos y pozas, en las lomas de Imbert. Hay rutas de 7, 12 y 27 saltos. El casco, el chaleco y el guía son obligatorios; los saltos, no. La edad mínima es de 12 años.',
     },
     glance: {
       where: { en: 'Near Imbert, 70 km, about 1 h 20 by car', es: 'Cerca de Imbert, a 70 km, 1 h 20 en carro' },
@@ -306,7 +301,6 @@ export const ACTIVITIES = [
     id: 'italian-cooking',
     bookable: true,
     booking: { site: 'WhatsApp', url: { en: 'https://wa.me/18099134772', es: 'https://wa.me/18099134772' } },
-    post: 'italian-cooking',
     name: { en: 'Italian cooking at Casa Padura', es: 'Cocina italiana en Casa Padura' },
     body: {
       en: 'Make fresh pasta from scratch with Elsa, an Italian from Puglia who has lived in Cabarete for more than 20 years, and then sit down to eat with the group. The class is in her house, open to a garden and a pool, and includes the ingredients, the meal, a glass of wine and dessert. Groups of 12 to 30 people.',
@@ -329,7 +323,6 @@ export const ACTIVITIES = [
     id: 'horse-ranch',
     bookable: true,
     booking: { site: 'Rancho El Contento', url: { en: 'https://www.ranchoelcontento.com/kontakt/', es: 'https://www.ranchoelcontento.com/kontakt/' } },
-    post: 'horse-ranch',
     name: { en: 'Horseback riding with Rancho El Contento', es: 'Paseos a caballo con Rancho El Contento' },
     body: {
       en: 'A small ranch with 29 horses that live loose on the pasture. Choose between the beach, the villages, the river and the mountains, from an hour to a full day, with rides for beginners and for families with children. Write at least one day before: they answer in English, Spanish and German.',
@@ -374,8 +367,8 @@ export const ACTIVITIES = [
     bookable: true,
     name: { en: 'Laguna Dudú and Playa Grande', es: 'Laguna Dudú y Playa Grande' },
     body: {
-      en: 'Laguna Dudú, in Cabrera, is a series of turquoise freshwater lagoons surrounded by caves and forest, where you can swim, kayak or take the zipline into the deepest lagoon. Playa Grande, about an hour away, is a wide Atlantic beach backed by cliffs and forest.',
-      es: 'La Laguna Dudú, en Cabrera, es una serie de lagunas de agua dulce color turquesa rodeadas de cuevas y bosque, donde puedes nadar, remar en kayak o tirarte en tirolina a la laguna más profunda. Playa Grande, a una hora de allí, es una playa amplia del Atlántico con acantilados y bosque detrás.',
+      en: 'Laguna Dudú, in Cabrera, is a series of turquoise freshwater lagoons surrounded by caves and forest, where you can swim, kayak or take the zipline into the deepest lagoon. Playa Grande, about an hour from Cabarete, is a wide Atlantic beach backed by cliffs and forest.',
+      es: 'La Laguna Dudú, en Cabrera, es una serie de lagunas de agua dulce color turquesa rodeadas de cuevas y bosque, donde puedes nadar, remar en kayak o tirarte en tirolina a la laguna más profunda. Playa Grande, a una hora de Cabarete, es una playa amplia del Atlántico con acantilados y bosque detrás.',
     },
     glance: {
       where: { en: 'Playa Grande at 60 km, Dudú at 78 km', es: 'Playa Grande a 60 km, Dudú a 78 km' },

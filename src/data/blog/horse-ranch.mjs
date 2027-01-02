@@ -95,8 +95,8 @@ export const post = {
           { en: '**If you cancel** at least 24 hours before, you pay nothing. After that you pay half, and the full price in the last two hours.', es: '**Si cancelas** al menos 24 horas antes, no pagas nada. Después pagas la mitad, y el precio completo si faltan menos de dos horas.' },
         ] },
         { p: {
-          en: 'Would you rather be picked up at your hotel for an hour and a half on the beach? That is [the horseback ride among the guide’s excursions](page:excursions#horseback), with its own prices.',
-          es: '¿Prefieres que te recojan en el hotel para hora y media por la playa? Esa es [la cabalgata de las excursiones de la guía](page:excursions#horseback), con sus propios precios.',
+          en: 'Would you rather be picked up at your hotel for an hour and a half on the beach? That is [the horseback ride among the guide’s excursions](page:excursions/horseback), with its own prices.',
+          es: '¿Prefieres que te recojan en el hotel para hora y media por la playa? Esa es [la cabalgata de las excursiones de la guía](page:excursions/horseback), con sus propios precios.',
         } },
       ],
     },

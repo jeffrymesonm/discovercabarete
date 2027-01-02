@@ -23,8 +23,8 @@ export const post = {
       heading: { en: 'Day 1: the beach, the kites and dinner by the sea', es: 'Día 1: la playa, las cometas y cena junto al mar' },
       body: [
         { list: [
-          { en: '**Morning.** Swim in the center of the [town beach](page:activities#cabarete-beach), before the wind. Have breakfast on the main street.', es: '**Mañana.** Báñate en el centro de la [playa del pueblo](page:activities#cabarete-beach), antes del viento. Desayuna en la calle principal.' },
-          { en: '**Afternoon.** Walk along the sand to [Kite Beach](page:activities#kitesurf) and watch the kites. If you want to learn, this is the day to ask at the schools: [what a beginner should know](post:kitesurfing).', es: '**Tarde.** Camina por la arena hasta [Kite Beach](page:activities#kitesurf) y mira las cometas. Si quieres aprender, es el día para preguntar en las escuelas: [lo que debe saber un principiante](post:kitesurfing).' },
+          { en: '**Morning.** Swim in the center of the [town beach](page:activities/cabarete-beach), before the wind. Have breakfast on the main street.', es: '**Mañana.** Báñate en el centro de la [playa del pueblo](page:activities/cabarete-beach), antes del viento. Desayuna en la calle principal.' },
+          { en: '**Afternoon.** Walk along the sand to [Kite Beach](page:activities/kitesurf) and watch the kites. If you want to learn, this is the day to ask at the schools: [what a beginner should know](post:kitesurfing).', es: '**Tarde.** Camina por la arena hasta [Kite Beach](page:activities/kitesurf) y mira las cometas. Si quieres aprender, es el día para preguntar en las escuelas: [lo que debe saber un principiante](post:kitesurfing).' },
           { en: '**Evening.** Dinner at one of the [beach restaurants](page:eat). From Tuesday to Friday there is also a [dance night](page:dance).', es: '**Noche.** Cena en uno de los [restaurantes de la playa](page:eat). De martes a viernes hay además [noche de baile](page:dance).' },
         ] },
       ],
@@ -34,9 +34,9 @@ export const post = {
       heading: { en: 'Day 2: waves early, caves later', es: 'Día 2: olas temprano, cuevas después' },
       body: [
         { list: [
-          { en: '**Early morning.** [Playa Encuentro](page:activities#surf-encuentro), 6 km away, before the wind spoils the waves. Take a lesson or have coffee looking at the surfers.', es: '**Temprano.** [Playa Encuentro](page:activities#surf-encuentro), a 6 km, antes de que el viento estropee las olas. Toma una clase o un café mirando a los surfistas.' },
+          { en: '**Early morning.** [Playa Encuentro](page:activities/surf-encuentro), 6 km away, before the wind spoils the waves. Take a lesson or have coffee looking at the surfers.', es: '**Temprano.** [Playa Encuentro](page:activities/surf-encuentro), a 6 km, antes de que el viento estropee las olas. Toma una clase o un café mirando a los surfistas.' },
           { en: '**After lunch.** The [caves of El Choco](post:el-choco), at the edge of town. The visit takes about an hour and a half with a guide, and you can swim in a pool underground. Bring closed shoes.', es: '**Después de almorzar.** Las [cuevas de El Choco](post:el-choco), a la orilla del pueblo. La visita dura cerca de hora y media con guía, y te puedes bañar en una poza bajo tierra. Lleva zapatos cerrados.' },
-          { en: '**Another option.** If you don’t surf or don’t like caves, go to [Sosúa](page:activities#sosua), 14 km away, to snorkel in the morning and see the sunset from Playa Alicia.', es: '**Otra opción.** Si no te atraen el surf ni las cuevas, ve a [Sosúa](page:activities#sosua), a 14 km, a hacer snorkel por la mañana y ver el atardecer desde Playa Alicia.' },
+          { en: '**Another option.** If you don’t surf or don’t like caves, go to [Sosúa](page:activities/sosua), 14 km away, to snorkel in the morning and see the sunset from Playa Alicia.', es: '**Otra opción.** Si no te atraen el surf ni las cuevas, ve a [Sosúa](page:activities/sosua), a 14 km, a hacer snorkel por la mañana y ver el atardecer desde Playa Alicia.' },
         ] },
       ],
     },
@@ -49,9 +49,9 @@ export const post = {
           head: [{ en: 'If you like', es: 'Si te gusta' }, { en: 'Go to', es: 'Ve a' }, { en: 'From Cabarete', es: 'Desde Cabarete' }, { en: 'Keep in mind', es: 'Ten en cuenta' }],
           rows: [
             [{ en: 'Adventure', es: 'La aventura' }, { en: '[Damajagua](post:damajagua)', es: '[Damajagua](post:damajagua)' }, { en: '70 km, 1 h 20', es: '70 km, 1 h 20' }, { en: 'Not after heavy rain', es: 'No después de lluvias fuertes' }],
-            [{ en: 'Snorkeling and islands', es: 'El snorkel y las islas' }, { en: '[Cayo Arena](page:excursions#punta-rusia)', es: '[Cayo Arena](page:excursions#punta-rusia)' }, { en: 'Full day, with pickup', es: 'Día completo, con recogida' }, { en: 'From 8:00 AM to 5:30 PM', es: 'De 8:00 AM a 5:30 PM' }],
-            [{ en: 'Beaches and nature', es: 'Las playas y la naturaleza' }, { en: '[Laguna Gri-Gri, Caletón](page:activities#rio-san-juan) and Playa Grande', es: '[Laguna Gri-Gri, Caletón](page:activities#rio-san-juan) y Playa Grande' }, { en: '50 to 60 km, up to 1 h', es: 'De 50 a 60 km, hasta 1 h' }, { en: 'Easier with a car', es: 'Más fácil con carro' }],
-            [{ en: 'History and towns', es: 'La historia y las ciudades' }, { en: '[Puerto Plata](page:activities#puerto-plata)', es: '[Puerto Plata](page:activities#puerto-plata)' }, { en: '39 km, 50 min', es: '39 km, 50 min' }, { en: 'Tuesday to Saturday, for the museums', es: 'De martes a sábado, por los museos' }],
+            [{ en: 'Snorkeling and islands', es: 'El snorkel y las islas' }, { en: '[Cayo Arena](page:excursions/punta-rusia)', es: '[Cayo Arena](page:excursions/punta-rusia)' }, { en: 'Full day, with pickup', es: 'Día completo, con recogida' }, { en: 'From 8:00 AM to 5:30 PM', es: 'De 8:00 AM a 5:30 PM' }],
+            [{ en: 'Beaches and nature', es: 'Las playas y la naturaleza' }, { en: '[Laguna Gri-Gri, Caletón](page:activities/rio-san-juan) and Playa Grande', es: '[Laguna Gri-Gri, Caletón](page:activities/rio-san-juan) y Playa Grande' }, { en: '50 to 60 km, up to 1 h', es: 'De 50 a 60 km, hasta 1 h' }, { en: 'Easier with a car', es: 'Más fácil con carro' }],
+            [{ en: 'History and towns', es: 'La historia y las ciudades' }, { en: '[Puerto Plata](page:excursions/city-tour)', es: '[Puerto Plata](page:excursions/city-tour)' }, { en: '39 km, 50 min', es: '39 km, 50 min' }, { en: 'Tuesday to Saturday, for the museums', es: 'De martes a sábado, por los museos' }],
           ],
         } },
       ],

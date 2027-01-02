@@ -23,8 +23,8 @@ export const post = {
       heading: { en: 'The beach: which one and when', es: 'La playa: cuál y a qué hora' },
       body: [
         { p: {
-          en: 'On the [town beach](page:activities#cabarete-beach), stay in the center or on the eastern side, in front of the restaurants: there is shade and food, and the kites are far away. Arrive early. The wind comes up later in the day and the sea gets choppy.',
-          es: 'En la [playa del pueblo](page:activities#cabarete-beach), quédate en el centro o en el lado este, frente a los restaurantes: hay sombra y comida, y las cometas quedan lejos. Ve temprano. Más tarde entra el viento y el mar se pica.',
+          en: 'On the [town beach](page:activities/cabarete-beach), stay in the center or on the eastern side, in front of the restaurants: there is shade and food, and the kites are far away. Arrive early. The wind comes up later in the day and the sea gets choppy.',
+          es: 'En la [playa del pueblo](page:activities/cabarete-beach), quédate en el centro o en el lado este, frente a los restaurantes: hay sombra y comida, y las cometas quedan lejos. Ve temprano. Más tarde entra el viento y el mar se pica.',
         } },
         { p: {
           en: 'If your children are small or don’t swim yet, go to another beach. These three have calm, shallow water:',
@@ -32,7 +32,7 @@ export const post = {
         } },
         { list: [
           { en: '**Playa Sosúa,** 20 minutes away. It has food stalls, restrooms and a small park since the new beachfront opened in 2026. Avoid Sundays, when it is full.', es: '**Playa Sosúa,** a 20 minutos. Tiene puestos de comida, baños y un parquecito desde que se inauguró el nuevo paseo en 2026. Evita los domingos, que se llena.' },
-          { en: '**Playa Caletón,** 50 minutes to the east, a small cove. You can also get there on the [boat through the mangroves](page:activities#rio-san-juan).', es: '**Playa Caletón,** 50 minutos hacia el este, una cala pequeña. También se llega en el [bote que cruza los manglares](page:activities#rio-san-juan).' },
+          { en: '**Playa Caletón,** 50 minutes to the east, a small cove. You can also get there on the [boat through the mangroves](page:activities/rio-san-juan).', es: '**Playa Caletón,** 50 minutos hacia el este, una cala pequeña. También se llega en el [bote que cruza los manglares](page:activities/rio-san-juan).' },
           { en: '**Playa Diamante,** in Cabrera, almost a natural pool, for a longer day.', es: '**Playa Diamante,** en Cabrera, casi una piscina natural, para un día más largo.' },
         ] },
         { p: {

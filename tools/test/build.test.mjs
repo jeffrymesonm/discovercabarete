@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { build, BANNER } from '../build.mjs';
-import { SITE_PAGES, LANGS, ORIGIN, EMAIL, SISTER, basePath, pageFile } from '../../src/site.mjs';
+import { SITE_PAGES, LANGS, ORIGIN, EMAIL, SISTER, basePath, pageFile, relativeHref } from '../../src/site.mjs';
+import { ownPageOf } from '../../src/data/own-pages/index.mjs';
 import { TIPS } from '../../src/data/tips.mjs';
 import { ROOT } from '../lib/image-size.mjs';
 
@@ -23,8 +24,8 @@ before(() => {
   ({ files } = build({ root: ROOT, outDir }));
 });
 
-test('writes the 54 pages and the site files', () => {
-  assert.equal(files.filter((f) => f.endsWith('index.html')).length, 54);
+test('writes the 96 pages and the site files', () => {
+  assert.equal(files.filter((f) => f.endsWith('index.html')).length, 96);
   for (const p of SITE_PAGES) for (const l of LANGS) assert.ok(files.includes(pageFile(p.id, l)), pageFile(p.id, l));
   for (const f of ['404.html', 'sitemap.xml', 'robots.txt', 'llms.txt', 'feed.xml', 'es/feed.xml']) assert.ok(files.includes(f), f);
 });
@@ -95,20 +96,20 @@ test('activities: the label only on the four the user will sell', () => {
   assert.match(page('activities', 'es'), /id="dance-classes"[\s\S]*?<a class="btn btn--primary" href="https:\/\/salsabachatacabarete\.com\/" rel="noopener">Reservar en Salsa Bachata Cabarete<\/a>/);
 });
 
-test('the Italian cooking class is booked on Elsa’s WhatsApp, and its card leads to the article', () => {
+test('the Italian cooking class is booked on Elsa’s WhatsApp, and its card leads to its page', () => {
   const card = (lang) => page('activities', lang).match(/<article class="info-card card" id="italian-cooking"[\s\S]*?<\/article>/)[0];
   assert.match(card('en'), /<a class="btn btn--primary" href="https:\/\/wa\.me\/18099134772" rel="noopener">Book on WhatsApp<\/a>/);
   assert.match(card('es'), /<a class="btn btn--primary" href="https:\/\/wa\.me\/18099134772" rel="noopener">Reservar en WhatsApp<\/a>/);
-  assert.match(card('en'), /href="\.\.\/blog\/italian-cooking-class-cabarete\/"/);
-  assert.match(card('es'), /href="\.\.\/blog\/clase-de-cocina-italiana-cabarete\/"/);
+  assert.match(card('en'), /href="[^"]*italian-cooking-casa-padura\/"/);
+  assert.match(card('es'), /href="[^"]*cocina-italiana-casa-padura\/"/);
 });
 
-test('the horse ranch is booked on its contact page, and its card leads to the article', () => {
+test('the horse ranch is booked on its contact page, and its card leads to its page', () => {
   const card = (lang) => page('activities', lang).match(/<article class="info-card card" id="horse-ranch"[\s\S]*?<\/article>/)[0];
   assert.match(card('en'), /<a class="btn btn--primary" href="https:\/\/www\.ranchoelcontento\.com\/kontakt\/" rel="noopener">Book on Rancho El Contento<\/a>/);
   assert.match(card('es'), /<a class="btn btn--primary" href="https:\/\/www\.ranchoelcontento\.com\/kontakt\/" rel="noopener">Reservar en Rancho El Contento<\/a>/);
-  assert.match(card('en'), /href="\.\.\/blog\/horseback-riding-cabarete\/"/);
-  assert.match(card('es'), /href="\.\.\/blog\/paseos-a-caballo-cabarete\/"/);
+  assert.match(card('en'), /href="[^"]*rancho-el-contento\/"/);
+  assert.match(card('es'), /href="[^"]*rancho-el-contento\/"/);
 });
 
 test('dance: Tuesday to Friday in order', () => {
@@ -225,8 +226,10 @@ test('every page: one JSON-LD graph whose questions are the visible ones', () =>
     const webPage = nodes.find((n) => [].concat(n['@type']).includes('WebPage'));
     assert.ok(webPage && nodes.some((n) => n['@type'] === 'BreadcrumbList'), `${p.id}/${l}`);
     const visible = [...html.matchAll(/<h3 class="faq__question">([^<]+)<\/h3>/g)].map((m) => m[1].replace(/&#39;/g, "'").replace(/&amp;/g, '&'));
-    assert.equal(visible.length > 0, !['blog', 'about', 'privacy'].includes(p.id), `${p.id}/${l}`);
-    assert.deepEqual((webPage.mainEntity ?? []).map((q) => q.name), visible, `${p.id}/${l}`);
+    // The page of an excursion or a place has that as its main entity, not questions.
+    const own = Boolean(ownPageOf(p.id));
+    assert.equal(visible.length > 0, !own && !['blog', 'about', 'privacy'].includes(p.id), `${p.id}/${l}`);
+    assert.deepEqual((own ? [] : webPage.mainEntity ?? []).map((q) => q.name), visible, `${p.id}/${l}`);
   }
 });
 
