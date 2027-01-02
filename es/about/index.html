@@ -42,7 +42,7 @@
   </script>
   <link rel="preload" href="../../assets/fonts/shantell-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/styles.css?v=386bde8633">
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=2fa1f28613">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://discovercabarete.com/es/about/#webpage","url":"https://discovercabarete.com/es/about/","name":"Quiénes somos | Discover Cabarete","description":"Somos el equipo de Discover Cabarete Sosúa y vivimos en la zona. Cómo revisamos los datos de la guía, quiénes son nuestros socios y cómo escribirnos.","inLanguage":"es","isPartOf":{"@type":"WebSite","@id":"https://discovercabarete.com/es/#website","name":"Discover Cabarete","url":"https://discovercabarete.com/es/"},"about":{"@type":["City","TouristDestination"],"@id":"https://discovercabarete.com/#cabarete","name":"Cabarete","sameAs":["https://en.wikipedia.org/wiki/Cabarete","https://www.wikidata.org/wiki/Q459919"]},"primaryImageOfPage":{"@type":"ImageObject","url":"https://discovercabarete.com/assets/img/hero-poster.webp","width":1920,"height":1080,"caption":"Bañistas en el mar de una playa con palmeras en la costa norte dominicana"},"dateModified":"2027-01-01","breadcrumb":{"@id":"https://discovercabarete.com/es/about/#breadcrumb"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".page-hero__title",".page-hero__lead"]}},{"@type":"BreadcrumbList","@id":"https://discovercabarete.com/es/about/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://discovercabarete.com/es/"},{"@type":"ListItem","position":2,"name":"Quiénes somos","item":"https://discovercabarete.com/es/about/"}]},{"@type":"Organization","@id":"https://discovercabarete.com/#organization","name":"Discover Cabarete","url":"https://discovercabarete.com/","email":"discovercabaretesosua@gmail.com","logo":{"@type":"ImageObject","url":"https://discovercabarete.com/assets/img/logo.webp","width":400,"height":326}}]}</script>
 </head>
 <body>
@@ -241,7 +241,7 @@
         </section>
         <section id="write-to-us" aria-labelledby="write-to-us-title">
           <h2 class="display" id="write-to-us-title">Escríbenos</h2>
-          <p>¿Viste algo que ha cambiado o un lugar que debería estar aquí? Escribe a <strong>discovercabaretesosua@gmail.com</strong>. Si hay un error, lo corregimos.</p>
+          <p>¿Viste algo que ha cambiado o un lugar que debería estar aquí? Escribe a <a href="mailto:discovercabaretesosua@gmail.com" aria-haspopup="dialog" data-write-open>discovercabaretesosua@gmail.com</a>. Si hay un error, lo corregimos.</p>
         </section>
         </div>
       </div>
@@ -276,11 +276,46 @@
           </ul>
         </nav>
         <p class="site-footer__sister">Nuestra guía de Sosúa: <a href="https://discoversosua.com/es/" rel="noopener">Discover Sosúa</a></p>
-        <p class="site-footer__contact">Escríbenos: <a class="site-footer__email" href="mailto:discovercabaretesosua@gmail.com">discovercabaretesosua@gmail.com</a></p>
+        <p class="site-footer__contact">Escríbenos: <a class="site-footer__email" href="mailto:discovercabaretesosua@gmail.com" aria-haspopup="dialog" data-write-open>discovercabaretesosua@gmail.com</a></p>
         <p class="site-footer__legal">© <span data-year>2026</span> Discover Cabarete · Una guía de Cabarete, República Dominicana, para quien la visita.</p>
       </div>
     </div>
   </footer>
+
+  <dialog class="write" aria-labelledby="write-title" aria-describedby="write-text" data-write>
+    <div class="write__body">
+      <div class="write__head">
+        <h2 class="write__title display" id="write-title" tabindex="-1" autofocus data-write-title>Escríbenos</h2>
+        <button class="write__close" type="button" aria-label="Cerrar" data-write-close><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <p class="write__text" id="write-text" data-write-text>¿Tienes una pregunta sobre Cabarete, un dato que corregir o un lugar que deberíamos conocer? Cuéntanos aquí y te respondemos por correo.</p>
+      <div>
+        <form class="contact" data-form="xjyrjqko" method="post" data-sending="Enviando tu mensaje…" data-invalid="No se envió. Revisa que tu correo esté completo e inténtalo de nuevo." data-busy="Están llegando demasiados mensajes ahora mismo. Espera un minuto e inténtalo de nuevo." data-failed="No se pudo enviar. Inténtalo de nuevo o escríbenos a discovercabaretesosua@gmail.com." data-contact-form>
+          <input type="hidden" name="subject" value="Mensaje desde Discover Cabarete (ES)">
+          <input type="hidden" name="_language" value="es">
+          <div class="contact__trap" aria-hidden="true"><label for="write-trap">Deja esto vacío</label><input id="write-trap" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="contact__field">
+            <label class="contact__label" for="write-name">Tu nombre</label>
+            <input class="contact__input" id="write-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="contact__field">
+            <label class="contact__label" for="write-email">Tu correo</label>
+            <input class="contact__input" id="write-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="contact__field contact__field--wide">
+            <label class="contact__label" for="write-message">Mensaje</label>
+            <textarea class="contact__input contact__input--long" id="write-message" name="message" rows="4" required data-write-message></textarea>
+          </div>
+          <div class="contact__end">
+            <button class="btn btn--primary" type="submit" data-contact-send>Enviar mensaje</button>
+            <p class="contact__privacy">Usamos tus datos solo para responderte. El formulario se envía a través de Formspree. <a href="../privacy/#data-we-receive">Política de privacidad</a></p>
+          </div>
+          <p class="contact__status" role="status" data-contact-status></p>
+        </form>
+        <p class="contact contact--done" tabindex="-1" data-contact-done hidden>¡Gracias! Tu mensaje se envió y te responderemos por correo.</p>
+      </div>
+    </div>
+  </dialog>
 
   <script src="../../assets/js/fit-text.js?v=68af005f19"></script>
   <script src="../../assets/js/words.js?v=61d566e81c"></script>
@@ -289,5 +324,7 @@
   <script src="../../assets/js/reveal.js?v=f956ab79bd"></script>
   <script src="../../assets/js/footer-year.js?v=d34a11d116"></script>
   <script src="../../assets/js/analytics.js?v=a2ba9aab6a"></script>
+  <script src="../../assets/js/write.js?v=f93115f7fe"></script>
+  <script src="../../assets/js/contact.js?v=3707744ae1"></script>
 </body>
 </html>

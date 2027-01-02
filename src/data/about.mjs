@@ -89,8 +89,8 @@ export const ABOUT = {
       heading: { en: 'Write to us', es: 'Escríbenos' },
       body: [{
         p: {
-          en: `Did you find something that has changed, or a place that should be here? Write to **${EMAIL}**. If there is a mistake, we will correct it.`,
-          es: `¿Viste algo que ha cambiado o un lugar que debería estar aquí? Escribe a **${EMAIL}**. Si hay un error, lo corregimos.`,
+          en: `Did you find something that has changed, or a place that should be here? Write to [${EMAIL}](email). If there is a mistake, we will correct it.`,
+          es: `¿Viste algo que ha cambiado o un lugar que debería estar aquí? Escribe a [${EMAIL}](email). Si hay un error, lo corregimos.`,
         },
       }],
     },
